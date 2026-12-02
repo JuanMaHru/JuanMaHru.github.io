@@ -1,0 +1,67 @@
+# Juan Manuel Hruby (NOHRU) — Game Designer
+
+> Game designer focused on systems design, level design and game feel. Video Game Development student at UADE (Buenos Aires, Argentina) since March 2024. 9 projects released or in development with Unity, Unreal Engine 5, Ren'Py and web, in teams of 2 to 5 people and solo.
+
+- Portfolio: https://juanmahru.github.io/
+- Games: https://nohru.itch.io/
+- LinkedIn: https://www.linkedin.com/in/juan-manuel-hruby-468898333/
+- Contact: nohrugames@gmail.com
+- Location: Buenos Aires, Argentina (born in Misiones, Argentina)
+- Languages of the portfolio: Spanish and English
+
+## Skills
+
+Game design, systems design, level design, game feel and controls tuning, narrative design, design documentation (GDD, level flow), difficulty curves, retention and meta-progression design, production, localization.
+
+## Tools
+
+Unity (main), Unreal Engine 5, Ren'Py, Construct, web development, itch.io.
+
+## Education
+
+- Bachelor's in Video Game Development (Licenciatura en Desarrollo de Videojuegos), UADE – Universidad Argentina de la Empresa, Buenos Aires. March 2024 – present.
+
+## Highlights
+
+- Ascensum was shown at Campus Party with Buenos Aires GameDevs.
+- Ascensum and Machine Learning are rated 4.5/5 on itch.io.
+- Localized Ascensum into 5 languages (English, Spanish, Portuguese, Russian, Simplified Chinese).
+- Took part in the Liberen el Paraná game jam (2026).
+
+## Projects
+
+### Radio On Air — Game Designer
+Indie team · Unity · March 2026 – present · https://radio-on-air.itch.io/radio-on-air
+3D narrative simulation set in 1986: a radio operator verifies documents and decides which transmissions go on air. Designed the document verification mechanics and how each decision shapes the story. Public demo v0.33. Started in the Integration Seminar course at UADE.
+
+### Ascensum — Production, Game & Level Design, Art
+Team of 3 · Unity · 2025 – present · https://nohru.itch.io/ascensum
+2D local co-op platformer: if one player falls behind, both lose. Variable jump, wall-jump, spikes, lasers, holographic platforms, hidden stars, per-player death counter, gamepad support, 5 languages. Started in the Video Game Production course at UADE. Shown at Campus Party. Rated 4.5/5.
+
+### Don't Let Them In — Lead Game Designer
+UADE team · Unreal Engine 5 · August – December 2025
+First-person survival horror. Defined the design pillars (resource scarcity, enemy AI behavior, player tension curve) and wrote the GDD and level flow for the prototypes.
+
+### Machine Learning — Lead Game & System Designer
+Team of 5 · Unity · August – December 2025 · https://pinguino-dev.itch.io/machine-learning
+Precision platformer where you play an AI escaping a loop of iterations. Designed the progressive loop system: each completed stage restarts with new obstacles and higher difficulty. Game Systems course at UADE. Rated 4.5/5.
+
+### Lo que queda del río — Game Design
+Team of 3 · Unity (WebGL) · Game jam 2026 · https://nohru.itch.io/lo-que-queda-del-rio
+Narrative simulation for the Liberen el Paraná game jam: a fishing family in the Paraná Delta fishes by day, sells at night and chooses which bills to pay while the river, which narrates the story, fades away.
+
+### Fútbol de Primera — Full design and development
+Solo · Web · In development · https://futbol-de1era.vercel.app/
+Web platform with 13+ daily football games, 1v1 duels, career mode and manager mode, in Spanish, Portuguese and English. Retention and meta-progression design: weekly leagues with friends, sticker album, shop and reputation.
+
+### Golf Odyssey — Game Designer and programming
+Team of 2 · Unity · September – October 2025 · https://nohru.itch.io/golf-odyssey
+Top-down 2D minigolf. Designed the core loop, level progression and UI. Rated 4.0/5.
+
+### Ateles — Game Design, Level Design, programming, 2D art
+UADE first-year team · Unity · August – December 2024 · https://nohru.itch.io/ateles-demo
+2D silhouette adventure about an Amazon spider monkey trying to get back to its family. Reached a playable demo.
+
+### El Biombo del Infierno — Game Design, narrative design, programming
+UADE · Ren'Py · August – December 2024
+A short story adapted into an interactive visual novel: branching narrative, player choices, dialogue scripts and tension pacing.
