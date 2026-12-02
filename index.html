@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Juan Manuel Hruby · Game Designer">
+<meta property="og:description" content="Portfolio de Juan Manuel Hruby (NOHRU): game design de sistemas, niveles y game feel. 9 proyectos, estudios en UADE y contacto.">
+<meta property="og:image" content="https://juanmahru.github.io/assets/radio-2.jpg">
+<meta property="og:url" content="https://juanmahru.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>NOHRU · Juan Manuel Hruby</title>
+<meta name="description" content="Portfolio de Juan Manuel Hruby (NOHRU), Game Designer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Kalam:wght@400;700&display=swap">
+<style>
+/* Layout: a living game-design notebook. Graph paper ground, red margin rule, taped screenshots, handwritten margin notes. Light = paper notebook, dark = blueprint. Accent = tierra colorada (Misiones). */
+:root{
+  --paper:#ECEFE9; --paper-2:#F7F8F4; --grid:rgba(52,92,160,.11); --grid-strong:rgba(52,92,160,.2);
+  --ink:#172248; --ink-soft:#4B5578; --ink-faint:#7C84A0; --line:rgba(23,34,72,.16);
+  --accent:#B3402A; --accent-soft:rgba(179,64,42,.12); --hl:rgba(244,214,72,.75); --tape:rgba(214,196,120,.55);
+  --ok:#2F7A4E; --shadow:0 1px 0 rgba(23,34,72,.08),0 10px 24px -12px rgba(23,34,72,.35);
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --f-hand:"Kalam","Segoe Print","Comic Sans MS",cursive;
+  --gut:max(16px, env(safe-area-inset-left, 0px));
+  --gut-r:max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0D1730; --paper-2:#122042; --grid:rgba(130,170,255,.08); --grid-strong:rgba(130,170,255,.16);
+  --ink:#E7ECF7; --ink-soft:#A3AECB; --ink-faint:#6E7A9C; --line:rgba(231,236,247,.15);
+  --accent:#F0805C; --accent-soft:rgba(240,128,92,.14); --hl:rgba(232,206,70,.28); --tape:rgba(200,190,140,.28);
+  --ok:#6BCB93; --shadow:0 1px 0 rgba(0,0,0,.3),0 14px 30px -14px rgba(0,0,0,.7); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0D1730; --paper-2:#122042; --grid:rgba(130,170,255,.08); --grid-strong:rgba(130,170,255,.16);
+  --ink:#E7ECF7; --ink-soft:#A3AECB; --ink-faint:#6E7A9C; --line:rgba(231,236,247,.15);
+  --accent:#F0805C; --accent-soft:rgba(240,128,92,.14); --hl:rgba(232,206,70,.28); --tape:rgba(200,190,140,.28);
+  --ok:#6BCB93; --shadow:0 1px 0 rgba(0,0,0,.3),0 14px 30px -14px rgba(0,0,0,.7); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background-color:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);
+  background-image:linear-gradient(var(--grid-strong) 1px,transparent 1px),linear-gradient(90deg,var(--grid-strong) 1px,transparent 1px),
+  linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-attachment:fixed;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:2px dashed var(--accent);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut);position:relative}
+.mono{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.hand{font-family:var(--f-hand);color:var(--accent)}
+.hl{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);padding:0 .15em}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.02}
+p{margin:0}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{font-family:var(--f-display);font-weight:900;font-variation-settings:"wdth" 125;letter-spacing:.02em;text-decoration:none;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.brand i{width:12px;height:12px;background:var(--accent);display:inline-block;transform:rotate(45deg)}
+.nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav a{text-decoration:none;padding:6px 10px;border-radius:4px;font-size:.92rem;color:var(--ink-soft)}
+.nav a:hover{color:var(--ink);background:var(--accent-soft)}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;margin-left:8px}
+.lang button{font:600 .75rem var(--f-mono);background:transparent;color:var(--ink);border:0;padding:5px 9px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+@media (max-width:760px){.nav a{display:none}}
+
+/* margin rule */
+.margin-rule{position:absolute;top:0;bottom:0;left:calc(var(--gut) - 10px);width:1.5px;background:var(--accent);opacity:.35;pointer-events:none}
+@media (max-width:900px){.margin-rule{display:none}}
+
+/* hero */
+.hero{padding-block:48px 40px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
+@media (max-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.doc-id{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--ink-faint);margin-bottom:22px}
+.doc-id span b{color:var(--ink);font-weight:500}
+.name{font-size:clamp(2.6rem,6.4vw,5.2rem);font-weight:900;font-variation-settings:"wdth" 112;letter-spacing:-.01em;position:relative}
+.name .aka{position:absolute;font:700 1.25rem var(--f-hand);color:var(--accent);transform:rotate(-6deg);right:4%;top:-26px;white-space:nowrap}
+.role{margin-top:14px;font-family:var(--f-display);font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:700;font-variation-settings:"wdth" 90}
+.role span{color:var(--accent)}
+.lede{margin-top:18px;max-width:56ch;color:var(--ink-soft);font-size:1.06rem}
+.lede strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .95rem var(--f-body);text-decoration:none;padding:11px 18px;border-radius:4px;border:1.5px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink);transition:transform .15s, box-shadow .15s}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--accent)}
+.statsheet{margin-top:30px;display:grid;gap:10px;max-width:440px}
+.stat{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:12px;align-items:center}
+.stat .lbl{font-weight:600;font-size:.92rem}
+.bar{height:12px;border:1.5px solid var(--ink);border-radius:2px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(-45deg,var(--accent) 0 6px,color-mix(in srgb,var(--accent) 70%,transparent) 6px 9px)}
+.stat .tag{color:var(--ink-faint);font-size:.68rem}
+.facts{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--ink-soft)}
+.facts b{font-family:var(--f-display);font-size:1.4rem;color:var(--ink);font-variation-settings:"wdth" 110;margin-right:4px}
+
+/* hero collage */
+.collage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 18px;padding-top:14px}
+.ph{all:unset;box-sizing:border-box;cursor:pointer;position:relative;background:var(--paper-2);padding:8px 8px 6px;border:1px solid var(--line);box-shadow:var(--shadow);transform:rotate(var(--r,0deg));transition:transform .25s ease,box-shadow .25s;grid-column:span 2;min-width:0}
+.ph.p1{grid-column:span 6;--r:-1.1deg}
+.ph.p2{--r:2deg}.ph.p3{--r:-1.6deg}.ph.p4{--r:1.7deg}
+.ph::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;transform:translateX(-50%) rotate(-3deg);background:var(--tape);z-index:2}
+.ph img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+.ph.p1 img{aspect-ratio:2/1}
+.ph .cap{display:block;font:500 .68rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph:hover,.ph:focus-visible{transform:rotate(0) translateY(-6px);z-index:3;box-shadow:0 18px 40px -16px rgba(0,0,0,.45)}
+.ph:focus-visible{outline:2px dashed var(--accent);outline-offset:6px}
+.cl-note{grid-column:1/-1;font-size:1.1rem;text-align:right;transform:rotate(-1.5deg)}
+@media (max-width:960px){.cl-note{text-align:left;transform:none}}
+
+/* sections */
+section.block{padding-block:72px 24px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px;border-bottom:1.5px solid var(--ink);padding-bottom:14px}
+.sec-head .num{color:var(--accent);display:block;margin-bottom:6px}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:900;font-variation-settings:"wdth" 118;text-transform:uppercase;letter-spacing:-.005em}
+.sec-head p{max-width:46ch;color:var(--ink-soft)}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;align-items:center}
+.chip{font:500 .8rem var(--f-mono);letter-spacing:.03em;padding:6px 12px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chip.skillf{border-style:dashed;border-color:var(--accent);color:var(--accent)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 32px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:14px;position:relative;min-width:0}
+.card.feature{grid-column:span 2}
+@media (max-width:620px){.card.feature{grid-column:auto}}
+.card .shot{position:relative;background:var(--paper-2);padding:8px 8px 8px;border:1px solid var(--line);box-shadow:var(--shadow);transform:rotate(var(--rot,-.8deg));transition:transform .25s ease, box-shadow .25s}
+.card:nth-child(even) .shot{--rot:.9deg}
+.card .shot::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(-3deg);background:var(--tape);z-index:2}
+.card .shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+.card.feature .shot img{aspect-ratio:21/9}
+.card:hover .shot,.card:focus-visible .shot{transform:rotate(0) translateY(-6px);box-shadow:0 18px 40px -16px rgba(0,0,0,.45)}
+.card:focus-visible{outline:2px dashed var(--accent);outline-offset:8px}
+.stamp{position:absolute;right:14px;bottom:18px;z-index:3;font:700 .7rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:2px solid var(--accent);padding:3px 8px;transform:rotate(-7deg);background:color-mix(in srgb,var(--paper-2) 82%,transparent);border-radius:3px}
+.stamp.done{color:var(--ok);border-color:var(--ok)}
+.card .meta{display:flex;flex-direction:column;gap:6px;padding:0 4px}
+.card h3{font-size:1.55rem;font-weight:800;font-variation-settings:"wdth" 108;text-transform:uppercase}
+.card.feature h3{font-size:2rem}
+.card .ctx{color:var(--ink-faint)}
+.card .pitch{color:var(--ink-soft);font-size:.95rem}
+.card .myrole{font-size:.88rem}
+.card .myrole b{color:var(--accent);font-weight:600}
+.card .open{font:700 1.05rem var(--f-hand);color:var(--accent)}
+.card.dim{opacity:.28;filter:grayscale(1)}
+.card.dim:hover{opacity:.7}
+.empty{color:var(--ink-soft)}
+
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media (max-width:1000px){.principles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.principles{grid-template-columns:minmax(0,1fr)}}
+.pr{border-top:3px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.pr h3{font-size:1.25rem;font-weight:800;font-variation-settings:"wdth" 100}
+.pr p{color:var(--ink-soft);font-size:.94rem}
+.pr .ev{color:var(--accent);font:700 .95rem var(--f-hand)}
+
+/* timeline */
+.study{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:40px}
+@media (max-width:900px){.study{grid-template-columns:minmax(0,1fr)}}
+.degree{background:var(--paper-2);border:1.5px solid var(--ink);border-radius:6px;padding:24px;box-shadow:var(--shadow);align-self:start;position:relative}
+.degree h3{font-size:1.6rem;font-weight:800;font-variation-settings:"wdth" 100;margin:8px 0 6px}
+.degree .inst{font-weight:600}
+.degree .badge{display:inline-block;margin-top:14px;color:var(--ok);border:1.5px solid var(--ok);padding:2px 8px;border-radius:3px}
+.degree p.d{margin-top:14px;color:var(--ink-soft);font-size:.95rem}
+.tl{list-style:none;margin:0;padding:0 0 0 28px;position:relative;display:grid;gap:18px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;border-left:2px dashed var(--ink-faint)}
+.tl li{position:relative;display:grid;gap:2px}
+.tl li::before{content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border:2px solid var(--ink);background:var(--paper);transform:rotate(45deg)}
+.tl li.uade::before{background:var(--accent);border-color:var(--accent)}
+.tl .when{color:var(--ink-faint)}
+.tl .what{font-weight:600}
+.tl .what button{all:unset;cursor:pointer;border-bottom:1.5px solid var(--accent)}
+.tl .what button:focus-visible{outline:2px dashed var(--accent);outline-offset:2px}
+.tl .why{color:var(--ink-soft);font-size:.93rem}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--ink-faint)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;transform:rotate(45deg);border:2px solid var(--ink);display:inline-block}
+.legend i.f{background:var(--accent);border-color:var(--accent)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+@media (max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+.about .story p{font-size:1.08rem;color:var(--ink-soft);max-width:60ch}
+.about .story p+p{margin-top:14px}
+.about .story strong{color:var(--ink)}
+.sheet{border:1.5px solid var(--ink);border-radius:6px;background:var(--paper-2);box-shadow:var(--shadow);overflow:hidden}
+.sheet dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr)}
+.sheet dt,.sheet dd{margin:0;padding:10px 16px;border-bottom:1px solid var(--line)}
+.sheet dt{color:var(--ink-faint)}
+.sheet dd{font-weight:500}
+.skills{padding:16px;display:flex;flex-wrap:wrap;gap:8px}
+.skills .cap{width:100%;color:var(--ink-faint)}
+.skill{font:500 .82rem var(--f-body);padding:6px 11px;border-radius:4px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.skill:hover{background:var(--accent-soft)}
+.skill small{font-family:var(--f-mono);color:var(--accent);margin-left:6px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.contact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.contact{grid-template-columns:minmax(0,1fr)}}
+.ct{border:1.5px solid var(--ink);border-radius:6px;padding:18px;background:var(--paper-2);display:flex;flex-direction:column;gap:8px;min-width:0}
+.ct .v{font-weight:600;overflow-wrap:anywhere;user-select:all}
+.ct .acts{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.ct .acts a,.ct .acts button{font:500 .78rem var(--f-mono);border:1.5px solid var(--ink);border-radius:4px;padding:5px 10px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none}
+.ct .acts button.ok{border-color:var(--ok);color:var(--ok)}
+.ct.main{background:var(--ink);color:var(--paper)}
+.ct.main .mono{color:color-mix(in srgb,var(--paper) 70%,transparent)}
+.ct.main .acts a,.ct.main .acts button{border-color:var(--paper);color:var(--paper)}
+footer{padding-block:60px 40px;color:var(--ink-faint);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+
+/* modal / design sheet */
+dialog{border:1.5px solid var(--ink);border-radius:8px;padding:0;background:var(--paper);color:var(--ink);width:min(1100px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
+.ds{display:flex;flex-direction:column;max-height:calc(100dvh - 28px)}
+.ds-top{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1.5px solid var(--ink);background:var(--paper-2)}
+.ds-top .mono{color:var(--ink-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ds-nav{margin-left:auto;display:flex;gap:6px;flex-shrink:0}
+.ds-nav button{font:600 .9rem var(--f-mono);width:36px;height:34px;border:1.5px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
+.ds-body{overflow:auto;padding:22px 22px 28px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.ds-banner{width:100%;max-height:200px;object-fit:cover;border:1px solid var(--line);display:block;margin-bottom:20px;background:var(--paper-2)}
+.ds-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.ds-title h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:900;font-variation-settings:"wdth" 115;text-transform:uppercase}
+.sketch{width:100%;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:16px;background:repeating-linear-gradient(-45deg,transparent 0 10px,var(--grid-strong) 10px 11px),var(--paper);border:1.5px dashed var(--ink-faint);color:var(--ink)}
+.card.feature .sketch{aspect-ratio:21/9}
+.sketch b{display:block;font-family:var(--f-display);font-weight:900;font-variation-settings:"wdth" 115;text-transform:uppercase;font-size:clamp(1.2rem,3vw,1.9rem);line-height:1}
+.sketch span{display:block;font-family:var(--f-hand);color:var(--accent);font-size:1rem;margin-top:8px}
+.ds-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;margin-top:18px}
+@media (max-width:860px){.ds-grid{grid-template-columns:minmax(0,1fr)}}
+.ds h4{font:500 .74rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:22px 0 8px}
+.ds h4:first-child{margin-top:0}
+.ds .pitch{font-size:1.05rem}
+.ds ul{margin:0;padding-left:18px;color:var(--ink-soft)}
+.ds ul li+li{margin-top:4px}
+.myrole-box{border:1.5px solid var(--accent);background:var(--accent-soft);border-radius:4px;padding:12px 14px}
+.myrole-box b{display:block;font-family:var(--f-display);font-size:1.15rem;font-variation-settings:"wdth" 100}
+.myrole-box p{color:var(--ink-soft);font-size:.93rem;margin-top:4px}
+.gallery .main{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);background:var(--paper-2);display:block}
+.thumbs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.thumbs button{all:unset;cursor:pointer;width:72px;aspect-ratio:16/9;border:2px solid transparent;opacity:.6}
+.thumbs button[aria-current="true"]{border-color:var(--accent);opacity:1}
+.thumbs button:focus-visible{outline:2px dashed var(--accent)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid var(--line);margin-top:18px}
+.spec dt,.spec dd{margin:0;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.spec dt{color:var(--ink-faint);font-family:var(--f-mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;padding-top:10px}
+.loopbox{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:6px;overflow-x:auto}
+.loopbox svg{display:block;width:100%;min-width:300px;height:auto}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><i></i>NOHRU</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+      <a href="#estudios" data-i18n="nav.studies">Estudios</a>
+      <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+      <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button id="lang-es" type="button" aria-pressed="true">ES</button>
+        <button id="lang-en" type="button" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="margin-rule" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div>
+        <div class="doc-id mono">
+          <span data-i18n="doc.type">Documento: <b>Portfolio</b></span>
+          <span data-i18n="doc.base">Base: <b>Buenos Aires</b></span>
+          <span data-i18n="doc.status">Estado: <b>Disponible</b></span>
+        </div>
+        <h1 class="name">Juan Manuel<br>Hruby <span class="aka" aria-hidden="true">aka NOHRU ↙</span></h1>
+        <p class="role"><span>Game Designer</span> <span data-i18n="hero.rolesub" style="color:var(--ink)">· sistemas, niveles y game feel</span></p>
+        <p class="lede" data-i18n="hero.lede">Diseño las reglas que hacen que un juego se sienta bien y signifique algo. Estudio la <strong>Licenciatura en Desarrollo de Videojuegos en UADE</strong> y trabajé en <strong>9 proyectos</strong>: simulación narrativa, survival horror, novela visual, plataformas de precisión, cooperativo local y juegos web diarios.</p>
+        <div class="cta">
+          <a class="btn primary" href="#proyectos" data-i18n="hero.cta1">Ver proyectos ↓</a>
+          <a class="btn" href="#contacto" data-i18n="hero.cta2">Contacto</a>
+        </div>
+        <div class="statsheet" aria-label="Roles">
+          <div class="stat"><span class="lbl">Game Design</span><span class="bar"><i style="width:100%"></i></span><span class="tag mono" data-i18n="stat.main">Principal</span></div>
+          <div class="stat"><span class="lbl" data-i18n="stat.prog">Programación</span><span class="bar"><i style="width:55%"></i></span><span class="tag mono" data-i18n="stat.sec">Secundario</span></div>
+          <div class="stat"><span class="lbl" data-i18n="stat.art">Arte</span><span class="bar"><i style="width:50%"></i></span><span class="tag mono" data-i18n="stat.sec2">Secundario</span></div>
+        </div>
+        <div class="facts">
+          <span><b>9</b><span data-i18n="fact.1">proyectos</span></span>
+          <span><b>4</b><span data-i18n="fact.2">jugables en el navegador</span></span>
+          <span><b>1</b><span data-i18n="fact.3">game jam</span></span>
+        </div>
+      </div>
+
+      <div class="collage" id="collage">
+        <button type="button" class="ph p1" data-open="radio"><img src="assets/radio-2.jpg" alt="Radio On Air"><span class="cap">Radio On Air · Unity 3D</span></button>
+        <button type="button" class="ph p2" data-open="rio"><img src="assets/rio-1.jpg" alt="Lo que queda del río"><span class="cap">Lo que queda del río</span></button>
+        <button type="button" class="ph p3" data-open="asc"><img src="assets/asc-1.jpg" alt="Ascensum"><span class="cap">Ascensum</span></button>
+        <button type="button" class="ph p4" data-open="ml"><img src="assets/ml-anim.gif" alt="Machine Learning"><span class="cap">Machine Learning</span></button>
+        <p class="hand cl-note" data-i18n="cl.note">↑ tocá una captura para abrir su ficha de diseño</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="proyectos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num mono" data-i18n="s1.num">Sección 1</span><h2 data-i18n="s1.title">Proyectos</h2></div>
+      <p data-i18n="s1.sub">Hacé click en un proyecto para abrir su ficha de diseño: loop principal, mi rol, equipo y capturas.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filtros"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden data-i18n="s1.empty">No hay proyectos con ese filtro.</p>
+  </div>
+</section>
+
+<section class="block" id="enfoque">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num mono" data-i18n="s2.num">Sección 2</span><h2 data-i18n="s2.title">Cómo diseño</h2></div>
+      <p data-i18n="s2.sub">Ideas que se repiten en mis juegos, con el proyecto donde se ven.</p>
+    </div>
+    <div class="principles" id="principles"></div>
+  </div>
+</section>
+
+<section class="block" id="estudios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num mono" data-i18n="s3.num">Sección 3</span><h2 data-i18n="s3.title">Estudios</h2></div>
+      <p data-i18n="s3.sub">Cada materia terminó en un juego. Así se ve mi recorrido.</p>
+    </div>
+    <div class="study">
+      <div class="degree">
+        <span class="mono" style="color:var(--ink-faint)" data-i18n="deg.lbl">Formación universitaria</span>
+        <h3 data-i18n="deg.title">Licenciatura en Desarrollo de Videojuegos</h3>
+        <div class="inst">UADE · Universidad Argentina de la Empresa</div>
+        <div class="mono" style="color:var(--ink-faint);margin-top:4px">Buenos Aires, Argentina</div>
+        <span class="badge mono" data-i18n="deg.status">En curso · desde marzo 2024</span>
+        <p class="d" data-i18n="deg.desc">Carrera orientada a producir juegos completos en equipo: diseño, programación, arte y producción. En cada materia integradora el entregable es un juego jugable.</p>
+      </div>
+      <div>
+        <ol class="tl" id="timeline"></ol>
+        <div class="legend mono"><span><i class="f"></i><span data-i18n="lg.uade">Materia UADE</span></span><span><i></i><span data-i18n="lg.own">Jam / proyecto propio</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sobre-mi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num mono" data-i18n="s4.num">Sección 4</span><h2 data-i18n="s4.title">Sobre mí</h2></div>
+    </div>
+    <div class="about">
+      <div class="story">
+        <p data-i18n-html="ab.p1">Soy <strong>Juan Manuel Hruby</strong>, aunque en itch.io firmo como <strong>NOHRU</strong>. Nací en <strong>Misiones</strong>, en el noreste de Argentina, entre la selva y el río Paraná. Hoy vivo en <strong>Buenos Aires</strong>, donde estudio desarrollo de videojuegos.</p>
+        <p data-i18n-html="ab.p2">Mi rol principal es el <span class="hl">game design</span>: pensar sistemas, niveles y decisiones que el jugador entienda con las manos antes que con un tutorial. Como en equipos chicos hace falta de todo, también programo, hago arte, produzco y coordino la localización cuando el proyecto lo pide.</p>
+        <p data-i18n-html="ab.p3">Me interesan los juegos que dicen algo sobre el lugar de donde vienen. <em>Lo que queda del río</em> habla del Paraná; <em>Ateles</em>, de un mono de la selva; <em>Fútbol de Primera</em>, de cómo se vive el fútbol acá.</p>
+      </div>
+      <div class="sheet">
+        <dl>
+          <dt class="mono" data-i18n="sh.class">Clase</dt><dd>Game Designer</dd>
+          <dt class="mono" data-i18n="sh.origin">Origen</dt><dd>Misiones, Argentina</dd>
+          <dt class="mono" data-i18n="sh.base">Base</dt><dd>Buenos Aires (CABA)</dd>
+          <dt class="mono" data-i18n="sh.engine">Motor</dt><dd data-i18n="sh.engines">Unity (principal) · también Unreal, Construct y Ren'Py</dd>
+          <dt class="mono" data-i18n="sh.alias">Alias</dt><dd>NOHRU</dd>
+        </dl>
+        <div class="skills" id="skills"><span class="cap mono" data-i18n="sh.skills">Habilidades · tocá una para ver dónde la usé</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num mono" data-i18n="s5.num">Sección 5</span><h2 data-i18n="s5.title">Contacto</h2></div>
+      <p data-i18n="s5.sub">Estoy buscando sumarme a un equipo como game designer. Escribime.</p>
+    </div>
+    <div class="contact">
+      <div class="ct main">
+        <span class="mono" data-i18n="ct.dev">Email de trabajo</span>
+        <span class="v" id="mail-dev">nohrugames@gmail.com</span>
+        <div class="acts"><button type="button" data-copy="mail-dev" data-i18n="ct.copy">Copiar</button><a href="mailto:nohrugames@gmail.com" data-i18n="ct.write">Escribir</a></div>
+      </div>
+      <div class="ct">
+        <span class="mono" data-i18n="ct.personal">Email personal</span>
+        <span class="v" id="mail-me">juanmanuelhruby@gmail.com</span>
+        <div class="acts"><button type="button" data-copy="mail-me" data-i18n="ct.copy">Copiar</button><a href="mailto:juanmanuelhruby@gmail.com" data-i18n="ct.write">Escribir</a></div>
+      </div>
+      <div class="ct">
+        <span class="mono">LinkedIn</span>
+        <span class="v">Juan Manuel Hruby</span>
+        <div class="acts"><a href="https://www.linkedin.com/in/juan-manuel-hruby-468898333/" target="_blank" rel="noopener" data-i18n="ct.open">Abrir perfil ↗</a></div>
+      </div>
+      <div class="ct">
+        <span class="mono">itch.io</span>
+        <span class="v">nohru.itch.io</span>
+        <div class="acts"><a href="https://nohru.itch.io/" target="_blank" rel="noopener" data-i18n="ct.games">Ver juegos ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Juan Manuel Hruby · NOHRU</span>
+    <span class="hand" data-i18n="ft.note">hecho en papel cuadriculado</span>
+  </div>
+</footer>
+
+<dialog id="sheet" aria-labelledby="ds-title">
+  <div class="ds">
+    <div class="ds-top">
+      <span class="mono" id="ds-crumb"></span>
+      <div class="ds-nav">
+        <button type="button" id="ds-prev" aria-label="Anterior">←</button>
+        <button type="button" id="ds-next" aria-label="Siguiente">→</button>
+        <button type="button" id="ds-close" aria-label="Cerrar">✕</button>
+      </div>
+    </div>
+    <div class="ds-body" id="ds-body"></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+/* ---------------- i18n ---------------- */
+const T = {
+ es:{
+  "nav.projects":"Proyectos","nav.studies":"Estudios","nav.about":"Sobre mí","nav.contact":"Contacto",
+  "doc.type":"Documento: <b>Portfolio</b>","doc.base":"Base: <b>Buenos Aires</b>","doc.status":"Estado: <b>Disponible</b>",
+  "hero.rolesub":"· sistemas, niveles y game feel",
+  "hero.lede":"Diseño las reglas que hacen que un juego se sienta bien y signifique algo. Estudio la <strong>Licenciatura en Desarrollo de Videojuegos en UADE</strong> y trabajé en <strong>9 proyectos</strong>: simulación narrativa, survival horror, novela visual, plataformas de precisión, cooperativo local y juegos web diarios.",
+  "hero.cta1":"Ver proyectos ↓","hero.cta2":"Contacto",
+  "stat.main":"Principal","stat.prog":"Programación","stat.sec":"Secundario","stat.art":"Arte","stat.sec2":"Secundario",
+  "fact.1":"proyectos","fact.2":"jugables en el navegador","fact.3":"game jam",
+  "cl.note":"↑ tocá una captura para abrir su ficha de diseño",
+  "s1.num":"Sección 1","s1.title":"Proyectos","s1.sub":"Hacé click en un proyecto para abrir su ficha de diseño: loop principal, mi rol, equipo y capturas.","s1.empty":"No hay proyectos con ese filtro.",
+  "s2.num":"Sección 2","s2.title":"Cómo diseño","s2.sub":"Ideas que se repiten en mis juegos, con el proyecto donde se ven.",
+  "s3.num":"Sección 3","s3.title":"Estudios","s3.sub":"Cada materia terminó en un juego. Así se ve mi recorrido.",
+  "deg.lbl":"Formación universitaria","deg.title":"Licenciatura en Desarrollo de Videojuegos","deg.status":"En curso · desde marzo 2024",
+  "deg.desc":"Carrera orientada a producir juegos completos en equipo: diseño, programación, arte y producción. En cada materia integradora el entregable es un juego jugable.",
+  "lg.uade":"Materia UADE","lg.own":"Jam / proyecto propio",
+  "s4.num":"Sección 4","s4.title":"Sobre mí",
+  "ab.p1":"Soy <strong>Juan Manuel Hruby</strong>, aunque en itch.io firmo como <strong>NOHRU</strong>. Nací en <strong>Misiones</strong>, en el noreste de Argentina, entre la selva y el río Paraná. Hoy vivo en <strong>Buenos Aires</strong>, donde estudio desarrollo de videojuegos.",
+  "ab.p2":"Mi rol principal es el <span class=\"hl\">game design</span>: pensar sistemas, niveles y decisiones que el jugador entienda con las manos antes que con un tutorial. Como en equipos chicos hace falta de todo, también programo, hago arte, produzco y coordino la localización cuando el proyecto lo pide.",
+  "ab.p3":"Me interesan los juegos que dicen algo sobre el lugar de donde vienen. <em>Lo que queda del río</em> habla del Paraná; <em>Ateles</em>, de un mono de la selva; <em>Fútbol de Primera</em>, de cómo se vive el fútbol acá.",
+  "sh.class":"Clase","sh.origin":"Origen","sh.base":"Base","sh.engine":"Motores","sh.engines":"Unity (principal) · también Unreal, Construct y Ren'Py","sh.alias":"Alias","sh.skills":"Habilidades · tocá una para ver dónde la usé",
+  "s5.num":"Sección 5","s5.title":"Contacto","s5.sub":"Estoy buscando sumarme a un equipo como game designer. Escribime.",
+  "ct.dev":"Email de trabajo","ct.personal":"Email personal","ct.copy":"Copiar","ct.copied":"Copiado ✓","ct.write":"Escribir","ct.open":"Abrir perfil ↗","ct.games":"Ver juegos ↗",
+  "ft.note":"hecho en papel cuadriculado",
+  "f.all":"Todos","f.dev":"En desarrollo","f.web":"Jugable en navegador","f.uni":"Facultad","f.own":"Jam y propios","f.skill":"Habilidad",
+  "c.open":"abrir ficha →","c.role":"Mi rol:",
+  "ds.pitch":"Pitch","ds.role":"Mi rol","ds.loop":"Loop principal","ds.feat":"Diseño destacado","ds.team":"Equipo","ds.spec":"Ficha técnica",
+  "sp.ctx":"Contexto","sp.genre":"Género","sp.engine":"Motor","sp.plat":"Plataforma","sp.status":"Estado","sp.rating":"Valoración itch",
+  "ds.play":"Jugar en el navegador ↗","ds.itch":"Ver en itch.io ↗","ds.site":"Abrir el sitio ↗","ds.solo":"Proyecto en solitario",
+ },
+ en:{
+  "nav.projects":"Projects","nav.studies":"Education","nav.about":"About","nav.contact":"Contact",
+  "doc.type":"Document: <b>Portfolio</b>","doc.base":"Based in: <b>Buenos Aires</b>","doc.status":"Status: <b>Available</b>",
+  "hero.rolesub":"· systems, levels and game feel",
+  "hero.lede":"I design the rules that make a game feel good and mean something. I'm studying a <strong>Bachelor's in Video Game Development at UADE</strong> and I've worked on <strong>9 projects</strong>: narrative sims, survival horror, a visual novel, precision platformers, local co-op and daily web games.",
+  "hero.cta1":"See projects ↓","hero.cta2":"Contact",
+  "stat.main":"Primary","stat.prog":"Programming","stat.sec":"Secondary","stat.art":"Art","stat.sec2":"Secondary",
+  "fact.1":"projects","fact.2":"playable in the browser","fact.3":"game jam",
+  "cl.note":"↑ click a screenshot to open its design sheet",
+  "s1.num":"Section 1","s1.title":"Projects","s1.sub":"Click a project to open its design sheet: core loop, my role, team and screenshots.","s1.empty":"No projects match that filter.",
+  "s2.num":"Section 2","s2.title":"How I design","s2.sub":"Ideas that keep showing up in my games, and where you can see them.",
+  "s3.num":"Section 3","s3.title":"Education","s3.sub":"Every course ended in a game. This is the path so far.",
+  "deg.lbl":"University degree","deg.title":"Bachelor's in Video Game Development","deg.status":"In progress · since March 2024",
+  "deg.desc":"A degree built around shipping complete games in teams: design, programming, art and production. Each capstone course ends with a playable game.",
+  "lg.uade":"UADE course","lg.own":"Jam / own project",
+  "s4.num":"Section 4","s4.title":"About me",
+  "ab.p1":"I'm <strong>Juan Manuel Hruby</strong>, and on itch.io I go by <strong>NOHRU</strong>. I was born in <strong>Misiones</strong>, in northeastern Argentina, between the rainforest and the Paraná river. I now live in <strong>Buenos Aires</strong>, where I study game development.",
+  "ab.p2":"My main role is <span class=\"hl\">game design</span>: building systems, levels and choices that players understand with their hands before any tutorial. Small teams need everything, so I also program, make art, produce, and run localization when a project needs it.",
+  "ab.p3":"I'm drawn to games that say something about where they come from. <em>Lo que queda del río</em> is about the Paraná; <em>Ateles</em>, about a rainforest monkey; <em>Fútbol de Primera</em>, about how football is lived here.",
+  "sh.class":"Class","sh.origin":"Origin","sh.base":"Based in","sh.engine":"Engines","sh.engines":"Unity (main) · also Unreal, Construct and Ren'Py","sh.alias":"Alias","sh.skills":"Skills · tap one to see where I used it",
+  "s5.num":"Section 5","s5.title":"Contact","s5.sub":"I'm looking to join a team as a game designer. Get in touch.",
+  "ct.dev":"Work email","ct.personal":"Personal email","ct.copy":"Copy","ct.copied":"Copied ✓","ct.write":"Write","ct.open":"Open profile ↗","ct.games":"See games ↗",
+  "ft.note":"made on graph paper",
+  "f.all":"All","f.dev":"In development","f.web":"Playable in browser","f.uni":"University","f.own":"Jam & personal","f.skill":"Skill",
+  "c.open":"open sheet →","c.role":"My role:",
+  "ds.pitch":"Pitch","ds.role":"My role","ds.loop":"Core loop","ds.feat":"Design highlights","ds.team":"Team","ds.spec":"Fact sheet",
+  "sp.ctx":"Context","sp.genre":"Genre","sp.engine":"Engine","sp.plat":"Platform","sp.status":"Status","sp.rating":"itch rating",
+  "ds.play":"Play in browser ↗","ds.itch":"View on itch.io ↗","ds.site":"Open the site ↗","ds.solo":"Solo project",
+ }
+};
+
+/* ---------------- data ---------------- */
+const P = [
+ { id:"radio", feature:true, title:"Radio On Air", tags:["dev","uni"], skills:["systems","narrative"],
+   img:"assets/radio-2.jpg", banner:"assets/radio-cover.png", shots:["assets/radio-2.jpg","assets/radio-1.jpg","assets/radio-3.jpg","assets/radio-4.jpg"],
+   links:{itch:"https://radio-on-air.itch.io/radio-on-air"}, status:"dev",
+   ctx:{es:"Seminario de Integración · UADE · equipo indie · desde 2026",en:"Integration Seminar · UADE · indie team · since 2026"},
+   genre:{es:"Simulación narrativa 3D",en:"3D narrative simulation"}, engine:"Unity", plat:{es:"Windows (demo v0.33)",en:"Windows (v0.33 demo)"},
+   pitch:{es:"1986. El país está en guerra y sos Juan Ruiz, operador de la Agencia Nacional de Comunicaciones. Revisás pedidos, verificás documentos y decidís qué transmisiones salen al aire. Hasta que algo deja de cerrar.",
+          en:"1986. The country is at war and you are Juan Ruiz, a radio operator at the National Communications Agency. You review requests, verify documents and decide which transmissions go on air. Until something stops adding up."},
+   role:{es:"Game Design",en:"Game Design"},
+   roleDesc:{es:"Diseño de las mecánicas de verificación y de cómo cada decisión del operador alimenta la historia. Proyecto que seguimos desarrollando como equipo indie fuera de la materia.",
+             en:"Designed the verification mechanics and how each operator decision feeds the story. The team keeps developing it as an indie project beyond the course."},
+   loop:{es:["Llega un pedido","Verificar documentos","Aprobar o rechazar","Consecuencias"],en:["Request arrives","Verify documents","Approve or deny","Consequences"]},
+   feats:{es:["Verificación de firmas, licencias, fechas y registros como mecánica central.","Decidir sin saber el propósito de cada pedido: la información es incompleta a propósito.","Cuestionar a la Agencia tiene riesgos, así que obedecer también es una decisión.","Sesiones cortas pensadas para una jornada de trabajo por partida."],
+          en:["Checking signatures, licenses, dates and records is the core mechanic.","You decide without knowing what each request is for: missing information is deliberate.","Questioning the Agency is risky, so obeying is a choice too.","Short sessions built around one work shift per run."]},
+   team:{es:"Equipo indie Radio On Air",en:"Radio On Air indie team"} },
+
+ { id:"rio", title:"Lo que queda del río", tags:["web","own"], skills:["systems","narrative","prog"],
+   img:"assets/rio-1.jpg", banner:"assets/rio-2.jpg", shots:["assets/rio-1.jpg","assets/rio-2.jpg","assets/rio-3.jpg","assets/rio-4.jpg"],
+   links:{play:"https://nohru.itch.io/lo-que-queda-del-rio"}, status:"done",
+   ctx:{es:"Game jam · Liberen el Paraná",en:"Game jam · Liberen el Paraná"},
+   genre:{es:"Simulación narrativa · educativo",en:"Narrative simulation · educational"}, engine:"Unity", plat:{es:"Navegador (WebGL) y descarga",en:"Browser (WebGL) and download"},
+   pitch:{es:"Sos parte de una familia de pescadores del Delta del Paraná. Cada jornada pescás para pagar comida, luz, remedios y escuela, mientras el río se apaga. El propio Paraná narra la historia, y lo que dice depende de lo que pudiste pagar.",
+          en:"You're part of a fishing family in the Paraná Delta. Every day you fish to pay for food, power, medicine and school while the river fades. The Paraná itself narrates, and what it says depends on what you could afford."},
+   role:{es:"Game Design",en:"Game Design"},
+   roleDesc:{es:"Diseño del ciclo día/noche de pesca y gastos, y de cómo el estado del río se conecta con la economía de la familia.",
+             en:"Designed the day/night loop of fishing and expenses, and how the river's state ties into the family's economy."},
+   loop:{es:["Pescar de día","Vender de noche","Elegir qué pagar","El río cambia"],en:["Fish by day","Sell at night","Choose what to pay","The river changes"]},
+   feats:{es:["El río como narrador: su voz cambia según la jornada y tus decisiones.","Pesca en dos tiempos: cargar el lanzamiento y reaccionar con W/A/S/D cuando pica.","Sin pausa: el día avanza aunque no te muevas, el tiempo es un recurso.","Seis especies reales del Paraná: sábalo, boga, bagre, pacú, surubí y dorado."],
+          en:["The river as narrator: its voice changes with the day and your choices.","Two-beat fishing: charge the cast, then react with W/A/S/D when a fish bites.","No pause: the day moves on even if you stand still, so time is a resource.","Six real Paraná species: sábalo, boga, bagre, pacú, surubí and dorado."]},
+   team:{es:"Pedro Noriega, Juan Manuel Hruby, Alexis Mendoza",en:"Pedro Noriega, Juan Manuel Hruby, Alexis Mendoza"} },
+
+ { id:"asc", title:"Ascensum", tags:["dev","web","uni"], skills:["level","feel","production","loc","art"],
+   img:"assets/asc-1.jpg", banner:"assets/asc-cover.png", shots:["assets/asc-1.jpg","assets/asc-2.jpg","assets/asc-4.jpg","assets/asc-3.jpg"],
+   links:{play:"https://nohru.itch.io/ascensum"}, status:"dev", rating:"4.5 / 5",
+   ctx:{es:"Producción de Videojuegos · UADE · desde 2025",en:"Video Game Production · UADE · since 2025"},
+   genre:{es:"Plataformas 2D cooperativo local",en:"2D local co-op platformer"}, engine:"Unity", plat:{es:"Navegador · teclado y mando",en:"Browser · keyboard and gamepad"},
+   pitch:{es:"Dos jugadores, una torre. Hay que sincronizarse, saltar, rebotar en paredes y esquivar trampas para llegar juntos a la cima. Si uno se queda atrás, pierden los dos.",
+          en:"Two players, one tower. Sync up, jump, wall-jump and dodge traps to reach the top together. If one falls behind, both lose."},
+   role:{es:"Producción, Game y Level Design · Arte",en:"Production, Game & Level Design · Art"},
+   roleDesc:{es:"Dirigí la producción y el diseño: niveles, reglas cooperativas y ritmo. También hice arte, el teaser tráiler y coordiné la localización a 5 idiomas. Empezó como trabajo de la materia en 2025 y lo seguimos desarrollando con la mira puesta en Steam.",
+             en:"Led production and design: levels, co-op rules and pacing. Also did art, the teaser trailer, and coordinated localization into 5 languages. It started as a 2025 course project and we keep developing it with Steam in sight."},
+   loop:{es:["Coordinar","Saltar y rebotar","Morir juntos","Reintentar","Subir"],en:["Coordinate","Jump & wall-jump","Die together","Retry","Climb"]},
+   feats:{es:["Presentado en la Campus Party junto a Buenos Aires GameDevs.","Regla central: si uno se queda atrás, pierden los dos. La cooperación no es opcional.","Salto variable y wall-jump ajustados para teclado compartido y mando.","Pinchos, láseres y plataformas holográficas; estrellas ocultas y nivel bonus.","Contador de muertes por jugador: genera conversación (y culpas) entre los dos.","Localizado a inglés, español, portugués, ruso y chino simplificado."],
+          en:["Shown at Campus Party with Buenos Aires GameDevs.","Core rule: if one falls behind, both lose. Co-op isn't optional.","Variable jump and wall-jump tuned for shared keyboard and gamepad.","Spikes, lasers and holographic platforms; hidden stars and a bonus level.","Per-player death counter: it gets the pair talking (and blaming).","Localized to English, Spanish, Portuguese, Russian and Simplified Chinese."]},
+   team:{es:"Juan Manuel Hruby (producción, diseño, arte) · Pedro Noriega (programación, arte, QA, SFX) · Lautaro Lopez Lange (programación)",
+         en:"Juan Manuel Hruby (production, design, art) · Pedro Noriega (programming, art, QA, SFX) · Lautaro Lopez Lange (programming)"} },
+
+ { id:"ml", title:"Machine Learning", tags:["dev","web","uni"], skills:["systems","level","feel"],
+   img:"assets/ml-1.jpg", hover:"assets/ml-anim.gif", banner:"assets/ml-2.jpg", shots:["assets/ml-anim.gif","assets/ml-1.jpg","assets/ml-2.jpg","assets/ml-3.jpg","assets/ml-4.jpg"],
+   links:{play:"https://pinguino-dev.itch.io/machine-learning"}, status:"dev", rating:"4.5 / 5",
+   ctx:{es:"Sistemas de Juego · UADE · 2025",en:"Game Systems · UADE · 2025"},
+   genre:{es:"Plataformas de precisión · pixel art",en:"Precision platformer · pixel art"}, engine:"Unity", plat:{es:"Navegador y Windows",en:"Browser and Windows"},
+   pitch:{es:"Sos una IA que intenta escapar de un ciclo de iteraciones. Plataformas de precisión con niveles cada vez más brutales, donde cada fallo te hace más inteligente.",
+          en:"You're an AI trying to escape an endless loop of iterations. A precision platformer with increasingly brutal levels, where every failure makes you smarter."},
+   role:{es:"Game Designer · System Designer",en:"Game Designer · System Designer"},
+   roleDesc:{es:"Diseñé el sistema de loop progresivo: cada etapa completada se reinicia con nuevos obstáculos y sube la dificultad. Equipo de cinco, junto a level design y programación.",
+             en:"Designed the progressive loop system: each completed stage restarts with new obstacles and higher difficulty. Five-person team, alongside level design and programming."},
+   loop:{es:["Intentar","Morir","Iterar","Superar"],en:["Attempt","Die","Iterate","Overcome"]},
+   feats:{es:["La fantasía y la mecánica dicen lo mismo: morir es entrenar a la IA.","Control fluido y preciso, inspirado en los plataformas de precisión clásicos.","Curva de dificultad por niveles iterativos con obstáculos cada vez más exigentes.","Sin IA generativa en el contenido del juego."],
+          en:["Fantasy and mechanics say the same thing: dying is training the AI.","Fluid, precise control inspired by classic precision platformers.","Difficulty curve built on iterative levels with harsher obstacles.","No generative AI in the game's content."]},
+   team:{es:"Dusty (PM, programación) · Pingüino (game & level design, programación) · Juan (lead programmer, arte) · Nohru (game & system design) · PedronDesigns (SFX, arte, QA)",
+         en:"Dusty (PM, programming) · Pingüino (game & level design, programming) · Juan (lead programmer, art) · Nohru (game & system design) · PedronDesigns (SFX, art, QA)"} },
+
+ { id:"futbol", title:"Fútbol de Primera", tags:["dev","web","own"], skills:["systems","prog","web","art"],
+   img:"assets/futbol-og.jpg", banner:"assets/futbol-og.jpg", shots:["assets/futbol-og.jpg"],
+   links:{site:"https://futbol-de1era.vercel.app/"}, status:"dev", solo:true,
+   ctx:{es:"Proyecto personal",en:"Personal project"},
+   genre:{es:"Juegos diarios de fútbol · web",en:"Daily football games · web"}, engine:"Web", plat:{es:"Navegador (ES / PT / EN)",en:"Browser (ES / PT / EN)"},
+   pitch:{es:"Una colección de juegos de fútbol donde tu conocimiento es tu stat. Reto diario igual para todos, duelos 1 vs 1, modo carrera, modo DT y ligas con amigos. Gratis y sin instalar nada.",
+          en:"A collection of football games where your knowledge is your stat. A daily challenge shared by everyone, 1v1 duels, career mode, manager mode and leagues with friends. Free, nothing to install."},
+   role:{es:"Diseño y desarrollo completo",en:"Full design and development"},
+   roleDesc:{es:"Proyecto en solitario: diseño de cada juego, del sistema de progresión y retención, y desarrollo web.",
+             en:"Solo project: design of every game, the progression and retention systems, and the web build."},
+   loop:{es:["Reto del día","Acertar","Sumar a tu liga","Volver mañana"],en:["Daily challenge","Get it right","Climb your league","Come back tomorrow"]},
+   feats:{es:["Más de 13 juegos diarios: Adiviná el jugador, Trayectoria, El 11, Pirámide, Bingo futbolero y más.","Duelos 1 vs 1 por link o contra la compu: Tateti, El mejor 11, ¡MENTIRA!","Modo Carrera y Modo DT para sesiones largas.","Meta-progresión: ligas semanales con amigos, álbum de figuritas, tienda y reputación.","Archivo para jugar los días perdidos."],
+          en:["13+ daily games: Guess the player, Career path, The XI, Pyramid, Football bingo and more.","1v1 duels by link or vs. CPU: Tic-tac-toe, Best XI, LIAR!","Career Mode and Manager Mode for longer sessions.","Meta-progression: weekly leagues with friends, sticker album, shop and reputation.","Archive to replay missed days."]},
+   team:{es:"Juan Manuel Hruby",en:"Juan Manuel Hruby"} },
+
+ { id:"ateles", title:"Ateles", tags:["uni"], skills:["level","narrative","art"],
+   img:"assets/ateles-3.jpg", banner:"assets/ateles-cover.png", shots:["assets/ateles-3.jpg","assets/ateles-2.jpg","assets/ateles-1.jpg"],
+   links:{itch:"https://nohru.itch.io/ateles-demo"}, status:"proto",
+   ctx:{es:"Primer año · varias materias · UADE",en:"First year · several courses · UADE"},
+   genre:{es:"Aventura 2D de siluetas",en:"2D silhouette adventure"}, engine:"Unity", plat:{es:"Demo (nov. 2024)",en:"Demo (Nov 2024)"},
+   pitch:{es:"Un pequeño mono araña del Amazonas es capturado y alejado de su familia. Para volver, tiene que sobrevivir a los peligros de la selva.",
+          en:"A small spider monkey from the Amazon is captured and taken from its family. To get back, it has to survive the dangers of the rainforest."},
+   role:{es:"Game Design · Level Design · Programación · Arte 2D",en:"Game Design · Level Design · Programming · 2D Art"},
+   roleDesc:{es:"Mi primer proyecto integrador: diseño de la experiencia y de los obstáculos, combinando entregas de varias materias en un solo juego.",
+             en:"My first capstone project: designed the experience and obstacles, combining several courses into a single game."},
+   loop:{es:["Explorar","Detectar peligro","Esquivar / resolver","Avanzar"],en:["Explore","Spot danger","Dodge / solve","Move on"]},
+   feats:{es:["Estética de siluetas y atmósfera, en la línea de Limbo e Inside.","Narrativa sin texto: el objetivo (volver con la familia) se entiende jugando.","Llegó a demo jugable al cierre del primer año."],
+          en:["Silhouette art and mood in the spirit of Limbo and Inside.","Wordless storytelling: the goal (getting home) is clear through play.","Reached a playable demo by the end of first year."]},
+   team:{es:"Equipo de primer año (LPDA), con Pedro Noriega",en:"First-year team (LPDA), with Pedro Noriega"} },
+
+ { id:"golf", title:"Golf Odyssey", tags:["own"], skills:["level","prog"],
+   img:"assets/golf-1.jpg", banner:"assets/golf-cover.png", shots:["assets/golf-1.jpg"],
+   links:{itch:"https://nohru.itch.io/golf-odyssey"}, status:"proto", rating:"4.0 / 5",
+   ctx:{es:"Proyecto indie de 2 personas · 2025",en:"Two-person indie project · 2025"},
+   genre:{es:"Minigolf 2D cenital",en:"Top-down 2D minigolf"}, engine:"Unity", plat:{es:"Windows (prototipo v0.2)",en:"Windows (v0.2 prototype)"},
+   pitch:{es:"Minigolf con vista cenital: meter la pelota en el hoyo con la menor cantidad de golpes, esquivando obstáculos. Partidas cortas y controles simples.",
+          en:"Top-down minigolf: sink the ball in as few strokes as possible while avoiding obstacles. Short rounds, simple controls."},
+   role:{es:"Game Designer · Programación",en:"Game Designer · Programmer"},
+   roleDesc:{es:"Diseño del loop principal, la progresión de niveles y la interfaz, además de programación, en un equipo de dos.",
+             en:"Designed the core loop, level progression and UI, and programmed it, in a team of two."},
+   loop:{es:["Apuntar","Golpear","Rebotar","Embocar"],en:["Aim","Shoot","Bounce","Sink it"]},
+   feats:{es:["Una sola mecánica, muchos niveles: el desafío lo pone la geometría.","Progresión de niveles con obstáculos que se suman de a poco.","Pensado para partidas de pocos minutos."],
+          en:["One mechanic, many levels: geometry provides the challenge.","Level progression that adds obstacles gradually.","Built for rounds of a few minutes."]},
+   team:{es:"Juan Manuel Hruby · Pedro Noriega",en:"Juan Manuel Hruby · Pedro Noriega"} },
+
+ { id:"dlti", title:"Don't Let Them In", tags:["uni"], skills:["systems","level","narrative"],
+   img:"assets/dlti-1.jpg", banner:"assets/dlti-cover.jpg", shots:["assets/dlti-1.jpg","assets/dlti-cover.jpg","assets/dlti-2.jpg"],
+   links:{}, status:"proto",
+   ctx:{es:"Proyecto UADE · 2025",en:"UADE project · 2025"},
+   genre:{es:"Survival horror en primera persona",en:"First-person survival horror"}, engine:"Unreal Engine 5", plat:{es:"PC (prototipos)",en:"PC (prototypes)"},
+   pitch:{es:"Un survival horror en primera persona construido sobre la tensión: pocos recursos, enemigos que reaccionan a lo que hacés y una curva de miedo pensada de principio a fin.",
+          en:"A first-person survival horror built on tension: scarce resources, enemies that react to what you do, and a fear curve designed from start to finish."},
+   role:{es:"Lead Game Designer",en:"Lead Game Designer"},
+   roleDesc:{es:"Definí los pilares de diseño y escribí la documentación (GDD y level flow) para los primeros prototipos.",
+             en:"Defined the design pillars and wrote the documentation (GDD and level flow) for the early prototypes."},
+   loop:{es:["Explorar","Juntar recursos","Evitar al enemigo","Sobrevivir"],en:["Explore","Gather resources","Evade the enemy","Survive"]},
+   feats:{es:["Pilar 1: escasez de recursos, cada objeto es una decisión.","Pilar 2: comportamiento de la IA enemiga como fuente de tensión.","Pilar 3: curva de tensión del jugador diseñada nivel por nivel.","GDD y level flow escritos para guiar los prototipos."],
+          en:["Pillar 1: resource scarcity, every item is a decision.","Pillar 2: enemy AI behavior as the source of tension.","Pillar 3: player tension curve designed level by level.","GDD and level flow written to guide the prototypes."]},
+   team:{es:"Juan Manuel Hruby (lead game design) · Pedro · Agustín y equipo",en:"Juan Manuel Hruby (lead game design) · Pedro · Agustín and team"} },
+
+ { id:"biombo", title:"El Biombo del Infierno", tags:["uni"], skills:["narrative","prog"],
+   img:null, sketch:{es:"Novela visual · Ren'Py",en:"Visual novel · Ren'Py"}, shots:[],
+   links:{}, status:"finished",
+   ctx:{es:"Proyecto UADE · 2024",en:"UADE project · 2024"},
+   genre:{es:"Novela visual interactiva",en:"Interactive visual novel"}, engine:"Ren'Py", plat:{es:"PC (proyecto universitario)",en:"PC (university project)"},
+   pitch:{es:"Adaptación del cuento El biombo del infierno a una novela visual interactiva, donde las decisiones del jugador marcan el ritmo y la tensión del relato.",
+          en:"An adaptation of the short story El biombo del infierno into an interactive visual novel, where the player's choices set the pace and tension of the tale."},
+   role:{es:"Game Design · Diseño narrativo · Programación",en:"Game Design · Narrative Design · Programming"},
+   roleDesc:{es:"Diseñé las ramificaciones y las decisiones, escribí los guiones de diálogo y el flujo de escenas, e integré los recursos visuales y de audio.",
+             en:"Designed the branching and choices, wrote the dialogue scripts and scene flow, and integrated the visual and audio assets."},
+   loop:{es:["Leer la escena","Elegir","La historia se ramifica","Final"],en:["Read the scene","Choose","The story branches","Ending"]},
+   feats:{es:["Agencia del jugador a través de decisiones con peso.","Estructura narrativa ramificada y ritmo pensado para la tensión.","Atmósfera inmersiva con imagen y sonido integrados en Ren'Py."],
+          en:["Player agency through meaningful choices.","Branching narrative structure paced for tension.","Immersive atmosphere with visuals and sound integrated in Ren'Py."]},
+   team:{es:"Juan Manuel Hruby · Pedro Noriega",en:"Juan Manuel Hruby · Pedro Noriega"} }
+];
+const STATUS = {dev:{es:"En desarrollo",en:"In development"}, done:{es:"Publicado",en:"Released"}, proto:{es:"Prototipo",en:"Prototype"}, finished:{es:"Terminado",en:"Completed"}};
+const SKILLS = {
+  systems:{es:"Diseño de sistemas",en:"Systems design"}, level:{es:"Level design",en:"Level design"}, feel:{es:"Game feel",en:"Game feel"},
+  narrative:{es:"Diseño narrativo",en:"Narrative design"}, production:{es:"Producción",en:"Production"}, loc:{es:"Localización",en:"Localization"},
+  prog:{es:"Programación (Unity)",en:"Programming (Unity)"}, web:{es:"Desarrollo web",en:"Web development"}, art:{es:"Arte",en:"Art"}
+};
+const FILTERS = [["all","f.all"],["dev","f.dev"],["web","f.web"],["uni","f.uni"],["own","f.own"]];
+const PRINCIPLES = [
+  {t:{es:"El sistema cuenta la historia",en:"The system tells the story"},d:{es:"Prefiero que la narrativa salga de las reglas. En el río, lo que pagás cambia lo que el río te dice. En la radio, cada documento que aprobás empuja la trama.",en:"I'd rather the story come from the rules. In the river, what you pay for changes what the river tells you. In the radio, every document you approve pushes the plot."},e:{es:"→ Lo que queda del río, Radio On Air",en:"→ Lo que queda del río, Radio On Air"}},
+  {t:{es:"Fallar tiene que enseñar",en:"Failure should teach"},d:{es:"Morir rápido, reintentar al instante y entender qué salió mal. La dificultad es justa cuando el error es del jugador y no del control.",en:"Die fast, retry instantly, understand what went wrong. Difficulty is fair when the mistake is the player's, not the controls'."},e:{es:"→ Machine Learning, Ascensum",en:"→ Machine Learning, Ascensum"}},
+  {t:{es:"Jugar juntos, perder juntos",en:"Play together, lose together"},d:{es:"Una regla simple puede obligar a cooperar: en Ascensum, si uno se queda atrás pierden los dos, y el contador de muertes hace el resto.",en:"One simple rule can force cooperation: in Ascensum, if one falls behind both lose, and the death counter does the rest."},e:{es:"→ Ascensum",en:"→ Ascensum"}},
+  {t:{es:"Una razón para volver",en:"A reason to come back"},d:{es:"Diseñar el después de la partida: retos diarios compartidos, ligas con amigos y colecciones que crecen con el tiempo.",en:"Designing what happens after the session: shared daily challenges, leagues with friends and collections that grow over time."},e:{es:"→ Fútbol de Primera",en:"→ Fútbol de Primera"}}
+];
+const TIMELINE = [
+  {uade:true,when:{es:"2024 · 1er año",en:"2024 · 1st year"},what:{es:"Proyecto integrador de varias materias",en:"Multi-course capstone"},pid:"ateles",why:{es:"Primer juego en equipo, de idea a demo.",en:"First team game, from idea to demo."}},
+  {uade:true,when:{es:"2024 · 1er año",en:"2024 · 1st year"},what:{es:"Novela visual en Ren'Py",en:"Ren'Py visual novel"},pid:"biombo",why:{es:"Primer trabajo de diseño narrativo y ramificaciones.",en:"First narrative design and branching work."}},
+  {uade:true,when:{es:"2025 · Producción de Videojuegos",en:"2025 · Video Game Production"},what:{es:"Cooperativo local",en:"Local co-op"},pid:"asc",why:{es:"Primer proyecto liderando producción y diseño. Llegó a la Campus Party.",en:"First project leading production and design. It made it to Campus Party."}},
+  {uade:true,when:{es:"2025 · Sistemas de Juego",en:"2025 · Game Systems"},what:{es:"Plataformas de precisión",en:"Precision platformer"},pid:"ml",why:{es:"Diseño del sistema de loop progresivo.",en:"Designed the progressive loop system."}},
+  {uade:true,when:{es:"2025 · Proyecto UADE",en:"2025 · UADE project"},what:{es:"Survival horror en UE5",en:"UE5 survival horror"},pid:"dlti",why:{es:"Primer rol como Lead Game Designer.",en:"First role as Lead Game Designer."}},
+  {uade:false,when:{es:"2025 · Proyecto indie",en:"2025 · Indie project"},what:{es:"Prototipo de minigolf",en:"Minigolf prototype"},pid:"golf",why:{es:"Loop, progresión de niveles e interfaz en un equipo de dos.",en:"Core loop, level progression and UI in a team of two."}},
+  {uade:true,when:{es:"2026 · Seminario de Integración",en:"2026 · Integration Seminar"},what:{es:"Simulación narrativa",en:"Narrative sim"},pid:"radio",why:{es:"Sigue en desarrollo como equipo indie.",en:"Still in development as an indie team."}},
+  {uade:false,when:{es:"2026 · Game jam",en:"2026 · Game jam"},what:{es:"Liberen el Paraná",en:"Liberen el Paraná"},pid:"rio",why:{es:"Un juego sobre el río de mi provincia.",en:"A game about the river from my home province."}},
+  {uade:false,when:{es:"En desarrollo",en:"In progress"},what:{es:"Proyecto web en solitario",en:"Solo web project"},pid:"futbol",why:{es:"Diseño de retención y juegos diarios.",en:"Retention design and daily games."}}
+];
+
+/* ---------------- state ---------------- */
+let lang = "es";
+try{ const s = localStorage.getItem("nohru-lang"); if(s==="es"||s==="en") lang=s; else if((navigator.language||"").slice(0,2)!=="es") lang="en"; }catch(e){}
+let filter = "all", skillFilter = null;
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const t = k=>T[lang][k] ?? k;
+const L = o=> (o && typeof o==="object") ? (o[lang] ?? o.es) : o;
+
+function applyStatic(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ const v=T[lang][el.dataset.i18n]; if(v!=null) el.innerHTML=v; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{ const v=T[lang][el.dataset.i18nHtml]; if(v!=null) el.innerHTML=v; });
+  $("#lang-es").setAttribute("aria-pressed", lang==="es"); $("#lang-en").setAttribute("aria-pressed", lang==="en");
+}
+
+function renderFilters(){
+  const box = $("#filters");
+  let h = FILTERS.map(([k,key])=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${!skillFilter && filter===k}">${esc(t(key))}</button>`).join("");
+  if(skillFilter) h += `<button type="button" class="chip skillf" data-clear="1" aria-pressed="true">${esc(t("f.skill"))}: ${esc(L(SKILLS[skillFilter]))} ✕</button>`;
+  box.innerHTML = h;
+}
+function sketchHTML(p){
+  return `<div class="sketch" role="img" aria-label="${esc(p.title)}"><div><b>${esc(p.title)}</b><span>${esc(L(p.sketch))}</span></div></div>`;
+}
+function renderGrid(){
+  const grid = $("#grid");
+  grid.innerHTML = P.map((p,i)=>{
+    const st = STATUS[p.status];
+    return `<button type="button" class="card${p.feature?" feature":""}" data-i="${i}" data-id="${p.id}" aria-label="${esc(p.title)}">
+      <div class="shot">${p.img?`<img src="${p.img}" alt="${esc(p.title)}" loading="${i<3?"eager":"lazy"}" ${p.hover?`data-hover="${p.hover}" data-still="${p.img}"`:""}>`:sketchHTML(p)}<span class="stamp${p.status==="done"||p.status==="finished"?" done":""}">${esc(L(st))}</span></div>
+      <div class="meta">
+        <span class="ctx mono">${esc(L(p.ctx))}</span>
+        <h3>${esc(p.title)}</h3>
+        <p class="pitch">${esc(L(p.pitch))}</p>
+        <p class="myrole">${esc(t("c.role"))} <b>${esc(L(p.role))}</b></p>
+        <span class="open">${esc(t("c.open"))}</span>
+      </div></button>`;
+  }).join("");
+  applyFilter();
+}
+function matches(p){
+  if(skillFilter) return p.skills.includes(skillFilter);
+  return filter==="all" || p.tags.includes(filter);
+}
+function applyFilter(){
+  let n=0;
+  document.querySelectorAll(".card").forEach(c=>{
+    const p = P[+c.dataset.i]; const ok = matches(p); if(ok) n++;
+    c.hidden = !ok && !skillFilter; c.classList.toggle("dim", !ok && !!skillFilter);
+    c.classList.toggle("feature", !!p.feature && filter==="all" && !skillFilter);
+  });
+  $("#empty").hidden = n>0;
+}
+function renderPrinciples(){
+  $("#principles").innerHTML = PRINCIPLES.map(p=>`<div class="pr"><h3>${esc(L(p.t))}</h3><p>${esc(L(p.d))}</p><span class="ev">${esc(L(p.e))}</span></div>`).join("");
+}
+function renderTimeline(){
+  $("#timeline").innerHTML = TIMELINE.map(x=>{
+    const p = P.find(q=>q.id===x.pid);
+    return `<li class="${x.uade?"uade":""}"><span class="when mono">${esc(L(x.when))}</span><span class="what">${esc(L(x.what))} · <button type="button" data-open="${x.pid}">${esc(p.title)}</button></span><span class="why">${esc(L(x.why))}</span></li>`;
+  }).join("");
+}
+function renderSkills(){
+  const box = $("#skills"); const cap = box.querySelector(".cap");
+  box.innerHTML=""; box.appendChild(cap);
+  Object.keys(SKILLS).forEach(k=>{
+    const n = P.filter(p=>p.skills.includes(k)).length;
+    const b = document.createElement("button"); b.type="button"; b.className="skill"; b.dataset.skill=k;
+    b.innerHTML = `${esc(L(SKILLS[k]))}<small>×${n}</small>`; box.appendChild(b);
+  });
+}
+function renderAll(){ applyStatic(); renderFilters(); renderGrid(); renderPrinciples(); renderTimeline(); renderSkills(); if(dlg.open) openSheet(cur, true); }
+
+/* ---------------- events ---------------- */
+function setLang(l){ lang=l; try{localStorage.setItem("nohru-lang",l)}catch(e){} renderAll(); }
+$("#lang-es").onclick=()=>setLang("es"); $("#lang-en").onclick=()=>setLang("en");
+$("#filters").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.clear){ skillFilter=null; } else { filter=b.dataset.f; skillFilter=null; }
+  renderFilters(); applyFilter();
+});
+$("#skills").addEventListener("click",e=>{
+  const b=e.target.closest(".skill"); if(!b) return;
+  skillFilter=b.dataset.skill; renderFilters(); applyFilter();
+  document.getElementById("proyectos").scrollIntoView();
+});
+$("#grid").addEventListener("click",e=>{ const c=e.target.closest(".card"); if(c) openSheet(+c.dataset.i); });
+$("#grid").addEventListener("mouseover",e=>{ const im=e.target.closest(".card")?.querySelector("img[data-hover]"); if(im) im.src=im.dataset.hover; });
+$("#grid").addEventListener("mouseout",e=>{ const c=e.target.closest(".card"); if(c && !c.contains(e.relatedTarget)){ const im=c.querySelector("img[data-hover]"); if(im) im.src=im.dataset.still; }});
+$("#timeline").addEventListener("click",e=>{ const b=e.target.closest("[data-open]"); if(b) openSheet(P.findIndex(p=>p.id===b.dataset.open)); });
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
+  const el=document.getElementById(b.dataset.copy); const txt=el.textContent.trim();
+  const done=()=>{ b.textContent=t("ct.copied"); b.classList.add("ok"); setTimeout(()=>{b.textContent=t("ct.copy"); b.classList.remove("ok")},1800); };
+  const fallback=()=>{ const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); };
+  try{ navigator.clipboard.writeText(txt).then(done,fallback); }catch(err){ fallback(); }
+}));
+
+/* ---------------- design sheet ---------------- */
+const dlg = $("#sheet"); let cur = 0;
+function loopSVG(steps){
+  const W=380,H=300,cx=W/2,cy=H/2,n=steps.length,r=104;
+  const pts = steps.map((s,i)=>{ const a=-Math.PI/2 + i*2*Math.PI/n; return [cx+r*Math.cos(a)*1.12, cy+r*Math.sin(a)]; });
+  let arcs="";
+  for(let i=0;i<n;i++){
+    const a1=-Math.PI/2+i*2*Math.PI/n+0.32, a2=-Math.PI/2+(i+1)*2*Math.PI/n-0.32;
+    const x1=cx+r*Math.cos(a1)*1.12,y1=cy+r*Math.sin(a1),x2=cx+r*Math.cos(a2)*1.12,y2=cy+r*Math.sin(a2);
+    arcs+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${(r*1.12).toFixed(1)} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="var(--ink-faint)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#ah)"/>`;
+  }
+  const nodes = pts.map(([x,y],i)=>`<g class="ln" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-62" y="-17" width="124" height="34" rx="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><text text-anchor="middle" dy="4.5" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--ink)">${esc(steps[i])}</text><circle cx="-62" cy="-17" r="9" fill="var(--accent)"/><text x="-62" y="-13" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--paper)">${i+1}</text></g>`).join("");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)").matches ? "" :
+    `<circle r="5" fill="var(--accent)"><animateMotion dur="${n*1.6}s" repeatCount="indefinite" path="M${cx} ${cy-r} A${r*1.12} ${r} 0 1 1 ${cx-0.01} ${cy-r}"/></circle>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(steps.join(" → "))}"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink-faint)"/></marker></defs><ellipse cx="${cx}" cy="${cy}" rx="${r*1.12}" ry="${r}" fill="none" stroke="var(--grid-strong)" stroke-width="1"/>${arcs}${motion}${nodes}<text x="${cx}" y="${cy+5}" text-anchor="middle" font-family="Kalam, cursive" font-size="16" fill="var(--accent)">loop</text></svg>`;
+}
+function openSheet(i, keep){
+  cur=(i+P.length)%P.length; const p=P[cur];
+  $("#ds-crumb").textContent = `${t("ds.spec")} · ${String(cur+1).padStart(2,"0")}/${String(P.length).padStart(2,"0")} · ${p.title}`;
+  const links = [];
+  if(p.links.play) links.push(`<a class="btn primary" href="${p.links.play}" target="_blank" rel="noopener">${esc(t("ds.play"))}</a>`);
+  if(p.links.itch) links.push(`<a class="btn primary" href="${p.links.itch}" target="_blank" rel="noopener">${esc(t("ds.itch"))}</a>`);
+  if(p.links.site) links.push(`<a class="btn primary" href="${p.links.site}" target="_blank" rel="noopener">${esc(t("ds.site"))}</a>`);
+  const spec = [["sp.ctx",L(p.ctx)],["sp.genre",L(p.genre)],["sp.engine",p.engine],["sp.plat",L(p.plat)],["sp.status",L(STATUS[p.status])]];
+  if(p.rating) spec.push(["sp.rating","★ "+p.rating]);
+  $("#ds-body").innerHTML = `
+    ${p.banner?`<img class="ds-banner" src="${p.banner}" alt="">`:""}
+    <div class="ds-title"><h2 id="ds-title">${esc(p.title)}</h2><span class="stamp${p.status==="done"||p.status==="finished"?" done":""}" style="position:static">${esc(L(STATUS[p.status]))}</span></div>
+    <span class="mono" style="color:var(--ink-faint)">${esc(L(p.genre))}</span>
+    <div class="ds-grid">
+      <div>
+        <h4>${esc(t("ds.pitch"))}</h4><p class="pitch">${esc(L(p.pitch))}</p>
+        <h4>${esc(t("ds.role"))}</h4><div class="myrole-box"><b>${esc(L(p.role))}</b><p>${esc(L(p.roleDesc))}</p></div>
+        <h4>${esc(t("ds.feat"))}</h4><ul>${L(p.feats).map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+        <h4>${esc(t("ds.team"))}</h4><p style="color:var(--ink-soft)">${p.solo?esc(t("ds.solo")):esc(L(p.team))}</p>
+      </div>
+      <div>
+        <div class="gallery">${p.shots.length?`<img class="main" id="g-main" src="${p.shots[0]}" alt="${esc(p.title)}">`:sketchHTML(p)}
+          ${p.shots.length>1?`<div class="thumbs">${p.shots.map((s,k)=>`<button type="button" data-src="${s}" aria-current="${k===0}" aria-label="${k+1}"><img src="${s}" alt=""></button>`).join("")}</div>`:""}
+        </div>
+        <h4>${esc(t("ds.loop"))}</h4><div class="loopbox">${loopSVG(L(p.loop))}</div>
+        <dl class="spec">${spec.map(([k,v])=>`<dt>${esc(t(k))}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+        <div class="links">${links.join("")}</div>
+      </div>
+    </div>`;
+  $("#ds-body").querySelectorAll(".thumbs button").forEach(b=>b.addEventListener("click",()=>{
+    $("#g-main").src=b.dataset.src; $("#ds-body").querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-current", x===b));
+  }));
+  if(!keep) $("#ds-body").scrollTop=0;
+  if(!dlg.open){ try{ dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); } }
+}
+$("#ds-close").onclick=()=>dlg.close();
+$("#ds-prev").onclick=()=>openSheet(cur-1);
+$("#ds-next").onclick=()=>openSheet(cur+1);
+dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
+dlg.addEventListener("keydown",e=>{ if(e.key==="ArrowRight") openSheet(cur+1); if(e.key==="ArrowLeft") openSheet(cur-1); });
+
+renderAll();
+
+/* hero collage */
+$("#collage").addEventListener("click",e=>{ const b=e.target.closest("[data-open]"); if(b) openSheet(P.findIndex(p=>p.id===b.dataset.open)); });
+})();
+</script>
+</body>
+</html>
