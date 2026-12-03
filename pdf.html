@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Juan Manuel Hruby · Game Designer · CV</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Kalam:wght@700&display=swap">
+<style>
+/* Printable A4 version of the portfolio. Two pages: CV, then all projects. */
+:root{
+  --paper:#F7F8F4; --ink:#172248; --ink-soft:#3A4466; --ink-faint:#5E6684; --line:rgba(23,34,72,.16);
+  --accent:#B3402A; --grid:rgba(52,92,160,.07); --dark:#0D1220;
+  --f-display:"Archivo","Arial Narrow",sans-serif; --f-body:"IBM Plex Sans","Segoe UI",sans-serif; --f-mono:"IBM Plex Mono",Consolas,monospace; --f-hand:"Kalam","Segoe Print",cursive;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;background:#888}
+body{font:9.2pt/1.45 var(--f-body);color:var(--ink)}
+.page{width:210mm;height:297mm;background:var(--paper);position:relative;overflow:hidden;margin:0 auto 10mm;page-break-after:always;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:6mm 6mm}
+.page:last-child{page-break-after:auto;margin-bottom:0}
+@media print{html,body{background:none}.page{margin:0}}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--f-mono);font-size:7pt;letter-spacing:.06em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1}
+p{margin:0}
+html:not([lang=es]) [data-l=es],html:not([lang=en]) [data-l=en]{display:none!important}
+
+/* header band */
+.band{background:var(--dark);color:#F2F5FB;padding:11mm 14mm 9mm;display:grid;grid-template-columns:auto 1fr;gap:8mm;align-items:center}
+.logo{width:42mm;height:22.7mm;background:#fff;-webkit-mask:url(assets/nohru-mark.png) center/contain no-repeat;mask:url(assets/nohru-mark.png) center/contain no-repeat}
+.band h1{font-size:26pt;font-weight:900;font-variation-settings:"wdth" 112;letter-spacing:-.01em}
+.band .role{font-family:var(--f-display);font-size:12pt;font-weight:700;margin-top:2mm;color:#F0805C}
+.band .role span{color:#CDD5E8;font-weight:600}
+.contact{display:flex;flex-wrap:wrap;gap:1.5mm 5mm;margin-top:3.5mm;font-size:8.2pt;color:#CDD5E8}
+.contact b{color:#fff;font-weight:600}
+
+/* page 1 body */
+.body{display:grid;grid-template-columns:62mm 1fr;gap:9mm;padding:9mm 14mm 0}
+.side{display:flex;flex-direction:column;gap:6mm}
+.blk h4{margin:0 0 2mm;color:var(--accent);font:500 7pt var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:1.2mm}
+.blk p,.blk li{color:var(--ink-soft)}
+.blk ul{margin:0;padding-left:4mm}
+.blk li+li{margin-top:1mm}
+.chips{display:flex;flex-wrap:wrap;gap:1.4mm}
+.chips span{border:1px solid var(--line);border-radius:1mm;padding:.6mm 1.8mm;font-size:7.6pt;color:var(--ink);background:#fff}
+.summary{font-size:9.6pt;color:var(--ink)!important}
+.main h2{font-size:14pt;font-weight:900;font-variation-settings:"wdth" 115;text-transform:uppercase;margin-bottom:4mm}
+.feat{display:grid;grid-template-columns:34mm 1fr;gap:4mm;padding-bottom:4.2mm;margin-bottom:4.2mm;border-bottom:1px dashed var(--line)}
+.feat:last-child{border-bottom:0}
+.feat img{width:34mm;height:22mm;object-fit:cover;border:1px solid var(--line);background:#ddd}
+.feat h3{font-size:11.5pt;font-weight:800;font-variation-settings:"wdth" 105}
+.meta{color:var(--ink-faint);margin:1mm 0 1.5mm}
+.tags{display:flex;flex-wrap:wrap;gap:1.2mm;margin:1.2mm 0 1.6mm}
+.tags span{font:500 6.8pt var(--f-mono);border:1px solid var(--line);border-radius:.8mm;padding:.3mm 1.4mm;color:var(--ink-soft);background:#fff}
+.tags .r{border-color:var(--accent);color:var(--accent);font-weight:600}
+.did{list-style:none;margin:1.2mm 0 0;padding:0;display:grid;gap:.8mm}
+.did li{position:relative;padding-left:3.6mm;color:var(--ink);font-weight:500;font-size:8.6pt}
+.did li::before{content:"";position:absolute;left:0;top:1.6mm;width:1.6mm;height:1.6mm;background:var(--accent);transform:rotate(45deg)}
+.foot{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;justify-content:space-between;color:var(--ink-faint);font-size:7.4pt;border-top:1px solid var(--line);padding-top:2mm}
+.foot .hand{font-family:var(--f-hand);color:var(--accent);font-size:9pt}
+
+/* page 2 grid */
+.p2head{padding:12mm 14mm 6mm;display:flex;justify-content:space-between;align-items:end;gap:8mm}
+.p2head h2{font-size:22pt;font-weight:900;font-variation-settings:"wdth" 118;text-transform:uppercase}
+.p2head p{color:var(--ink-soft);max-width:80mm;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm 6mm;padding:0 14mm}
+.card{display:flex;flex-direction:column;gap:1.2mm}
+.card .shot{background:#fff;padding:1.4mm;border:1px solid var(--line);box-shadow:0 1.5mm 3mm -2mm rgba(23,34,72,.35)}
+.card img,.card .sk{display:block;width:100%;height:30mm;object-fit:cover;background:#ddd}
+.card .sk{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(-45deg,transparent 0 2mm,rgba(52,92,160,.14) 2mm 2.25mm),var(--paper);border:1px dashed var(--ink-faint);font-family:var(--f-display);font-weight:900;font-size:10pt;text-transform:uppercase;padding:2mm}
+.card h3{font-size:10.5pt;font-weight:800;font-variation-settings:"wdth" 105;margin-top:1mm}
+.card p{color:var(--ink-soft);font-size:8.2pt}
+.card .lnk{font-size:7.2pt;color:var(--accent);font-family:var(--f-mono);word-break:break-all}
+</style>
+<script>
+  const q = new URLSearchParams(location.search).get("lang");
+  if(q==="en"){ document.documentElement.lang = "en"; document.title = "Juan Manuel Hruby · Game Designer · Resume"; }
+</script>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<section class="page">
+  <header class="band">
+    <div class="logo" role="img" aria-label="NOHRU"></div>
+    <div>
+      <h1>Juan Manuel Hruby</h1>
+      <p class="role">Game Designer <span data-l="es">· sistemas, niveles y game feel</span><span data-l="en">· systems, levels and game feel</span></p>
+      <div class="contact">
+        <span><b>nohrugames@gmail.com</b></span>
+        <a href="https://juanmahru.github.io/"><b>juanmahru.github.io</b></a>
+        <a href="https://www.linkedin.com/in/juan-manuel-hruby-468898333/">linkedin.com/in/juan-manuel-hruby-468898333</a>
+        <a href="https://nohru.itch.io/">nohru.itch.io</a>
+        <span>Buenos Aires, Argentina</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+    <aside class="side">
+      <div class="blk">
+        <h4><span data-l="es">Perfil</span><span data-l="en">Profile</span></h4>
+        <p class="summary" data-l="es">Game designer de Misiones, Argentina. Estudio Desarrollo de Videojuegos en UADE. 9 proyectos en Unity, Unreal Engine 5, Ren'Py y web, en equipos de 2 a 8 personas y en solitario. Experiencia como Lead Game Designer, en producción y en localización.</p>
+        <p class="summary" data-l="en">Game designer from Misiones, Argentina. Video Game Development student at UADE. 9 projects in Unity, Unreal Engine 5, Ren'Py and web, in teams of 2 to 8 and solo. Experience as Lead Game Designer, in production and in localization.</p>
+      </div>
+      <div class="blk">
+        <h4><span data-l="es">Habilidades</span><span data-l="en">Skills</span></h4>
+        <div class="chips" data-l="es"><span>Game design</span><span>Diseño de sistemas</span><span>Level design</span><span>Game feel</span><span>Diseño narrativo</span><span>GDD y level flow</span><span>Curvas de dificultad</span><span>Retención</span><span>Producción</span><span>Localización</span></div>
+        <div class="chips" data-l="en"><span>Game design</span><span>Systems design</span><span>Level design</span><span>Game feel</span><span>Narrative design</span><span>GDD & level flow</span><span>Difficulty curves</span><span>Retention</span><span>Production</span><span>Localization</span></div>
+      </div>
+      <div class="blk">
+        <h4><span data-l="es">Herramientas</span><span data-l="en">Tools</span></h4>
+        <div class="chips"><span>Unity</span><span>Unreal Engine 5</span><span>Ren'Py</span><span>Construct</span><span>Web</span></div>
+      </div>
+      <div class="blk">
+        <h4><span data-l="es">Formación</span><span data-l="en">Education</span></h4>
+        <p data-l="es"><b style="color:var(--ink)">Licenciatura en Desarrollo de Videojuegos</b><br>UADE, Buenos Aires · Marzo 2024 – en curso</p>
+        <p data-l="en"><b style="color:var(--ink)">Bachelor's in Video Game Development</b><br>UADE, Buenos Aires · March 2024 – present</p>
+      </div>
+      <div class="blk">
+        <h4><span data-l="es">Destacados</span><span data-l="en">Highlights</span></h4>
+        <ul data-l="es">
+          <li>Ascensum presentado en la Campus Party con Buenos Aires GameDevs.</li>
+          <li>Ascensum y Machine Learning: 4.5/5 en itch.io.</li>
+          <li>Localización de Ascensum a 5 idiomas.</li>
+          <li>Game jam Liberen el Paraná (2026).</li>
+        </ul>
+        <ul data-l="en">
+          <li>Ascensum shown at Campus Party with Buenos Aires GameDevs.</li>
+          <li>Ascensum and Machine Learning: rated 4.5/5 on itch.io.</li>
+          <li>Localized Ascensum into 5 languages.</li>
+          <li>Liberen el Paraná game jam (2026).</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main">
+      <h2><span data-l="es">Proyectos destacados</span><span data-l="en">Featured projects</span></h2>
+
+      <article class="feat">
+        <img src="assets/radio-2.jpg" alt="Radio On Air">
+        <div>
+          <h3>Radio On Air</h3>
+          <div class="tags"><span class="r">Game Design</span><span data-l="es">8 personas</span><span data-l="en">8 people</span><span>Unity</span><span data-l="es">2026 – actualidad</span><span data-l="en">2026 – present</span></div>
+          <p data-l="es">Un operador de radio decide qué sale al aire en 1986.</p>
+          <p data-l="en">A radio operator decides what goes on air in 1986.</p>
+          <ul class="did" data-l="es"><li>Mecánicas de verificación de documentos</li><li>Decisiones con consecuencias en la historia</li><li>Ritmo de una jornada por partida</li></ul>
+          <ul class="did" data-l="en"><li>Document verification mechanics</li><li>Choices with consequences in the story</li><li>Pacing built around one work shift</li></ul>
+        </div>
+      </article>
+
+      <article class="feat">
+        <img src="assets/asc-1.jpg" alt="Ascensum">
+        <div>
+          <h3>Ascensum</h3>
+          <div class="tags"><span class="r" data-l="es">Producción, Game y Level Design · Arte</span><span class="r" data-l="en">Production, Game & Level Design · Art</span><span data-l="es">2 personas</span><span data-l="en">2 people</span><span>Unity</span><span data-l="es">2025 – actualidad</span><span data-l="en">2025 – present</span></div>
+          <p data-l="es">Plataformas cooperativo: si uno se queda atrás, pierden los dos.</p>
+          <p data-l="en">Co-op platformer: if one falls behind, both lose.</p>
+          <ul class="did" data-l="es"><li>Regla cooperativa y diseño de niveles</li><li>Salto variable y wall-jump</li><li>Producción y localización a 5 idiomas</li></ul>
+          <ul class="did" data-l="en"><li>Co-op rule and level design</li><li>Variable jump and wall-jump</li><li>Production and localization into 5 languages</li></ul>
+        </div>
+      </article>
+
+      <article class="feat">
+        <img src="assets/dlti-1.jpg" alt="Don't Let Them In">
+        <div>
+          <h3>Don't Let Them In</h3>
+          <div class="tags"><span class="r">Lead Game Designer</span><span data-l="es">4 personas</span><span data-l="en">4 people</span><span>Unreal Engine 5</span><span>2025</span></div>
+          <p data-l="es">Survival horror en primera persona construido sobre la tensión.</p>
+          <p data-l="en">First-person survival horror built on tension.</p>
+          <ul class="did" data-l="es"><li>Pilares: escasez, IA enemiga y tensión</li><li>GDD y level flow</li><li>Curva de tensión del jugador</li></ul>
+          <ul class="did" data-l="en"><li>Pillars: scarcity, enemy AI, tension</li><li>GDD and level flow</li><li>Player tension curve</li></ul>
+        </div>
+      </article>
+
+      <article class="feat">
+        <img src="assets/ml-1.jpg" alt="Machine Learning">
+        <div>
+          <h3>Machine Learning</h3>
+          <div class="tags"><span class="r">Lead Game & System Designer</span><span data-l="es">4 personas</span><span data-l="en">4 people</span><span>Unity</span><span>2025</span></div>
+          <p data-l="es">Plataformas de precisión: sos una IA que aprende muriendo.</p>
+          <p data-l="en">Precision platformer: you're an AI that learns by dying.</p>
+          <ul class="did" data-l="es"><li>Sistema de loop progresivo de etapas</li><li>Curva de dificultad</li><li>Diseño de sistemas</li></ul>
+          <ul class="did" data-l="en"><li>Progressive stage loop system</li><li>Difficulty curve</li><li>Systems design</li></ul>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <span data-l="es">Portfolio interactivo con fichas de diseño y capturas: <b>juanmahru.github.io</b></span>
+    <span data-l="en">Interactive portfolio with design sheets and screenshots: <b>juanmahru.github.io</b></span>
+    <span class="hand">1 / 2</span>
+  </footer>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page">
+  <div class="p2head">
+    <h2><span data-l="es">Todos los proyectos</span><span data-l="en">All projects</span></h2>
+    <p data-l="es">Cada proyecto tiene su ficha completa (loop, qué diseñé y capturas) en el portfolio web.</p>
+    <p data-l="en">Every project has a full design sheet (core loop, what I designed, screenshots) on the web portfolio.</p>
+  </div>
+  <div class="grid">
+    <a class="card" href="https://radio-on-air.itch.io/radio-on-air"><div class="shot"><img src="assets/radio-1.jpg" alt=""></div><h3>Radio On Air</h3><div class="tags"><span class="r">Game Design</span><span data-l="es">8 personas</span><span data-l="en">8 people</span><span>Unity</span></div><p data-l="es">Simulación narrativa 3D. En desarrollo.</p><p data-l="en">3D narrative sim. In development.</p><span class="lnk">radio-on-air.itch.io</span></a>
+    <a class="card" href="https://nohru.itch.io/ascensum"><div class="shot"><img src="assets/asc-2.jpg" alt=""></div><h3>Ascensum</h3><div class="tags"><span class="r" data-l="es">Producción · Game Design</span><span class="r" data-l="en">Production · Game Design</span><span data-l="es">2 personas</span><span data-l="en">2 people</span><span>Unity</span></div><p data-l="es">Plataformas 2D cooperativo local. Campus Party.</p><p data-l="en">2D local co-op platformer. Campus Party.</p><span class="lnk">nohru.itch.io/ascensum</span></a>
+    <a class="card" href="https://juanmahru.github.io/"><div class="shot"><img src="assets/dlti-1.jpg" alt=""></div><h3>Don't Let Them In</h3><div class="tags"><span class="r">Lead Game Designer</span><span data-l="es">4 personas</span><span data-l="en">4 people</span><span>UE5</span></div><p data-l="es">Survival horror en primera persona. 2025.</p><p data-l="en">First-person survival horror. 2025.</p><span class="lnk">juanmahru.github.io</span></a>
+    <a class="card" href="https://pinguino-dev.itch.io/machine-learning"><div class="shot"><img src="assets/ml-2.jpg" alt=""></div><h3>Machine Learning</h3><div class="tags"><span class="r">Lead Game & System Design</span><span data-l="es">4 personas</span><span data-l="en">4 people</span><span>Unity</span></div><p data-l="es">Plataformas de precisión. 4.5/5 en itch.io.</p><p data-l="en">Precision platformer. Rated 4.5/5 on itch.io.</p><span class="lnk">pinguino-dev.itch.io/machine-learning</span></a>
+    <a class="card" href="https://nohru.itch.io/lo-que-queda-del-rio"><div class="shot"><img src="assets/rio-1.jpg" alt=""></div><h3>Lo que queda del río</h3><div class="tags"><span class="r">Game Design</span><span data-l="es">2 personas</span><span data-l="en">2 people</span><span>Unity</span></div><p data-l="es">Simulación narrativa. Game jam 2026.</p><p data-l="en">Narrative sim. Game jam 2026.</p><span class="lnk">nohru.itch.io/lo-que-queda-del-rio</span></a>
+    <a class="card" href="https://futbol-de1era.vercel.app/"><div class="shot"><img src="assets/futbol-og.jpg" alt=""></div><h3>Fútbol de Primera</h3><div class="tags"><span class="r" data-l="es">Diseño y desarrollo</span><span class="r" data-l="en">Design & development</span><span>Solo</span><span>Web</span></div><p data-l="es">Más de 13 juegos diarios de fútbol. En desarrollo.</p><p data-l="en">13+ daily football games. In development.</p><span class="lnk">futbol-de1era.vercel.app</span></a>
+    <a class="card" href="https://nohru.itch.io/golf-odyssey"><div class="shot"><img src="assets/golf-1.jpg" alt=""></div><h3>Golf Odyssey</h3><div class="tags"><span class="r">Game Design</span><span data-l="es">2 personas</span><span data-l="en">2 people</span><span>Unity</span></div><p data-l="es">Minigolf cenital. Prototipo, 2025.</p><p data-l="en">Top-down minigolf. Prototype, 2025.</p><span class="lnk">nohru.itch.io/golf-odyssey</span></a>
+    <a class="card" href="https://nohru.itch.io/ateles-demo"><div class="shot"><img src="assets/ateles-3.jpg" alt=""></div><h3>Ateles</h3><div class="tags"><span class="r">Game & Level Design</span><span data-l="es">2 personas</span><span data-l="en">2 people</span><span>Unity</span></div><p data-l="es">Aventura de siluetas. Demo, 2024.</p><p data-l="en">Silhouette adventure. Demo, 2024.</p><span class="lnk">nohru.itch.io/ateles-demo</span></a>
+    <a class="card" href="https://juanmahru.github.io/"><div class="shot"><div class="sk">El Biombo<br>del Infierno</div></div><h3>El Biombo del Infierno</h3><div class="tags"><span class="r" data-l="es">Diseño narrativo</span><span class="r" data-l="en">Narrative design</span><span data-l="es">2 personas</span><span data-l="en">2 people</span><span>Ren'Py</span></div><p data-l="es">Novela visual con decisiones. 2024.</p><p data-l="en">Visual novel with choices. 2024.</p><span class="lnk">juanmahru.github.io</span></a>
+  </div>
+  <footer class="foot">
+    <span>Juan Manuel Hruby (NOHRU) · nohrugames@gmail.com · juanmahru.github.io</span>
+    <span class="hand">2 / 2</span>
+  </footer>
+</section>
+</body>
+</html>
