@@ -6,7 +6,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Juan Manuel Hruby · Game Designer Portfolio">
 <meta property="og:description" content="Portfolio de Juan Manuel Hruby (NOHRU): game design de sistemas, niveles y game feel. 9 proyectos, estudios en UADE y contacto.">
-<meta property="og:image" content="https://juanmahru.github.io/assets/radio-2.jpg">
+<meta property="og:image" content="https://juanmahru.github.io/assets/og-nohru.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NOHRU · Juan Manuel Hruby, Game Designer">
+<meta name="twitter:image" content="https://juanmahru.github.io/assets/og-nohru.jpg">
 <meta property="og:url" content="https://juanmahru.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -96,6 +100,8 @@ p{margin:0}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:16px;height:60px}
 .brand{font-family:var(--f-display);font-weight:900;font-variation-settings:"wdth" 125;letter-spacing:.02em;text-decoration:none;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.brand-mark{display:block;width:72px;height:39px;background:var(--ink);-webkit-mask:url(assets/nohru-mark.png) center/contain no-repeat;mask:url(assets/nohru-mark.png) center/contain no-repeat}
+.brand:hover .brand-mark{background:var(--accent)}
 .brand i{width:12px;height:12px;background:var(--accent);display:inline-block;transform:rotate(45deg)}
 .nav{display:flex;gap:4px;margin-left:auto;align-items:center}
 .nav a{text-decoration:none;padding:6px 10px;border-radius:4px;font-size:.92rem;color:var(--ink-soft)}
@@ -242,7 +248,7 @@ section.block{padding-block:72px 24px}
 .about .story p+p{margin-top:14px}.about .story p:empty{display:none}
 .about .story strong{color:var(--ink)}
 .sheet{border:1.5px solid var(--ink);border-radius:6px;background:var(--paper-2);box-shadow:var(--shadow);overflow:hidden}
-.sheet-logo{display:block;width:100%;height:auto;border-bottom:1.5px solid var(--ink)}
+.sheet-logo{display:block;width:100%;height:auto;max-height:200px;object-fit:cover;border-bottom:1.5px solid var(--ink)}
 .sheet dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr)}
 .sheet dt,.sheet dd{margin:0;padding:10px 16px;border-bottom:1px solid var(--line)}
 .sheet dt{color:var(--ink-faint)}
@@ -325,7 +331,7 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#inicio"><i></i>NOHRU</a>
+    <a class="brand" href="#inicio" aria-label="NOHRU"><span class="brand-mark" aria-hidden="true"></span></a>
     <nav class="nav" aria-label="Secciones">
       <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
       <a href="#estudios" data-i18n="nav.studies">Estudios</a>
@@ -432,7 +438,7 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
         <p data-i18n-html="ab.p3">Me interesan los juegos que dicen algo sobre el lugar de donde vienen. <em>Lo que queda del río</em> habla del Paraná; <em>Ateles</em>, de un mono de la selva; <em>Fútbol de Primera</em>, de cómo se vive el fútbol acá.</p>
       </div>
       <div class="sheet">
-        <img class="sheet-logo" src="assets/nohru-logo.jpg" alt="NOHRU" width="1280" height="360">
+        <img class="sheet-logo" src="assets/nohru-logo.jpg" alt="NOHRU" width="1040" height="500">
         <dl>
           <dt class="mono" data-i18n="sh.class">Clase</dt><dd>Game Designer</dd>
           <dt class="mono" data-i18n="sh.origin">Origen</dt><dd>Misiones, Argentina</dd>
