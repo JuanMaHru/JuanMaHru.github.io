@@ -55,7 +55,7 @@
 /* Layout: a living game-design notebook. Graph paper ground, red margin rule, taped screenshots, handwritten margin notes. Light = paper notebook, dark = blueprint. Accent = tierra colorada (Misiones). */
 :root{
   --paper:#ECEFE9; --paper-2:#F7F8F4; --grid:rgba(52,92,160,.11); --grid-strong:rgba(52,92,160,.2);
-  --ink:#172248; --ink-soft:#4B5578; --ink-faint:#7C84A0; --line:rgba(23,34,72,.16);
+  --ink:#172248; --ink-soft:#3A4466; --ink-faint:#5E6684; --line:rgba(23,34,72,.16);
   --accent:#B3402A; --accent-soft:rgba(179,64,42,.12); --hl:rgba(244,214,72,.75); --tape:rgba(214,196,120,.55);
   --ok:#2F7A4E; --shadow:0 1px 0 rgba(23,34,72,.08),0 10px 24px -12px rgba(23,34,72,.35);
   --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
@@ -67,22 +67,19 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#0D1730; --paper-2:#122042; --grid:rgba(130,170,255,.08); --grid-strong:rgba(130,170,255,.16);
-  --ink:#E7ECF7; --ink-soft:#A3AECB; --ink-faint:#6E7A9C; --line:rgba(231,236,247,.15);
+  --ink:#F2F5FB; --ink-soft:#CDD5E8; --ink-faint:#A2ADC9; --line:rgba(231,236,247,.15);
   --accent:#F0805C; --accent-soft:rgba(240,128,92,.14); --hl:rgba(232,206,70,.28); --tape:rgba(200,190,140,.28);
   --ok:#6BCB93; --shadow:0 1px 0 rgba(0,0,0,.3),0 14px 30px -14px rgba(0,0,0,.7); color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#0D1730; --paper-2:#122042; --grid:rgba(130,170,255,.08); --grid-strong:rgba(130,170,255,.16);
-  --ink:#E7ECF7; --ink-soft:#A3AECB; --ink-faint:#6E7A9C; --line:rgba(231,236,247,.15);
+  --ink:#F2F5FB; --ink-soft:#CDD5E8; --ink-faint:#A2ADC9; --line:rgba(231,236,247,.15);
   --accent:#F0805C; --accent-soft:rgba(240,128,92,.14); --hl:rgba(232,206,70,.28); --tape:rgba(200,190,140,.28);
   --ok:#6BCB93; --shadow:0 1px 0 rgba(0,0,0,.3),0 14px 30px -14px rgba(0,0,0,.7); color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{background-color:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);
-  background-image:linear-gradient(var(--grid-strong) 1px,transparent 1px),linear-gradient(90deg,var(--grid-strong) 1px,transparent 1px),
-  linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-attachment:fixed;overflow-x:hidden}
+body{background-color:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
 a{color:inherit}
 :focus-visible{outline:2px dashed var(--accent);outline-offset:3px}
@@ -111,7 +108,7 @@ p{margin:0}
 @media (max-width:900px){.margin-rule{display:none}}
 
 /* hero */
-.hero{padding-block:48px 40px}
+.hero{padding-block:64px 40px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
 @media (max-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
 .doc-id{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--ink-faint);margin-bottom:46px}
@@ -186,6 +183,20 @@ section.block{padding-block:72px 24px}
 .card .myrole{font-size:.88rem}
 .card .myrole b{color:var(--accent);font-weight:600}
 .card .open{font:700 1.05rem var(--f-hand);color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tags span{font:500 .74rem var(--f-mono);letter-spacing:.02em;padding:3px 8px;border-radius:3px;border:1px solid var(--line);color:var(--ink-soft)}
+.tags .tag-role{border-color:var(--accent);color:var(--accent);font-weight:600}
+.ds-hook{font-size:1.15rem;margin:6px 0 12px;max-width:60ch}
+.did{list-style:none;padding:0!important;display:grid;gap:8px}
+.did li{padding-left:22px;position:relative;color:var(--ink)!important;font-weight:500}
+.did li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--accent);transform:rotate(45deg)}
+.sec-head p:empty{display:none}
+.cv-wrap{border:1.5px solid var(--ink);border-radius:6px;background:var(--paper-2)}
+.cv-wrap>summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.cv-wrap>summary::-webkit-details-marker{display:none}
+.cv-wrap>summary::after{content:"+";font-family:var(--f-mono);color:var(--accent)}
+.cv-wrap[open]>summary::after{content:"−"}
+.cv-wrap .cv{border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
 .card.dim{opacity:.28;filter:grayscale(1)}
 .card.dim:hover{opacity:.7}
 .empty{color:var(--ink-soft)}
@@ -226,7 +237,7 @@ section.block{padding-block:72px 24px}
 .about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
 @media (max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
 .about .story p{font-size:1.08rem;color:var(--ink-soft);max-width:60ch}
-.about .story p+p{margin-top:14px}
+.about .story p+p{margin-top:14px}.about .story p:empty{display:none}
 .about .story strong{color:var(--ink)}
 .sheet{border:1.5px solid var(--ink);border-radius:6px;background:var(--paper-2);box-shadow:var(--shadow);overflow:hidden}
 .sheet dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr)}
@@ -240,8 +251,8 @@ section.block{padding-block:72px 24px}
 .skill small{font-family:var(--f-mono);color:var(--accent);margin-left:6px}
 
 /* contact */
-.contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-@media (max-width:1000px){.contact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.contact{grid-template-columns:minmax(0,1fr)}}
 .ct{border:1.5px solid var(--ink);border-radius:6px;padding:18px;background:var(--paper-2);display:flex;flex-direction:column;gap:8px;min-width:0}
 .ct .v{font-weight:600;overflow-wrap:anywhere;user-select:all}
@@ -275,7 +286,7 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
 .ds-top .mono{color:var(--ink-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .ds-nav{margin-left:auto;display:flex;gap:6px;flex-shrink:0}
 .ds-nav button{font:600 .9rem var(--f-mono);width:36px;height:34px;border:1.5px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
-.ds-body{overflow:auto;padding:22px 22px 28px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.ds-body{overflow:auto;padding:22px 22px 28px}
 .ds-banner{width:100%;max-height:200px;object-fit:cover;border:1px solid var(--line);display:block;margin-bottom:20px;background:var(--paper-2)}
 .ds-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
 .ds-title h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:900;font-variation-settings:"wdth" 115;text-transform:uppercase}
@@ -329,14 +340,8 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
 <main>
 <section class="hero" id="inicio">
   <div class="wrap">
-    <div class="margin-rule" aria-hidden="true"></div>
     <div class="hero-grid">
       <div>
-        <div class="doc-id mono">
-          <span data-i18n="doc.type">Documento: <b>Portfolio</b></span>
-          <span data-i18n="doc.base">Base: <b>Buenos Aires</b></span>
-          <span data-i18n="doc.status">Estado: <b>Disponible</b></span>
-        </div>
         <h1 class="name">Juan Manuel<br>Hruby <span class="aka" aria-hidden="true">aka NOHRU ↙</span></h1>
         <p class="role"><span>Game Designer</span> <span data-i18n="hero.rolesub" style="color:var(--ink)">· sistemas, niveles y game feel</span></p>
         <p class="lede" data-i18n="hero.lede">Diseño las reglas que hacen que un juego se sienta bien y signifique algo. Estudio la <strong>Licenciatura en Desarrollo de Videojuegos en UADE</strong> y trabajé en <strong>9 proyectos</strong>: simulación narrativa, survival horror, novela visual, plataformas de precisión, cooperativo local y juegos web diarios.</p>
@@ -371,7 +376,7 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="num mono" data-i18n="s1.num">Sección 1</span><h2 data-i18n="s1.title">Proyectos</h2></div>
-      <p data-i18n="s1.sub">Hacé click en un proyecto para abrir su ficha de diseño: loop principal, mi rol, equipo y capturas.</p>
+      <p data-i18n="s1.sub">Tocá un proyecto para ver qué diseñé.</p>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filtros"></div>
     <div class="grid" id="grid"></div>
@@ -383,7 +388,7 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="num mono" data-i18n="s2.num">Sección 2</span><h2 data-i18n="s2.title">Cómo diseño</h2></div>
-      <p data-i18n="s2.sub">Ideas que se repiten en mis juegos, con el proyecto donde se ven.</p>
+      <p data-i18n="s2.sub"></p>
     </div>
     <div class="principles" id="principles"></div>
   </div>
@@ -393,7 +398,7 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="num mono" data-i18n="s3.num">Sección 3</span><h2 data-i18n="s3.title">Estudios</h2></div>
-      <p data-i18n="s3.sub">Cada materia terminó en un juego. Así se ve mi recorrido.</p>
+      <p data-i18n="s3.sub"></p>
     </div>
     <div class="study">
       <div class="degree">
@@ -444,6 +449,7 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
       <p data-i18n="s6.sub">Todo el portfolio en texto, para leer de un vistazo.</p>
     </div>
 
+    <details class="cv-wrap"><summary data-i18n="cv.open">Ver el CV completo en texto</summary>
     <div class="cv" data-cvlang="es" lang="es">
       <div class="cv-side">
         <div class="cv-block">
@@ -531,6 +537,7 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
         <article><h3>El Biombo del Infierno</h3><p class="cv-meta mono">Game Design, narrative design, programming · UADE · Ren'Py · Aug – Dec 2024</p><p>A short story adapted into an interactive visual novel: branching, player choices, dialogue scripts and tension pacing.</p></article>
       </div>
     </div>
+    </details>
   </div>
 </section>
 
@@ -545,11 +552,6 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
         <span class="mono" data-i18n="ct.dev">Email de trabajo</span>
         <span class="v" id="mail-dev">nohrugames@gmail.com</span>
         <div class="acts"><button type="button" data-copy="mail-dev" data-i18n="ct.copy">Copiar</button><a href="mailto:nohrugames@gmail.com" data-i18n="ct.write">Escribir</a></div>
-      </div>
-      <div class="ct">
-        <span class="mono" data-i18n="ct.personal">Email personal</span>
-        <span class="v" id="mail-me">juanmanuelhruby@gmail.com</span>
-        <div class="acts"><button type="button" data-copy="mail-me" data-i18n="ct.copy">Copiar</button><a href="mailto:juanmanuelhruby@gmail.com" data-i18n="ct.write">Escribir</a></div>
       </div>
       <div class="ct">
         <span class="mono">LinkedIn</span>
@@ -596,28 +598,28 @@ const T = {
   "nav.projects":"Proyectos","nav.studies":"Estudios","nav.about":"Sobre mí","nav.contact":"Contacto","nav.cv":"CV",
   "doc.type":"Documento: <b>Portfolio</b>","doc.base":"Base: <b>Buenos Aires</b>","doc.status":"Estado: <b>Disponible</b>",
   "hero.rolesub":"· sistemas, niveles y game feel",
-  "hero.lede":"Diseño las reglas que hacen que un juego se sienta bien y signifique algo. Estudio la <strong>Licenciatura en Desarrollo de Videojuegos en UADE</strong> y trabajé en <strong>9 proyectos</strong>: simulación narrativa, survival horror, novela visual, plataformas de precisión, cooperativo local y juegos web diarios.",
+  "hero.lede":"Estudio Desarrollo de Videojuegos en <strong>UADE</strong>. <strong>9 proyectos</strong> en Unity, Unreal Engine 5, Ren'Py y web.",
   "hero.cta1":"Ver proyectos ↓","hero.cta2":"Contacto",
   "stat.main":"Principal","stat.prog":"Programación","stat.sec":"Secundario","stat.art":"Arte","stat.sec2":"Secundario",
   "fact.1":"proyectos","fact.2":"jugables en el navegador","fact.3":"game jam",
   "cl.note":"↑ tocá una captura para abrir su ficha de diseño",
-  "s1.num":"Sección 1","s1.title":"Proyectos","s1.sub":"Hacé click en un proyecto para abrir su ficha de diseño: loop principal, mi rol, equipo y capturas.","s1.empty":"No hay proyectos con ese filtro.",
-  "s2.num":"Sección 2","s2.title":"Cómo diseño","s2.sub":"Ideas que se repiten en mis juegos, con el proyecto donde se ven.",
-  "s3.num":"Sección 3","s3.title":"Estudios","s3.sub":"Cada materia terminó en un juego. Así se ve mi recorrido.",
+  "s1.num":"Sección 1","s1.title":"Proyectos","s1.sub":"Tocá un proyecto para ver qué diseñé.","s1.empty":"No hay proyectos con ese filtro.",
+  "s2.num":"Sección 2","s2.title":"Cómo diseño","s2.sub":"",
+  "s3.num":"Sección 3","s3.title":"Estudios","s3.sub":"",
   "deg.lbl":"Formación universitaria","deg.title":"Licenciatura en Desarrollo de Videojuegos","deg.status":"En curso · desde marzo 2024",
-  "deg.desc":"Carrera orientada a producir juegos completos en equipo: diseño, programación, arte y producción. En cada materia integradora el entregable es un juego jugable.",
+  "deg.desc":"Cada materia integradora termina en un juego jugable.",
   "lg.uade":"Materia UADE","lg.own":"Jam / proyecto propio",
   "s4.num":"Sección 4","s4.title":"Sobre mí",
-  "ab.p1":"Soy <strong>Juan Manuel Hruby</strong>, aunque en itch.io firmo como <strong>NOHRU</strong>. Nací en <strong>Misiones</strong>, en el noreste de Argentina, entre la selva y el río Paraná. Hoy vivo en <strong>Buenos Aires</strong>, donde estudio desarrollo de videojuegos.",
-  "ab.p2":"Mi rol principal es el <span class=\"hl\">game design</span>: pensar sistemas, niveles y decisiones que el jugador entienda con las manos antes que con un tutorial. Como en equipos chicos hace falta de todo, también programo, hago arte, produzco y coordino la localización cuando el proyecto lo pide.",
-  "ab.p3":"Me interesan los juegos que dicen algo sobre el lugar de donde vienen. <em>Lo que queda del río</em> habla del Paraná; <em>Ateles</em>, de un mono de la selva; <em>Fútbol de Primera</em>, de cómo se vive el fútbol acá.",
+  "ab.p1":"Soy <strong>Juan Manuel Hruby</strong> (NOHRU), game designer de <strong>Misiones</strong>, Argentina, y vivo en <strong>Buenos Aires</strong>. Diseño sistemas y niveles; en equipos chicos también programo, hago arte y produzco.",
+  "ab.p2":"",
+  "ab.p3":"",
   "sh.class":"Clase","sh.origin":"Origen","sh.base":"Base","sh.engine":"Motores","sh.engines":"Unity (principal) · también Unreal, Construct y Ren'Py","sh.alias":"Alias","sh.skills":"Habilidades · tocá una para ver dónde la usé",
-  "s5.num":"Sección 6","s6.num":"Sección 5","s6.title":"CV","s6.sub":"Todo el portfolio en texto, para leer de un vistazo.","s5.title":"Contacto","s5.sub":"Estoy buscando sumarme a un equipo como game designer. Escribime.",
+  "s5.num":"Sección 6","s6.num":"Sección 5","s6.title":"CV","s6.sub":"","cv.open":"Ver el CV completo en texto","s5.title":"Contacto","s5.sub":"Busco sumarme a un equipo como game designer.",
   "ct.dev":"Email de trabajo","ct.personal":"Email personal","ct.copy":"Copiar","ct.copied":"Copiado ✓","ct.write":"Escribir","ct.open":"Abrir perfil ↗","ct.games":"Ver juegos ↗",
   "ft.note":"hecho en papel cuadriculado",
   "f.all":"Todos","f.dev":"En desarrollo","f.web":"Jugable en navegador","f.uni":"Facultad","f.own":"Jam y propios","f.skill":"Habilidad",
   "c.open":"abrir ficha →","c.role":"Mi rol:",
-  "ds.pitch":"Pitch","ds.role":"Mi rol","ds.loop":"Loop principal","ds.feat":"Diseño destacado","ds.team":"Equipo","ds.spec":"Ficha técnica",
+  "ds.pitch":"Pitch","ds.did":"Qué diseñé","ds.role":"Mi rol","ds.loop":"Loop principal","ds.feat":"Diseño destacado","ds.team":"Equipo","ds.spec":"Ficha técnica",
   "sp.ctx":"Contexto","sp.genre":"Género","sp.engine":"Motor","sp.plat":"Plataforma","sp.status":"Estado","sp.rating":"Valoración itch",
   "ds.play":"Jugar en el navegador ↗","ds.itch":"Ver en itch.io ↗","ds.site":"Abrir el sitio ↗","ds.solo":"Proyecto en solitario",
  },
@@ -625,28 +627,28 @@ const T = {
   "nav.projects":"Projects","nav.studies":"Education","nav.about":"About","nav.contact":"Contact","nav.cv":"Resume",
   "doc.type":"Document: <b>Portfolio</b>","doc.base":"Based in: <b>Buenos Aires</b>","doc.status":"Status: <b>Available</b>",
   "hero.rolesub":"· systems, levels and game feel",
-  "hero.lede":"I design the rules that make a game feel good and mean something. I'm studying a <strong>Bachelor's in Video Game Development at UADE</strong> and I've worked on <strong>9 projects</strong>: narrative sims, survival horror, a visual novel, precision platformers, local co-op and daily web games.",
+  "hero.lede":"Video Game Development student at <strong>UADE</strong>. <strong>9 projects</strong> in Unity, Unreal Engine 5, Ren'Py and web.",
   "hero.cta1":"See projects ↓","hero.cta2":"Contact",
   "stat.main":"Primary","stat.prog":"Programming","stat.sec":"Secondary","stat.art":"Art","stat.sec2":"Secondary",
   "fact.1":"projects","fact.2":"playable in the browser","fact.3":"game jam",
   "cl.note":"↑ click a screenshot to open its design sheet",
-  "s1.num":"Section 1","s1.title":"Projects","s1.sub":"Click a project to open its design sheet: core loop, my role, team and screenshots.","s1.empty":"No projects match that filter.",
-  "s2.num":"Section 2","s2.title":"How I design","s2.sub":"Ideas that keep showing up in my games, and where you can see them.",
-  "s3.num":"Section 3","s3.title":"Education","s3.sub":"Every course ended in a game. This is the path so far.",
+  "s1.num":"Section 1","s1.title":"Projects","s1.sub":"Tap a project to see what I designed.","s1.empty":"No projects match that filter.",
+  "s2.num":"Section 2","s2.title":"How I design","s2.sub":"",
+  "s3.num":"Section 3","s3.title":"Education","s3.sub":"",
   "deg.lbl":"University degree","deg.title":"Bachelor's in Video Game Development","deg.status":"In progress · since March 2024",
-  "deg.desc":"A degree built around shipping complete games in teams: design, programming, art and production. Each capstone course ends with a playable game.",
+  "deg.desc":"Each capstone course ends with a playable game.",
   "lg.uade":"UADE course","lg.own":"Jam / own project",
   "s4.num":"Section 4","s4.title":"About me",
-  "ab.p1":"I'm <strong>Juan Manuel Hruby</strong>, and on itch.io I go by <strong>NOHRU</strong>. I was born in <strong>Misiones</strong>, in northeastern Argentina, between the rainforest and the Paraná river. I now live in <strong>Buenos Aires</strong>, where I study game development.",
-  "ab.p2":"My main role is <span class=\"hl\">game design</span>: building systems, levels and choices that players understand with their hands before any tutorial. Small teams need everything, so I also program, make art, produce, and run localization when a project needs it.",
-  "ab.p3":"I'm drawn to games that say something about where they come from. <em>Lo que queda del río</em> is about the Paraná; <em>Ateles</em>, about a rainforest monkey; <em>Fútbol de Primera</em>, about how football is lived here.",
+  "ab.p1":"I'm <strong>Juan Manuel Hruby</strong> (NOHRU), a game designer from <strong>Misiones</strong>, Argentina, based in <strong>Buenos Aires</strong>. I design systems and levels; in small teams I also program, make art and produce.",
+  "ab.p2":"",
+  "ab.p3":"",
   "sh.class":"Class","sh.origin":"Origin","sh.base":"Based in","sh.engine":"Engines","sh.engines":"Unity (main) · also Unreal, Construct and Ren'Py","sh.alias":"Alias","sh.skills":"Skills · tap one to see where I used it",
-  "s5.num":"Section 6","s6.num":"Section 5","s6.title":"Resume","s6.sub":"The whole portfolio as text, to read at a glance.","s5.title":"Contact","s5.sub":"I'm looking to join a team as a game designer. Get in touch.",
+  "s5.num":"Section 6","s6.num":"Section 5","s6.title":"Resume","s6.sub":"","cv.open":"Show the full text resume","s5.title":"Contact","s5.sub":"Looking to join a team as a game designer.",
   "ct.dev":"Work email","ct.personal":"Personal email","ct.copy":"Copy","ct.copied":"Copied ✓","ct.write":"Write","ct.open":"Open profile ↗","ct.games":"See games ↗",
   "ft.note":"made on graph paper",
   "f.all":"All","f.dev":"In development","f.web":"Playable in browser","f.uni":"University","f.own":"Jam & personal","f.skill":"Skill",
   "c.open":"open sheet →","c.role":"My role:",
-  "ds.pitch":"Pitch","ds.role":"My role","ds.loop":"Core loop","ds.feat":"Design highlights","ds.team":"Team","ds.spec":"Fact sheet",
+  "ds.pitch":"Pitch","ds.did":"What I designed","ds.role":"My role","ds.loop":"Core loop","ds.feat":"Design highlights","ds.team":"Team","ds.spec":"Fact sheet",
   "sp.ctx":"Context","sp.genre":"Genre","sp.engine":"Engine","sp.plat":"Platform","sp.status":"Status","sp.rating":"itch rating",
   "ds.play":"Play in browser ↗","ds.itch":"View on itch.io ↗","ds.site":"Open the site ↗","ds.solo":"Solo project",
  }
@@ -792,6 +794,36 @@ const P = [
    team:{es:"Juan Manuel Hruby · Pedro Noriega",en:"Juan Manuel Hruby · Pedro Noriega"} }
 ];
 const STATUS = {dev:{es:"En desarrollo",en:"In development"}, done:{es:"Publicado",en:"Released"}, proto:{es:"Prototipo",en:"Prototype"}, finished:{es:"Terminado",en:"Completed"}};
+/* Lo esencial de cada proyecto: una línea, tamaño del equipo y qué diseñé. */
+const DESIGN = {
+  radio:{hook:{es:"Un operador de radio decide qué sale al aire en 1986.",en:"A radio operator decides what goes on air in 1986."},
+    size:{es:"Equipo indie",en:"Indie team"},
+    design:{es:["Mecánicas de verificación de documentos","Decisiones con consecuencias en la historia","Ritmo de una jornada por partida"],en:["Document verification mechanics","Choices with consequences in the story","Pacing built around one work shift"]}},
+  rio:{hook:{es:"Pescar para pagar las cuentas mientras el río se apaga.",en:"Fish to pay the bills while the river fades."},
+    size:{es:"3 personas",en:"3 people"},
+    design:{es:["Ciclo de pescar, vender y pagar","Economía conectada al estado del río","Narrativa que cambia con tus decisiones"],en:["Fish, sell and pay loop","Economy tied to the river's state","Story that changes with your choices"]}},
+  asc:{hook:{es:"Plataformas cooperativo: si uno se queda atrás, pierden los dos.",en:"Co-op platformer: if one falls behind, both lose."},
+    size:{es:"3 personas",en:"3 people"},
+    design:{es:["Regla cooperativa y diseño de niveles","Salto variable y wall-jump","Producción y localización a 5 idiomas"],en:["Co-op rule and level design","Variable jump and wall-jump","Production and localization into 5 languages"]}},
+  ml:{hook:{es:"Plataformas de precisión: sos una IA que aprende muriendo.",en:"Precision platformer: you're an AI that learns by dying."},
+    size:{es:"5 personas",en:"5 people"},
+    design:{es:["Sistema de loop progresivo de etapas","Curva de dificultad","Diseño de sistemas"],en:["Progressive stage loop system","Difficulty curve","Systems design"]}},
+  futbol:{hook:{es:"Juegos diarios de fútbol donde tu conocimiento es tu stat.",en:"Daily football games where your knowledge is your stat."},
+    size:{es:"Solo",en:"Solo"},
+    design:{es:["Más de 13 juegos diarios y duelos 1 vs 1","Retención: ligas, álbum y reputación","Modo carrera y modo DT"],en:["13+ daily games and 1v1 duels","Retention: leagues, sticker album, reputation","Career mode and manager mode"]}},
+  ateles:{hook:{es:"Aventura de siluetas: un mono araña vuelve con su familia.",en:"Silhouette adventure: a spider monkey heads home."},
+    size:{es:"Equipo UADE",en:"UADE team"},
+    design:{es:["Experiencia y obstáculos","Level design","Narrativa sin texto"],en:["Experience and obstacles","Level design","Wordless storytelling"]}},
+  golf:{hook:{es:"Minigolf cenital: una mecánica, muchos niveles.",en:"Top-down minigolf: one mechanic, many levels."},
+    size:{es:"2 personas",en:"2 people"},
+    design:{es:["Loop principal","Progresión de niveles","Interfaz"],en:["Core loop","Level progression","UI"]}},
+  dlti:{hook:{es:"Survival horror en primera persona construido sobre la tensión.",en:"First-person survival horror built on tension."},
+    size:{es:"Equipo UADE",en:"UADE team"},
+    design:{es:["Pilares: escasez, IA enemiga y tensión","GDD y level flow","Curva de tensión del jugador"],en:["Pillars: scarcity, enemy AI, tension","GDD and level flow","Player tension curve"]}},
+  biombo:{hook:{es:"Un cuento adaptado a novela visual con decisiones.",en:"A short story adapted into a visual novel with choices."},
+    size:{es:"2 personas",en:"2 people"},
+    design:{es:["Ramificaciones y decisiones","Guiones y flujo de escenas","Ritmo de tensión"],en:["Branching and choices","Scripts and scene flow","Tension pacing"]}}
+};
 const SKILLS = {
   systems:{es:"Diseño de sistemas",en:"Systems design"}, level:{es:"Level design",en:"Level design"}, feel:{es:"Game feel",en:"Game feel"},
   narrative:{es:"Diseño narrativo",en:"Narrative design"}, production:{es:"Producción",en:"Production"}, loc:{es:"Localización",en:"Localization"},
@@ -799,10 +831,10 @@ const SKILLS = {
 };
 const FILTERS = [["all","f.all"],["dev","f.dev"],["web","f.web"],["uni","f.uni"],["own","f.own"]];
 const PRINCIPLES = [
-  {t:{es:"El sistema cuenta la historia",en:"The system tells the story"},d:{es:"Prefiero que la narrativa salga de las reglas. En el río, lo que pagás cambia lo que el río te dice. En la radio, cada documento que aprobás empuja la trama.",en:"I'd rather the story come from the rules. In the river, what you pay for changes what the river tells you. In the radio, every document you approve pushes the plot."},e:{es:"→ Lo que queda del río, Radio On Air",en:"→ Lo que queda del río, Radio On Air"}},
-  {t:{es:"Fallar tiene que enseñar",en:"Failure should teach"},d:{es:"Morir rápido, reintentar al instante y entender qué salió mal. La dificultad es justa cuando el error es del jugador y no del control.",en:"Die fast, retry instantly, understand what went wrong. Difficulty is fair when the mistake is the player's, not the controls'."},e:{es:"→ Machine Learning, Ascensum",en:"→ Machine Learning, Ascensum"}},
-  {t:{es:"Jugar juntos, perder juntos",en:"Play together, lose together"},d:{es:"Una regla simple puede obligar a cooperar: en Ascensum, si uno se queda atrás pierden los dos, y el contador de muertes hace el resto.",en:"One simple rule can force cooperation: in Ascensum, if one falls behind both lose, and the death counter does the rest."},e:{es:"→ Ascensum",en:"→ Ascensum"}},
-  {t:{es:"Una razón para volver",en:"A reason to come back"},d:{es:"Diseñar el después de la partida: retos diarios compartidos, ligas con amigos y colecciones que crecen con el tiempo.",en:"Designing what happens after the session: shared daily challenges, leagues with friends and collections that grow over time."},e:{es:"→ Fútbol de Primera",en:"→ Fútbol de Primera"}}
+  {t:{es:"El sistema cuenta la historia",en:"The system tells the story"},d:{es:"La narrativa sale de las reglas y de tus decisiones.",en:"The story comes from the rules and your choices."},e:{es:"→ Lo que queda del río, Radio On Air",en:"→ Lo que queda del río, Radio On Air"}},
+  {t:{es:"Fallar tiene que enseñar",en:"Failure should teach"},d:{es:"Morir rápido, reintentar al instante y entender el error.",en:"Die fast, retry instantly, understand the mistake."},e:{es:"→ Machine Learning, Ascensum",en:"→ Machine Learning, Ascensum"}},
+  {t:{es:"Jugar juntos, perder juntos",en:"Play together, lose together"},d:{es:"Una regla simple que obliga a cooperar.",en:"One simple rule that forces cooperation."},e:{es:"→ Ascensum",en:"→ Ascensum"}},
+  {t:{es:"Una razón para volver",en:"A reason to come back"},d:{es:"Retos diarios, ligas y colecciones que traen al jugador de vuelta.",en:"Daily challenges, leagues and collections that bring players back."},e:{es:"→ Fútbol de Primera",en:"→ Fútbol de Primera"}}
 ];
 const TIMELINE = [
   {uade:true,when:{es:"2024 · 1er año",en:"2024 · 1st year"},what:{es:"Proyecto integrador de varias materias",en:"Multi-course capstone"},pid:"ateles",why:{es:"Primer juego en equipo, de idea a demo.",en:"First team game, from idea to demo."}},
@@ -845,15 +877,13 @@ function sketchHTML(p){
 function renderGrid(){
   const grid = $("#grid");
   grid.innerHTML = P.map((p,i)=>{
-    const st = STATUS[p.status];
+    const st = STATUS[p.status], d = DESIGN[p.id];
     return `<button type="button" class="card${p.feature?" feature":""}" data-i="${i}" data-id="${p.id}" aria-label="${esc(p.title)}">
       <div class="shot">${p.img?`<img src="${p.img}" alt="${esc(p.title)}" loading="${i<3?"eager":"lazy"}" ${p.hover?`data-hover="${p.hover}" data-still="${p.img}"`:""}>`:sketchHTML(p)}<span class="stamp${p.status==="done"||p.status==="finished"?" done":""}">${esc(L(st))}</span></div>
       <div class="meta">
-        <span class="ctx mono">${esc(L(p.ctx))}</span>
         <h3>${esc(p.title)}</h3>
-        <p class="pitch">${esc(L(p.pitch))}</p>
-        <p class="myrole">${esc(t("c.role"))} <b>${esc(L(p.role))}</b></p>
-        <span class="open">${esc(t("c.open"))}</span>
+        <p class="pitch">${esc(L(d.hook))}</p>
+        <div class="tags"><span class="tag-role">${esc(L(p.role))}</span><span>${esc(L(d.size))}</span><span>${esc(p.engine)}</span></div>
       </div></button>`;
   }).join("");
   applyFilter();
@@ -877,7 +907,7 @@ function renderPrinciples(){
 function renderTimeline(){
   $("#timeline").innerHTML = TIMELINE.map(x=>{
     const p = P.find(q=>q.id===x.pid);
-    return `<li class="${x.uade?"uade":""}"><span class="when mono">${esc(L(x.when))}</span><span class="what">${esc(L(x.what))} · <button type="button" data-open="${x.pid}">${esc(p.title)}</button></span><span class="why">${esc(L(x.why))}</span></li>`;
+    return `<li class="${x.uade?"uade":""}"><span class="when mono">${esc(L(x.when))}</span><span class="what">${esc(L(x.what))} · <button type="button" data-open="${x.pid}">${esc(p.title)}</button></span></li>`;
   }).join("");
 }
 function renderSkills(){
@@ -938,24 +968,23 @@ function openSheet(i, keep){
   if(p.links.play) links.push(`<a class="btn primary" href="${p.links.play}" target="_blank" rel="noopener">${esc(t("ds.play"))}</a>`);
   if(p.links.itch) links.push(`<a class="btn primary" href="${p.links.itch}" target="_blank" rel="noopener">${esc(t("ds.itch"))}</a>`);
   if(p.links.site) links.push(`<a class="btn primary" href="${p.links.site}" target="_blank" rel="noopener">${esc(t("ds.site"))}</a>`);
-  const spec = [["sp.ctx",L(p.ctx)],["sp.genre",L(p.genre)],["sp.engine",p.engine],["sp.plat",L(p.plat)],["sp.status",L(STATUS[p.status])]];
+  const d = DESIGN[p.id];
+  const spec = [["sp.ctx",L(p.ctx)],["sp.plat",L(p.plat)],["sp.status",L(STATUS[p.status])]];
   if(p.rating) spec.push(["sp.rating","★ "+p.rating]);
   $("#ds-body").innerHTML = `
     ${p.banner?`<img class="ds-banner" src="${p.banner}" alt="">`:""}
     <div class="ds-title"><h2 id="ds-title">${esc(p.title)}</h2><span class="stamp${p.status==="done"||p.status==="finished"?" done":""}" style="position:static">${esc(L(STATUS[p.status]))}</span></div>
-    <span class="mono" style="color:var(--ink-faint)">${esc(L(p.genre))}</span>
+    <p class="ds-hook">${esc(L(d.hook))}</p>
+    <div class="tags"><span class="tag-role">${esc(L(p.role))}</span><span>${esc(L(d.size))}</span><span>${esc(p.engine)}</span><span>${esc(L(p.genre))}</span></div>
     <div class="ds-grid">
       <div>
-        <h4>${esc(t("ds.pitch"))}</h4><p class="pitch">${esc(L(p.pitch))}</p>
-        <h4>${esc(t("ds.role"))}</h4><div class="myrole-box"><b>${esc(L(p.role))}</b><p>${esc(L(p.roleDesc))}</p></div>
-        <h4>${esc(t("ds.feat"))}</h4><ul>${L(p.feats).map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
-        <h4>${esc(t("ds.team"))}</h4><p style="color:var(--ink-soft)">${p.solo?esc(t("ds.solo")):esc(L(p.team))}</p>
+        <h4>${esc(t("ds.did"))}</h4><ul class="did">${L(d.design).map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+        <h4>${esc(t("ds.loop"))}</h4><div class="loopbox">${loopSVG(L(p.loop))}</div>
       </div>
       <div>
         <div class="gallery">${p.shots.length?`<img class="main" id="g-main" src="${p.shots[0]}" alt="${esc(p.title)}">`:sketchHTML(p)}
           ${p.shots.length>1?`<div class="thumbs">${p.shots.map((s,k)=>`<button type="button" data-src="${s}" aria-current="${k===0}" aria-label="${k+1}"><img src="${s}" alt=""></button>`).join("")}</div>`:""}
         </div>
-        <h4>${esc(t("ds.loop"))}</h4><div class="loopbox">${loopSVG(L(p.loop))}</div>
         <dl class="spec">${spec.map(([k,v])=>`<dt>${esc(t(k))}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
         <div class="links">${links.join("")}</div>
       </div>
