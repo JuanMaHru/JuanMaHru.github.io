@@ -1,6 +1,6 @@
 # Juan Manuel Hruby (NOHRU) — Game Designer
 
-> Game designer focused on systems design, level design and game feel. Video Game Development student at UADE (Buenos Aires, Argentina) since March 2024. 9 projects released or in development with Unity, Unreal Engine 5, Ren'Py and web, in teams of 2 to 5 people and solo.
+> Game designer focused on systems design, level design and game feel. Video Game Development student at UADE (Buenos Aires, Argentina) since March 2024. 9 projects released or in development with Unity, Unreal Engine 5, Ren'Py and web, in teams of 2 to 8 people and solo.
 
 - Portfolio: https://juanmahru.github.io/
 - Games: https://nohru.itch.io/
@@ -31,23 +31,23 @@ Unity (main), Unreal Engine 5, Ren'Py, Construct, web development, itch.io.
 ## Projects
 
 ### Radio On Air — Game Designer
-Indie team · Unity · March 2026 – present · https://radio-on-air.itch.io/radio-on-air
+Indie team of 8 · Unity · March 2026 – present · https://radio-on-air.itch.io/radio-on-air
 3D narrative simulation set in 1986: a radio operator verifies documents and decides which transmissions go on air. Designed the document verification mechanics and how each decision shapes the story. Public demo v0.33. Started in the Integration Seminar course at UADE.
 
 ### Ascensum — Production, Game & Level Design, Art
-Team of 3 · Unity · 2025 – present · https://nohru.itch.io/ascensum
+Team of 2 · Unity · 2025 – present · https://nohru.itch.io/ascensum
 2D local co-op platformer: if one player falls behind, both lose. Variable jump, wall-jump, spikes, lasers, holographic platforms, hidden stars, per-player death counter, gamepad support, 5 languages. Started in the Video Game Production course at UADE. Shown at Campus Party. Rated 4.5/5.
 
 ### Don't Let Them In — Lead Game Designer
-UADE team · Unreal Engine 5 · August – December 2025
+Team of 4 · Unreal Engine 5 · August – December 2025
 First-person survival horror. Defined the design pillars (resource scarcity, enemy AI behavior, player tension curve) and wrote the GDD and level flow for the prototypes.
 
 ### Machine Learning — Lead Game & System Designer
-Team of 5 · Unity · August – December 2025 · https://pinguino-dev.itch.io/machine-learning
+Team of 4 · Unity · August – December 2025 · https://pinguino-dev.itch.io/machine-learning
 Precision platformer where you play an AI escaping a loop of iterations. Designed the progressive loop system: each completed stage restarts with new obstacles and higher difficulty. Game Systems course at UADE. Rated 4.5/5.
 
 ### Lo que queda del río — Game Design
-Team of 3 · Unity (WebGL) · Game jam 2026 · https://nohru.itch.io/lo-que-queda-del-rio
+Team of 2 · Unity (WebGL) · Game jam 2026 · https://nohru.itch.io/lo-que-queda-del-rio
 Narrative simulation for the Liberen el Paraná game jam: a fishing family in the Paraná Delta fishes by day, sells at night and chooses which bills to pay while the river, which narrates the story, fades away.
 
 ### Fútbol de Primera — Full design and development
