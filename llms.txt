@@ -1,6 +1,6 @@
 # Juan Manuel Hruby (NOHRU) — Game Designer
 
-> Game designer focused on systems design, level design and game feel. Video Game Development student at UADE (Buenos Aires, Argentina) since March 2024. 9 projects released or in development with Unity, Unreal Engine 5, Ren'Py and web, in teams of 2 to 8 people and solo.
+> Game designer focused on systems design, level design and game feel. Video Game Development student at UADE (Buenos Aires, Argentina) since March 2024. 10 projects released or in development with Unity, Unreal Engine 5, Ren'Py and web, in teams of 2 to 8 people and solo.
 
 - Portfolio: https://juanmahru.github.io/
 - Games: https://nohru.itch.io/
@@ -26,9 +26,13 @@ Unity (main), Unreal Engine 5, Ren'Py, Construct, web development, itch.io.
 - Ascensum was shown at Campus Party with Buenos Aires GameDevs.
 - Ascensum and Machine Learning are rated 4.5/5 on itch.io.
 - Localized Ascensum into 5 languages (English, Spanish, Portuguese, Russian, Simplified Chinese).
-- Took part in the Liberen el Paraná game jam (2026).
+- Two game jams in 2026: Liberen el Paraná and Month of Horror #3: Endless Ocean.
 
 ## Projects
+
+### La Bitácora del Barquero — Full design and development
+Solo · Unity (WebGL) · Game jam 2026 · https://nohru.itch.io/bitacora-del-barquero
+First-person horror for the Month of Horror #3: Endless Ocean jam. A ferryman rows passengers through the fog to a lighthouse, following a logbook of eight rules for five nights. Rules as the core system, limited lantern oil, false signals and rising tension.
 
 ### Radio On Air — Game Designer
 Indie team of 8 · Unity · March 2026 – present · https://radio-on-air.itch.io/radio-on-air
