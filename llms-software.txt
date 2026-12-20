@@ -31,9 +31,9 @@ Unity, Unreal Engine 5, Ren'Py, Construct, web development, itch.io.
 
 ## Projects
 
-### Fútbol de Primera — Product design; developed with Claude Code under his direction
+### Fútbol de Primera — Product design
 Solo · Web · In development · https://futbol-de1era.vercel.app/
-Web platform with 13+ daily football games, 1v1 duels, career mode and manager mode, in Spanish, Portuguese and English. Juan Manuel designed the product and Claude Code developed it under his direction: he defined the requirements, structure and tests, and reviewed the result. Systems: a daily challenge shared by everyone, weekly leagues with friends, sticker album, shop, reputation and an archive of missed days.
+Web platform with 13+ daily football games, 1v1 duels, career mode and manager mode, in Spanish, Portuguese and English. Juan Manuel designed the product. Systems: a daily challenge shared by everyone, weekly leagues with friends, sticker album, shop, reputation and an archive of missed days.
 
 ### Radio On Air — Game Designer
 Indie team of 8 · Unity · March 2026 – present · https://radio-on-air.itch.io/radio-on-air
