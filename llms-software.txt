@@ -1,6 +1,6 @@
 # Juan Manuel Hruby (NOHRU) — Software developer · Systems and web
 
-> Software developer for systems and web. Video Game Development student at UADE (Buenos Aires, Argentina) since March 2024. 10 projects finished or in development, in teams of 2 to 8 people and solo; has always taken ideas all the way to release. Programmed in C# and C++. Today builds with Claude Code (an AI assistant): he defines the requirements, structure and tests, and reviews the result.
+> Software developer for systems and web. Video Game Development student at UADE (Buenos Aires, Argentina) since March 2024. 10 projects finished or in development, in teams of 2 to 8 people and solo; has always taken ideas all the way to release. Programmed in C# and C++.
 
 - Software and systems version: https://juanmahru.github.io/cv-software.html
 - Game design portfolio (main): https://juanmahru.github.io/
@@ -12,11 +12,11 @@
 
 ## Skills
 
-C#, C++, Unity, Unreal Engine 5, AI-assisted development, systems design, business rules, documentation, production, localization, teamwork.
+C#, C++, Unity, Unreal Engine 5, systems design, business rules, documentation, production, localization, teamwork.
 
 ## Tools
 
-Claude Code, Unity, Unreal Engine 5, Ren'Py, Construct, web development, itch.io.
+Unity, Unreal Engine 5, Ren'Py, Construct, web development, itch.io.
 
 ## Education
 
