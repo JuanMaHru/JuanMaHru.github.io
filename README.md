@@ -1,3 +1,5 @@
 # NOHRU · Juan Manuel Hruby
 
-CV y portfolio de desarrollo de software y sistemas (index.html). La versión de game design está en cv-juegos.html. Publicado en https://juanmahru.github.io
+Portfolio de game design. Publicado en https://juanmahru.github.io
+
+Versión de desarrollo de software y sistemas: cv-software.html

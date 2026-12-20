@@ -1,0 +1,72 @@
+# Juan Manuel Hruby (NOHRU) — Software developer · Systems and web
+
+> Software developer for systems and web. Video Game Development student at UADE (Buenos Aires, Argentina) since March 2024. 10 projects finished or in development, in teams of 2 to 8 people and solo; has always taken ideas all the way to release. Programmed in C# and C++. Today builds with Claude Code (an AI assistant): he defines the requirements, structure and tests, and reviews the result.
+
+- Software and systems version: https://juanmahru.github.io/cv-software.html
+- Game design portfolio (main): https://juanmahru.github.io/
+- Games: https://nohru.itch.io/
+- LinkedIn: https://www.linkedin.com/in/juan-manuel-hruby-468898333/
+- Contact: nohrugames@gmail.com
+- Location: Buenos Aires, Argentina (born in Misiones, Argentina)
+- Languages of the portfolio: Spanish and English
+
+## Skills
+
+C#, C++, Unity, Unreal Engine 5, AI-assisted development, systems design, business rules, documentation, production, localization, teamwork.
+
+## Tools
+
+Claude Code, Unity, Unreal Engine 5, Ren'Py, Construct, web development, itch.io.
+
+## Education
+
+- Bachelor's in Video Game Development (Licenciatura en Desarrollo de Videojuegos), UADE – Universidad Argentina de la Empresa, Buenos Aires. March 2024 – present.
+
+## Highlights
+
+- Ascensum was shown at Campus Party with Buenos Aires GameDevs.
+- Ascensum and Machine Learning are rated 4.5/5 on itch.io.
+- Localized Ascensum into 5 languages (English, Spanish, Portuguese, Russian, Simplified Chinese).
+- Two game jams in 2026: Liberen el Paraná and Month of Horror #3: Endless Ocean.
+
+## Projects
+
+### Fútbol de Primera — Product design; developed with Claude Code under his direction
+Solo · Web · In development · https://futbol-de1era.vercel.app/
+Web platform with 13+ daily football games, 1v1 duels, career mode and manager mode, in Spanish, Portuguese and English. Juan Manuel designed the product and Claude Code developed it under his direction: he defined the requirements, structure and tests, and reviewed the result. Systems: a daily challenge shared by everyone, weekly leagues with friends, sticker album, shop, reputation and an archive of missed days.
+
+### Radio On Air — Game Designer
+Indie team of 8 · Unity · March 2026 – present · https://radio-on-air.itch.io/radio-on-air
+3D narrative simulation set in 1986: a radio operator verifies documents and decides which transmissions go on air. Designed the document verification rules and how each decision shapes the story. Public demo v0.33.
+
+### Ascensum — Production, Game & Level Design, Art
+Team of 2 · Unity · 2025 – present · https://nohru.itch.io/ascensum
+2D local co-op platformer with one core rule: if one player falls behind, both lose. Per-player death counter, hidden stars, gamepad support, 5 languages. Shown at Campus Party. Rated 4.5/5.
+
+### Golf Odyssey — Game Designer and programming
+Team of 2 · Unity · September – October 2025 · https://nohru.itch.io/golf-odyssey
+Top-down 2D minigolf prototype. Core loop, level progression and UI. Rated 4.0/5.
+
+### Machine Learning — Lead Game & System Designer
+Team of 4 · Unity · August – December 2025 · https://pinguino-dev.itch.io/machine-learning
+Precision platformer. Designed the progressive loop system: each completed stage restarts with new obstacles and higher difficulty. Rated 4.5/5.
+
+### Don't Let Them In — Lead Game Designer
+Team of 4 · Unreal Engine 5 · August – December 2025
+First-person survival horror. Defined the design pillars (resource scarcity, enemy AI behavior, player tension curve) and wrote the GDD and level flow for the prototypes.
+
+### Lo que queda del río — Game Design
+Team of 2 · Unity (WebGL) · Game jam 2026 · https://nohru.itch.io/lo-que-queda-del-rio
+Narrative simulation with an economy for the Liberen el Paraná game jam: fish by day, sell at night and choose which bills to pay while the river, which narrates the story, fades away.
+
+### La Bitácora del Barquero — Full design and development
+Solo · Unity (WebGL) · Game jam 2026 · https://nohru.itch.io/bitacora-del-barquero
+First-person horror for the Month of Horror #3: Endless Ocean jam. Eight rules as the core system, limited lantern oil and five nights of rising tension.
+
+### Ateles — Game Design, Level Design, programming, 2D art
+UADE first-year team · Unity · August – December 2024 · https://nohru.itch.io/ateles-demo
+2D silhouette adventure. First-year capstone that reached a playable demo.
+
+### El Biombo del Infierno — Game Design, narrative design, programming
+UADE · Ren'Py · August – December 2024
+A short story adapted into an interactive visual novel: branching, player choices, dialogue scripts and scene flow.
