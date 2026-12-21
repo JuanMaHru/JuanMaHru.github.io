@@ -20,18 +20,18 @@ const AREAS = {
   prog:{ title:{es:"Programación",en:"Programming"}, anchor:"area-prog",
     intro:{es:"Programo en C# y C++ (Unity y Unreal Engine 5), Ren'Py y web. Hice el código de juegos en solitario y en equipo, desde un juego de terror para navegador hasta una web de juegos diarios de fútbol.",
            en:"I program in C# and C++ (Unity and Unreal Engine 5), Ren'Py and web. I wrote the code of games solo and in teams, from a browser horror game to a daily football games website."},
-    ids:["futbol","barq","golf","biombo","ateles"],
+    ids:["futbol","barq","golf","rio","biombo","ateles","asc","radio"],
     chips:{list:{es:["C#","C++","Unity","Unreal Engine 5","Ren'Py","Desarrollo web","Diseño de sistemas"],en:["C#","C++","Unity","Unreal Engine 5","Ren'Py","Web development","Systems design"]}} },
   arte:{ title:{es:"Arte",en:"Art"}, anchor:"area-arte",
     intro:{es:"Modelado y animación 3D en Blender, animación en After Effects, dibujo digital 2D en Photoshop e Illustrator y diseño en Canva. También hice el arte de varios proyectos de juego.",
            en:"3D modeling and animation in Blender, animation in After Effects, 2D digital drawing in Photoshop and Illustrator and design in Canva. I also made the art for several game projects."},
-    ids:["asc","ateles","barq","futbol"], preview:true,
+    ids:["asc","ateles","biombo","ml","radio","dlti","barq","rio","futbol","golf"], preview:true,
     chips:{list:{es:["Blender","After Effects","Photoshop","Illustrator","Canva"],en:["Blender","After Effects","Photoshop","Illustrator","Canva"]}} }
 };
 const VIEWS = {
   todo: {areas:["gd","prog","arte"], courses:["gd","prog","arte"]},
   programacion: {
-    ids:["futbol","barq","golf","rio","biombo","ateles"], feature:"futbol",
+    ids:["futbol","barq","golf","rio","biombo","ateles","asc","radio"], feature:"futbol",
     skills:["prog","web","systems"], areas:["prog"], courses:["prog"], pdf:"Programacion",
     t:{
       es:{"hero.role":"Programación","hero.rolesub":"· gameplay, sistemas y web",
@@ -43,8 +43,8 @@ const VIEWS = {
     },
     cv:{
       noHighlights:true,
-      es:{role:"Programación · Gameplay, sistemas y web", summary:"Estudiante de la Licenciatura en Desarrollo de Videojuegos en UADE (desde marzo de 2024). 6 proyectos con código propio en Unity, Ren'Py y web, en equipo y en solitario. Programé en C# y C++.", skills:"C# · C++ · Unity · Unreal Engine 5 · Ren'Py · Desarrollo web · Diseño de sistemas · Documentación"},
-      en:{role:"Programming · Gameplay, systems and web", summary:"Student of the Bachelor's in Video Game Development at UADE (since March 2024). 6 projects with my own code in Unity, Ren'Py and web, in teams and solo. I've programmed in C# and C++.", skills:"C# · C++ · Unity · Unreal Engine 5 · Ren'Py · Web development · Systems design · Documentation"}
+      es:{role:"Programación · Gameplay, sistemas y web", summary:"Estudiante de la Licenciatura en Desarrollo de Videojuegos en UADE (desde marzo de 2024). 8 proyectos con código propio en Unity, Ren'Py y web, en equipo y en solitario. Programé en C# y C++.", skills:"C# · C++ · Unity · Unreal Engine 5 · Ren'Py · Desarrollo web · Diseño de sistemas · Documentación"},
+      en:{role:"Programming · Gameplay, systems and web", summary:"Student of the Bachelor's in Video Game Development at UADE (since March 2024). 8 projects with my own code in Unity, Ren'Py and web, in teams and solo. I've programmed in C# and C++.", skills:"C# · C++ · Unity · Unreal Engine 5 · Ren'Py · Web development · Systems design · Documentation"}
     }
   },
   "game-design": {
@@ -52,7 +52,7 @@ const VIEWS = {
     skills:["systems","level","feel","narrative","production","loc"], areas:["gd"], courses:["gd"], pdf:"GameDesign"
   },
   arte: {
-    ids:["asc","ateles","barq","futbol"], feature:"asc",
+    ids:["asc","ateles","biombo","ml","radio","dlti","barq","rio","futbol","golf"], feature:"asc",
     skills:["art"], areas:["arte"], courses:["arte"], pdf:"Arte", gallery:true,
     tools:[
       {es:"Blender · modelado y animación 3D",en:"Blender · 3D modeling and animation"},
