@@ -29,7 +29,8 @@ VIEWS = {
     desc="Art portfolio of Juan Manuel Hruby (NOHRU), Buenos Aires: 3D modeling and animation in Blender, animation in After Effects, drawing in Photoshop and Illustrator, design in Canva.",
     ogdesc="Portfolio de arte de Juan Manuel Hruby (NOHRU): modelado y animación 3D, dibujo y diseño."),
 }
-tpl = (ROOT/"tools/template.html").read_text(encoding="utf-8")
+import time
+tpl = (ROOT/"tools/template.html").read_text(encoding="utf-8").replace("__V__", time.strftime("%Y%m%d%H%M"))
 jsonld = (ROOT/"tools/jsonld-index.html").read_text(encoding="utf-8").strip()
 def esc(x): return x.replace("&","&amp;").replace('"',"&quot;")
 for key, v in VIEWS.items():
