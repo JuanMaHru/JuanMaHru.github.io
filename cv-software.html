@@ -272,6 +272,9 @@ section.block{padding-block:72px 24px}
 .skill small{font-family:var(--f-mono);color:var(--accent);margin-left:6px}
 .skill.static{cursor:default;border-style:dashed}
 .skill.static:hover{background:transparent}
+.courses-h{margin:22px 0 8px;color:var(--ink-faint);font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.courses{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.courses li{font:500 .8rem var(--f-body);padding:5px 10px;border-radius:4px;border:1.5px solid var(--line,var(--ink));background:var(--paper,transparent);color:var(--ink-soft)}
 
 /* contact */
 .contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -453,7 +456,9 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
         <div class="mono" style="color:var(--ink-faint);margin-top:4px">Buenos Aires, Argentina</div>
         <span class="badge mono" data-i18n="deg.status">En curso · desde marzo 2024</span>
         <p class="d" data-i18n="deg.desc">Cada materia integradora termina en un producto funcionando: un juego jugable.</p>
-        <!-- MATERIAS DE PROGRAMACIÓN: agregar acá la lista completa de materias de programación cursadas (pendiente: confirmar nombres con Juan Manuel). -->
+        <h4 class="mono courses-h" data-i18n="crs.h">Materias de programación</h4>
+        <ul class="courses" id="courses"></ul>
+        <!-- MATERIAS: lista en el array COURSES del script (nombres según el plan de estudios de UADE). Agregar o quitar según lo cursado. -->
       </div>
       <div>
         <ol class="tl" id="timeline"></ol>
@@ -489,7 +494,7 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
         </div>
         <div class="cv-block">
           <h4 class="mono">Formación</h4>
-          <p><b>Licenciatura en Desarrollo de Videojuegos</b>, UADE (Universidad Argentina de la Empresa), Buenos Aires. Marzo 2024 – en curso.</p>
+          <p><b>Licenciatura en Desarrollo de Videojuegos</b>, UADE (Universidad Argentina de la Empresa), Buenos Aires. Marzo 2024 – en curso. Materias de programación: Introducción a la Programación, Arquitectura de Computadores y Sistemas Operativos, Desarrollo de Juegos en Tiempo Real, Paradigmas de Programación, Estructura de Datos, Programación de Sistemas de Juego, Desarrollo Avanzado de Videojuegos, Inteligencia Artificial, Optimización de Videojuegos, Programación Gráfica.</p>
         </div>
         <div class="cv-block">
           <h4 class="mono">Destacados</h4>
@@ -539,7 +544,7 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
         </div>
         <div class="cv-block">
           <h4 class="mono">Education</h4>
-          <p><b>Bachelor's in Video Game Development</b>, UADE (Universidad Argentina de la Empresa), Buenos Aires. March 2024 – present.</p>
+          <p><b>Bachelor's in Video Game Development</b>, UADE (Universidad Argentina de la Empresa), Buenos Aires. March 2024 – present. Programming courses: Introduction to Programming, Computer Architecture and Operating Systems, Real-Time Game Development, Programming Paradigms, Data Structures, Game Systems Programming, Advanced Game Development, Artificial Intelligence, Game Optimization, Graphics Programming.</p>
         </div>
         <div class="cv-block">
           <h4 class="mono">Highlights</h4>
@@ -639,7 +644,7 @@ const T = {
   "cl.note":"↑ tocá una captura para abrir la ficha del proyecto",
   "s1.num":"Sección 1","s1.title":"Proyectos","s1.sub":"Tocá un proyecto para ver qué tiene de sistema.","s1.empty":"No hay proyectos con ese filtro.",
   "s2.num":"Sección 2","s2.title":"Cómo trabajo","s2.sub":"",
-  "s3.num":"Sección 3","s3.title":"Estudios","s3.sub":"",
+  "s3.num":"Sección 3","s3.title":"Estudios","s3.sub":"","crs.h":"Materias de programación",
   "deg.lbl":"Formación universitaria","deg.title":"Licenciatura en Desarrollo de Videojuegos","deg.status":"En curso · desde marzo 2024",
   "deg.desc":"Cada materia integradora termina en un producto funcionando: un juego jugable.",
   "lg.uade":"Materia UADE","lg.own":"Jam / proyecto propio",
@@ -668,7 +673,7 @@ const T = {
   "cl.note":"↑ click a screenshot to open the project sheet",
   "s1.num":"Section 1","s1.title":"Projects","s1.sub":"Tap a project to see the system behind it.","s1.empty":"No projects match that filter.",
   "s2.num":"Section 2","s2.title":"How I work","s2.sub":"",
-  "s3.num":"Section 3","s3.title":"Education","s3.sub":"",
+  "s3.num":"Section 3","s3.title":"Education","s3.sub":"","crs.h":"Programming courses",
   "deg.lbl":"University degree","deg.title":"Bachelor's in Video Game Development","deg.status":"In progress · since March 2024",
   "deg.desc":"Each capstone course ends with a working product: a playable game.",
   "lg.uade":"UADE course","lg.own":"Jam / own project",
@@ -838,6 +843,8 @@ const PRINCIPLES = [
   {t:{es:"Llevarlo hasta publicarlo",en:"Take it all the way to release"},d:{es:"Siempre llevé las ideas hasta publicarlas, en equipos de 2 a 8 personas y en solitario.",en:"I've always taken ideas all the way to release, in teams of 2 to 8 people and solo."},e:{es:"→ Ascensum, Machine Learning",en:"→ Ascensum, Machine Learning"}},
   {t:{es:"Pensar en quien lo usa",en:"Think of who uses it"},d:{es:"Retos diarios, ligas y progreso que traen al usuario de vuelta.",en:"Daily challenges, leagues and progression that bring users back."},e:{es:"→ Fútbol de Primera",en:"→ Fútbol de Primera"}}
 ];
+const COURSES = ['Introducción a la Programación', 'Arquitectura de Computadores y Sistemas Operativos', 'Desarrollo de Juegos en Tiempo Real', 'Paradigmas de Programación', 'Estructura de Datos', 'Programación de Sistemas de Juego', 'Desarrollo Avanzado de Videojuegos', 'Inteligencia Artificial', 'Optimización de Videojuegos', 'Programación Gráfica'];
+const COURSES_EN = ['Introduction to Programming', 'Computer Architecture and Operating Systems', 'Real-Time Game Development', 'Programming Paradigms', 'Data Structures', 'Game Systems Programming', 'Advanced Game Development', 'Artificial Intelligence', 'Game Optimization', 'Graphics Programming'];
 const TIMELINE = [
   {uade:true,when:{es:"2024 · 1er año",en:"2024 · 1st year"},what:{es:"Proyecto integrador de varias materias",en:"Multi-course capstone"},pid:"ateles",why:{es:"Primer juego en equipo, de idea a demo.",en:"First team game, from idea to demo."}},
   {uade:true,when:{es:"2024 · 1er año",en:"2024 · 1st year"},what:{es:"Novela visual en Ren'Py",en:"Ren'Py visual novel"},pid:"biombo",why:{es:"Primer trabajo de diseño narrativo y ramificaciones.",en:"First narrative design and branching work."}},
@@ -907,6 +914,7 @@ function applyFilter(){
 function renderPrinciples(){
   $("#principles").innerHTML = PRINCIPLES.map(p=>`<div class="pr"><h3>${esc(L(p.t))}</h3><p>${esc(L(p.d))}</p><span class="ev">${esc(L(p.e))}</span></div>`).join("");
 }
+function renderCourses(){ const a = lang==="en"?COURSES_EN:COURSES; $("#courses").innerHTML = a.map(c=>`<li>${esc(c)}</li>`).join(""); }
 function renderTimeline(){
   $("#timeline").innerHTML = TIMELINE.filter(x=>x.uade).map(x=>{
     const p = P.find(q=>q.id===x.pid);
@@ -924,7 +932,7 @@ function renderSkills(){
     box.appendChild(b);
   });
 }
-function renderAll(){ applyStatic(); renderFilters(); renderGrid(); renderTimeline(); renderSkills(); if(dlg.open) openSheet(cur, true); }
+function renderAll(){ applyStatic(); renderFilters(); renderGrid(); renderTimeline(); renderCourses(); renderSkills(); if(dlg.open) openSheet(cur, true); }
 
 /* ---------------- events ---------------- */
 function setLang(l){ lang=l; try{localStorage.setItem("nohru-lang",l)}catch(e){} renderAll(); }
