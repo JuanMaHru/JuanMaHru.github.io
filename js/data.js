@@ -156,7 +156,7 @@ const P = [
    team:{es:"Juan Manuel Hruby",en:"Juan Manuel Hruby"} },
 
  { id:"ateles", title:"Ateles", tags:["uni"], skills:["level","narrative","art","prog"],
-   img:"assets/ateles-3.jpg", banner:"assets/ateles-cover.png", shots:["assets/ateles-3.jpg","assets/ateles-2.jpg","assets/ateles-1.jpg","assets/arte/ateles-poster.jpg"],
+   img:"assets/ateles-3.jpg", banner:"assets/ateles-cover.png", shots:["assets/ateles-3.jpg","assets/ateles-2.jpg","assets/ateles-1.jpg","assets/arte/ateles-poster.jpg","assets/arte/ateles-gdd-portada.jpg","assets/arte/ateles-pitch-1.jpg","assets/arte/ateles-pitch-2.jpg"],
    links:{itch:"https://nohru.itch.io/ateles-demo"}, status:"proto",
    ctx:{es:"Primer año · varias materias · UADE",en:"First year · several courses · UADE"},
    genre:{es:"Aventura 2D de siluetas",en:"2D silhouette adventure"}, engine:"Unity", plat:{es:"Demo (nov. 2024)",en:"Demo (Nov 2024)"},

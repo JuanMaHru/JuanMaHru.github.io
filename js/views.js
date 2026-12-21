@@ -12,7 +12,7 @@ const COURSES = {
 const COURSE_H = {prog:"crs.h", gd:"crs.gd", arte:"crs.arte"};
 /* Áreas de la página: qué sé y qué hice. "ids" = proyectos que se listan, "chips" = herramientas o habilidades. */
 const AREAS = {
-  gd:{ title:{es:"Game Design",en:"Game Design"}, anchor:"area-gd",
+  gd:{ title:{es:"Game Design",en:"Game Design"}, anchor:"area-gd", docs:true,
     intro:{es:"Es mi rol principal. Diseño sistemas, niveles y narrativa para que el jugador entienda las reglas jugando. Lideré producción y diseño en Ascensum y fui Lead Game Designer en Don't Let Them In.",
            en:"This is my main role. I design systems, levels and narrative so players learn the rules by playing. I led production and design on Ascensum and was Lead Game Designer on Don't Let Them In."},
     ids:["dlti","radio","ml","asc","rio","barq","futbol","golf","biombo","ateles"], principles:true,
@@ -127,6 +127,7 @@ const ART = [
   {type:"img",src:"assets/arte/ascensum-icono.jpg",cat:{es:"Ascensum · ícono",en:"Ascensum · icon"},g:"promo"},
   {type:"img",src:"assets/arte/radio-poster.jpg",cat:{es:"Póster · Radio On Air",en:"Poster · Radio On Air"},g:"promo"},
   {type:"img",src:"assets/arte/ateles-poster.jpg",cat:{es:"Portada · Ateles",en:"Cover · Ateles"},g:"promo"},
+  {type:"img",src:"assets/arte/ateles-gdd-portada.jpg",cat:{es:"Portada del GDD · Ateles",en:"GDD cover · Ateles"},g:"promo"},
   {type:"img",src:"assets/arte/radio-poster-rojo.jpg",cat:{es:"Póster, versión roja · Radio On Air",en:"Poster, red version · Radio On Air"},g:"promo"},
   {type:"img",src:"assets/arte/ml-titulo.jpg",cat:{es:"Pantalla de título · Machine Learning",en:"Title screen · Machine Learning"},g:"promo"},
   {type:"img",src:"assets/arte/barq-titulo.jpg",cat:{es:"Pantalla de título · La Bitácora del Barquero",en:"Title screen · La Bitácora del Barquero"},g:"promo"},
@@ -150,4 +151,90 @@ const ART = [
   {type:"img",src:"assets/arte/dragon.jpg",cat:{es:"Fan art · Tormenta · Photoshop",en:"Fan art · Stormfly · Photoshop"},g:"dibujo"},
   {type:"img",src:"assets/arte/freddy.jpg",cat:{es:"Fan art · Freddy · Photoshop",en:"Fan art · Freddy · Photoshop"},g:"dibujo"},
   {type:"img",src:"assets/arte/bosque.jpg",cat:{es:"Fondo para Ateles · Canva",en:"Background for Ateles · Canva"},g:"dibujo"}
+];
+
+/* ---------------- juegos jugables, clips, pitches y documentos ---------------- */
+Object.assign(T.es,{
+  "ds.playhere":"Jugar acá","ds.playload":"Cargando el juego…","ds.playnote":"Corre en tu navegador, sin instalar nada. Si no arranca, abrilo en itch.io.",
+  "ds.clips":"Gameplay","ds.pitch1":"Pitch en una página","ds.playbadge":"Jugable acá",
+  "ar.docs":"Documentos de diseño","ar.docs.d":"Portadas y pitches de mis proyectos. Tocá uno para abrir la ficha.",
+  "doc.gdd":"GDD · portada","doc.pitch":"Pitch","doc.onepager":"Pitch en una página"
+});
+Object.assign(T.en,{
+  "ds.playhere":"Play here","ds.playload":"Loading the game…","ds.playnote":"Runs in your browser, nothing to install. If it won't start, open it on itch.io.",
+  "ds.clips":"Gameplay","ds.pitch1":"One-page pitch","ds.playbadge":"Playable here",
+  "ar.docs":"Design documents","ar.docs.d":"Covers and pitches from my projects. Tap one to open its sheet.",
+  "doc.gdd":"GDD · cover","doc.pitch":"Pitch","doc.onepager":"One-page pitch"
+});
+
+/* id = upload HTML5 de itch.io; w/h = tamaño nativo; clips = gameplay en loop */
+const PLAY = {
+  asc:   {embed:{id:20600188,w:980,h:620}, clips:["assets/juegos/asc-1","assets/juegos/asc-2"]},
+  barq:  {embed:{id:21563937,w:980,h:620}, clips:["assets/juegos/barq-2","assets/juegos/barq-3","assets/juegos/barq-1"]},
+  rio:   {embed:{id:20985215,w:640,h:360}, clips:["assets/juegos/rio-1","assets/juegos/rio-2","assets/juegos/rio-3"]},
+  futbol:{clips:["assets/juegos/futbol-1"]}
+};
+
+/* One-pagers: solo con datos de los pitch decks propios */
+const ONEPAGER = {
+ rio:{
+  es:{ kicker:"Juego narrativo en primera persona · Game Jam Paraná · UADE 26.2 · Unity 6",
+       hook:"Cinco días de pesca en el Paraná, contados por el río.",
+       lead:"Cada mañana salís a pescar para mantener a tu familia. Cada noche vendés lo que sacaste y decidís qué cuentas pagar. Y cada día, el río tiene menos para darte.",
+       stats:[["5","jornadas","Del río sano y lleno de vida al río agotado."],["6","especies nativas","Sábalo, boga, bagre, pacú, surubí y dorado."],["1","solo final","Hagas lo que hagas, el río termina igual. Lo que cambia es cómo lo viviste."]],
+       stepsH:"Un día, cinco momentos",
+       steps:[["Amanecer","El río habla. Caminás hasta el muelle."],["Pesca","Lanzás, esperás el pique y peleás con el pez."],["Atardecer","El sol cae: es el único reloj del juego."],["Venta","De noche, en el puesto, vendés lo que sacaste."],["Gastos","En casa elegís qué pagar. Nunca alcanza para todo."]],
+       blocks:[["Nunca alcanza para todo","Pagarlo todo cuesta $6.300 por noche (comida, luz, remedios, útiles y techo). En una partida de prueba, la pesca de cada día dio entre $600 y $3.500. Cada gasto que no pagás se nota en la casa."],
+               ["El río se apaga","Del día 1 al 5: peces de 16 a 5, aves de 14 a 0, basura flotando de 0 a 20, el agua pasa de verse hasta el fondo a marrón y opaca. Las causas se ven, no se explican: barcazas, dragado, descargas y basura."],
+               ["La decisión de diseño más importante","El pescador no es el villano, es otra víctima. En las primeras versiones el río culpaba al pescador por sacar demasiado. Lo cambiamos: el juego no castiga a quien vive del río, señala a quienes lo usan como recurso comercial."],
+               ["Quién narra","El narrador es el río: habla como un subtítulo sobre el paisaje, sin detener nada. Su voz se apaga con él: cada día el texto es más chico y más transparente. El día 1 dice “Yo doy. Es lo único que sé hacer.” El día 5, solo “Perdoná.”"]],
+       quote:"“Todavía estoy acá. Todavía me pueden cuidar.”", quoteBy:"El mensaje del juego",
+       tech:"Unity 6 y URP · Windows y navegador (itch.io) · textos, precios, especies y jornadas en un solo archivo, en español e inglés." },
+  en:{ kicker:"First-person narrative game · Game Jam Paraná · UADE 26.2 · Unity 6",
+       hook:"Five days of fishing on the Paraná, told by the river.",
+       lead:"Every morning you go fishing to support your family. Every night you sell your catch and decide which bills to pay. And every day, the river has less to give.",
+       stats:[["5","days","From a healthy, living river to an exhausted one."],["6","native species","Sábalo, boga, bagre, pacú, surubí and dorado."],["1","single ending","Whatever you do, the river ends the same. What changes is how you lived it."]],
+       stepsH:"One day, five moments",
+       steps:[["Dawn","The river speaks. You walk to the pier."],["Fishing","Cast, wait for the bite and fight the fish."],["Dusk","The sun sets: it is the only clock in the game."],["Selling","At night, at the stall, you sell your catch."],["Expenses","At home you choose what to pay. It never covers everything."]],
+       blocks:[["It never covers everything","Paying for everything costs $6,300 a night (food, power, medicine, school supplies and roof). In a test run, each day's catch was between $600 and $3,500. Every bill you skip shows in the house."],
+               ["The river fades","From day 1 to 5: fish drop from 16 to 5, birds from 14 to 0, floating trash goes from 0 to 20, and the water goes from clear to the bottom to brown and opaque. Causes are shown, not explained: barges, dredging, discharges and trash."],
+               ["The most important design decision","The fisherman isn't the villain, he's another victim. In early versions the river blamed the fisherman for taking too much. We changed it: the game doesn't punish those who live off the river, it points at those who use it as a commercial resource."],
+               ["Who narrates","The narrator is the river: it speaks like a subtitle over the landscape without stopping anything. Its voice fades with it: each day the text is smaller and more transparent. Day 1 says “I give. It's all I know how to do.” Day 5 only “Forgive me.”"]],
+       quote:"“I'm still here. You can still take care of me.”", quoteBy:"The game's message",
+       tech:"Unity 6 and URP · Windows and browser (itch.io) · texts, prices, species and days live in a single file, in Spanish and English." }
+ },
+ asc:{
+  es:{ kicker:"Plataformas 2D cooperativo local · PC · Unity",
+       hook:"Dos jugadores, una torre. Si uno se queda atrás, pierden los dos.",
+       lead:"Ascensum es un plataformero cooperativo 2D donde dos jugadores deben ascender juntos sorteando obstáculos mortales. La clave está en la coordinación precisa.",
+       stats:[["2","jugadores","Un solo objetivo: llegar juntos a las “Puertas del egreso”."]],
+       stepsH:"Mecánicas principales",
+       steps:[["Saltos + wall jump","Moverse por la torre rebotando en las paredes."],["Perder juntos","Si uno se queda atrás, pierden ambos."],["Obstáculos letales","Variados, para exigir coordinación."],["Puntos del nivel","Se recolectan para desbloquear contenido y rejugar."]],
+       blocks:[["Por qué es distinto","Cooperación y no competencia: cada jugador necesita del otro para lograr el objetivo. Niveles frenéticos y desafiantes. Un producto más accesible que la competencia."],
+               ["Para quién","Alguien que quiere jugar y divertirse junto a alguien. Co-op local, ideal para sesiones casuales entre amigos."],
+               ["Referentes","Leap Day: el salto desde las paredes, los tipos de puzzles y el nivel lineal. Chained Together: que un jugador dependa del otro para ganar. Split Fiction: una experiencia cooperativa muy disfrutable."],
+               ["Distribución","Venta de licencias de uso del juego, publicado en itch.io."]],
+       quote:"La cooperación no es opcional.", quoteBy:"Regla central",
+       tech:"Pitch deck del equipo (nov. 2025) · diseño y niveles: Juan Manuel Hruby." },
+  en:{ kicker:"2D local co-op platformer · PC · Unity",
+       hook:"Two players, one tower. If one falls behind, both lose.",
+       lead:"Ascensum is a 2D co-op platformer where two players must climb together past deadly obstacles. The key is precise coordination.",
+       stats:[["2","players","One goal: reach the “Exit gates” together."]],
+       stepsH:"Core mechanics",
+       steps:[["Jumps + wall jump","Move up the tower by bouncing off walls."],["Lose together","If one falls behind, both lose."],["Deadly obstacles","Varied, to demand coordination."],["Level points","Collected to unlock content and replay."]],
+       blocks:[["What makes it different","Cooperation, not competition: each player needs the other to reach the goal. Frantic, challenging levels. A product more accessible than its competition."],
+               ["Who it's for","Someone who wants to play and have fun alongside someone else. Local co-op, ideal for casual sessions between friends."],
+               ["References","Leap Day: wall-jumping, puzzle types and the linear level. Chained Together: one player depending on the other to win. Split Fiction: a very enjoyable co-op experience."],
+               ["Distribution","Sold as game-use licenses, published on itch.io."]],
+       quote:"Co-op isn't optional.", quoteBy:"Core rule",
+       tech:"Team pitch deck (Nov 2025) · design and levels: Juan Manuel Hruby." }
+ }
+};
+
+/* Documentos de diseño: solo portadas y pitches (no GDD completos) */
+const DOCS = [
+  {pid:"ateles", img:"assets/arte/ateles-gdd-portada.jpg", k:"doc.gdd",  tall:true},
+  {pid:"ateles", img:"assets/arte/ateles-pitch-1.jpg",      k:"doc.pitch", logo:true},
+  {pid:"rio",    img:"assets/rio-2.jpg",                    k:"doc.onepager", op:true},
+  {pid:"asc",    img:"assets/asc-cover.png",                k:"doc.onepager", op:true, logo:true}
 ];

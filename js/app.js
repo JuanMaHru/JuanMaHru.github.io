@@ -121,7 +121,7 @@ function renderGrid(){
   grid.innerHTML = P.map((p,i)=>{
     const st = STATUS[p.status], d = DESIGN[p.id];
     return `<button type="button" class="card${p.feature?" feature":""}" data-i="${i}" data-id="${p.id}" aria-label="${esc(p.title)}">
-      <div class="shot">${p.img?`<img src="${p.img}" alt="${esc(p.title)}" loading="${i<3?"eager":"lazy"}" ${p.hover?`data-hover="${p.hover}" data-still="${p.img}"`:""}>`:sketchHTML(p)}<span class="stamp${p.status==="done"||p.status==="finished"?" done":""}">${esc(L(st))}</span></div>
+      <div class="shot">${p.img?`<img src="${p.img}" alt="${esc(p.title)}" loading="${i<3?"eager":"lazy"}" ${p.hover?`data-hover="${p.hover}" data-still="${p.img}"`:""}>`:sketchHTML(p)}<span class="stamp${p.status==="done"||p.status==="finished"?" done":""}">${esc(L(st))}</span>${(PLAY[p.id]&&PLAY[p.id].embed)?`<span class="playable">▶ ${esc(t("ds.playbadge"))}</span>`:""}</div>
       <div class="meta">
         <h3>${esc(p.title)}</h3>
         <p class="pitch">${esc(L(d.hook))}</p>
@@ -151,13 +151,14 @@ function renderAreas(){
     const chips = A.chips.skills ? A.chips.skills.map(x=>chip(L(SKILLS[x]||{es:x,en:x}))).join("") : L(A.chips.list).map(chip).join("");
     const pr = A.principles ? `<h4 class="mono area-h">${esc(t("ar.how"))}</h4><div class="principles">${PRINCIPLES.map(p=>`<div class="pr"><h3>${esc(L(p.t))}</h3><p>${esc(L(p.d))}</p><span class="ev">${esc(L(p.e))}</span></div>`).join("")}</div>` : "";
     const prev = (A.preview && VIEW==="todo") ? `<div class="area-prev">${["cofre-09","cabin-08","figura-sombra","dragon","radio-poster","casa-03"].map(n=>ART.find(g=>g.src.includes(n+"."))).map(g=>`<img src="${g.src}" alt="${esc(L(g.cat))}" loading="lazy">`).join("")}</div><p><a class="btn" href="arte.html">${esc(t("ar.more"))}</a></p>` : "";
+    const docs = (A.docs && VIEW!=="arte") ? `<h4 class="mono area-h docs-h">${esc(t("ar.docs"))}</h4><p class="area-docs-d">${esc(t("ar.docs.d"))}</p><div class="docs">${DOCS.map(d=>{const p=P.find(x=>x.id===d.pid);return `<button type="button" class="doc${d.tall?" tall":""}${d.logo?" logo":""}" data-open="${d.pid}"${d.op?` data-op="1"`:""}><img src="${d.img}" alt="${esc(p.title)}" loading="lazy"><span class="mono">${esc(p.title)} · ${esc(t(d.k))}</span></button>`}).join("")}</div>` : "";
     return `<article class="area" id="${A.anchor}">
       ${AREA_KEYS.length>1?`<h3>${esc(L(A.title))}</h3>`:""}
       <p class="area-intro">${esc(L(A.intro))}</p>
       <div class="area-cols">
         <div><h4 class="mono area-h">${esc(t("ar.did"))}</h4><ul class="area-rows">${rows}</ul></div>
         <div><h4 class="mono area-h">${esc(t("ar.stack"))}</h4><ul class="toolrow">${chips}</ul></div>
-      </div>${pr}${prev}</article>`;
+      </div>${pr}${docs}${prev}</article>`;
   }).join("");
 }
 function renderCourses(){
@@ -207,7 +208,8 @@ document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",(
 }));
 
 /* ---------------- design sheet ---------------- */
-const dlg = $("#sheet"); let cur = 0;
+const dlg = $("#sheet"); let cur = 0; const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+dlg.addEventListener("close",()=>{ $("#ds-body").innerHTML=""; });
 function loopSVG(steps){
   const W=380,H=300,cx=W/2,cy=H/2,n=steps.length,r=104;
   const pts = steps.map((s,i)=>{ const a=-Math.PI/2 + i*2*Math.PI/n; return [cx+r*Math.cos(a)*1.12, cy+r*Math.sin(a)]; });
@@ -222,6 +224,23 @@ function loopSVG(steps){
     `<circle r="5" fill="var(--accent)"><animateMotion dur="${n*1.6}s" repeatCount="indefinite" path="M${cx} ${cy-r} A${r*1.12} ${r} 0 1 1 ${cx-0.01} ${cy-r}"/></circle>`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(steps.join(" → "))}"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink-faint)"/></marker></defs><ellipse cx="${cx}" cy="${cy}" rx="${r*1.12}" ry="${r}" fill="none" stroke="var(--grid-strong)" stroke-width="1"/>${arcs}${motion}${nodes}<text x="${cx}" y="${cy+5}" text-anchor="middle" font-family="Kalam, cursive" font-size="16" fill="var(--accent)">loop</text></svg>`;
 }
+function onepagerHTML(o){
+  const st = o.stats.map(([n,l,d])=>`<div class="op-stat"><b>${esc(n)}</b><span>${esc(l)}</span><p>${esc(d)}</p></div>`).join("");
+  const steps = o.steps.map(([h,d],i)=>`<li><b>${i+1}. ${esc(h)}</b><span>${esc(d)}</span></li>`).join("");
+  const blocks = o.blocks.map(([h,d])=>`<div class="op-block"><h5>${esc(h)}</h5><p>${esc(d)}</p></div>`).join("");
+  return `<section class="op" id="pitch1"><h4>${esc(t("ds.pitch1"))}</h4>
+    <div class="op-page"><p class="op-kick mono">${esc(o.kicker)}</p><h3 class="op-hook">${esc(o.hook)}</h3><p class="op-lead">${esc(o.lead)}</p>
+      <div class="op-stats">${st}</div>
+      <h5 class="op-h">${esc(o.stepsH)}</h5><ol class="op-steps">${steps}</ol>
+      <div class="op-blocks">${blocks}</div>
+      <blockquote class="op-quote"><p>${esc(o.quote)}</p><cite class="mono">${esc(o.quoteBy)}</cite></blockquote>
+      <p class="op-tech mono">${esc(o.tech)}</p></div></section>`;
+}
+function mountPlayer(box, pl, title){
+  const e = pl.embed;
+  box.innerHTML = `<div class="playframe" style="aspect-ratio:${e.w}/${e.h};max-width:${e.w}px"><iframe src="https://itch.io/embed-upload/${e.id}?dark=true" title="${esc(title)}" allow="fullscreen; autoplay; gamepad; clipboard-write" allowfullscreen loading="eager"></iframe></div>
+    <p class="playnote">${esc(t("ds.playnote"))}</p>`;
+}
 function openSheet(i, keep){
   cur=(i+P.length)%P.length; const p=P[cur];
   $("#ds-crumb").textContent = `${t("ds.spec")} · ${String(cur+1).padStart(2,"0")}/${String(P.length).padStart(2,"0")} · ${p.title}`;
@@ -233,7 +252,7 @@ function openSheet(i, keep){
   const spec = [["sp.ctx",L(p.ctx)],["sp.plat",L(p.plat)],["sp.status",L(STATUS[p.status])]];
   if(p.rating) spec.push(["sp.rating","★ "+p.rating]);
   $("#ds-body").innerHTML = `
-    ${p.banner?`<img class="ds-banner" src="${p.banner}" alt="" style="object-position:${p.bannerPos||"center"}">`:""}
+    ${(PLAY[p.id]&&PLAY[p.id].embed)?`<div class="playbox" id="playbox">${p.banner?`<img class="ds-banner" src="${p.banner}" alt="" style="object-position:${p.bannerPos||"center"}">`:""}<button type="button" class="play-go" id="play-go"><span aria-hidden="true">▶</span> ${esc(t("ds.playhere"))}</button></div>`:(p.banner?`<img class="ds-banner" src="${p.banner}" alt="" style="object-position:${p.bannerPos||"center"}">`:"")}
     <div class="ds-title"><h2 id="ds-title">${esc(p.title)}</h2><span class="stamp${p.status==="done"||p.status==="finished"?" done":""}" style="position:static">${esc(L(STATUS[p.status]))}</span></div>
     <p class="ds-hook">${esc(L(d.hook))}</p>
     <div class="tags"><span class="tag-role">${esc(L(p.role))}</span><span>${esc(L(d.size))}</span><span>${esc(p.engine)}</span><span>${esc(L(p.genre))}</span></div>
@@ -246,10 +265,13 @@ function openSheet(i, keep){
         <div class="gallery">${p.shots.length?`<img class="main" id="g-main" src="${p.shots[0]}" alt="${esc(p.title)}">`:sketchHTML(p)}
           ${p.shots.length>1?`<div class="thumbs">${p.shots.map((s,k)=>`<button type="button" data-src="${s}" aria-current="${k===0}" aria-label="${k+1}"><img src="${s}" alt=""></button>`).join("")}</div>`:""}
         </div>
+        ${(PLAY[p.id]&&PLAY[p.id].clips)?`<h4>${esc(t("ds.clips"))}</h4><div class="clips">${PLAY[p.id].clips.map(c=>`<video src="${c}.mp4" poster="${c}.jpg" muted loop playsinline preload="metadata" ${reduce?"controls":"autoplay"} aria-label="${esc(p.title)} · gameplay"></video>`).join("")}</div>`:""}
         <dl class="spec">${spec.map(([k,v])=>`<dt>${esc(t(k))}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
         <div class="links">${links.join("")}</div>
       </div>
-    </div>`;
+    </div>
+    ${ONEPAGER[p.id]?onepagerHTML(ONEPAGER[p.id][lang]):""}`;
+  const pgo=$("#play-go"); if(pgo) pgo.onclick=()=>mountPlayer($("#playbox"), PLAY[p.id], p.title);
   $("#ds-body").querySelectorAll(".thumbs button").forEach(b=>b.addEventListener("click",()=>{
     $("#g-main").src=b.dataset.src; $("#ds-body").querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-current", x===b));
   }));
@@ -280,6 +302,6 @@ function renderGallery(){
 }
 renderGallery(); buildCollage();
 /* hero collage */
-$("#areas-box").addEventListener("click",e=>{ const b=e.target.closest("[data-open]"); if(b) openSheet(P.findIndex(p=>p.id===b.dataset.open)); });
+$("#areas-box").addEventListener("click",e=>{ const b=e.target.closest("[data-open]"); if(!b) return; openSheet(P.findIndex(p=>p.id===b.dataset.open)); if(b.dataset.op){ const o=document.getElementById("pitch1"); if(o) o.scrollIntoView(); } });
 $("#collage").addEventListener("click",e=>{ const g=e.target.closest("[data-goto]"); if(g){ document.getElementById(g.dataset.goto).scrollIntoView(); return; } const b=e.target.closest("[data-open]"); if(b) openSheet(P.findIndex(p=>p.id===b.dataset.open)); });
 })();
