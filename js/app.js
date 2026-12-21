@@ -79,7 +79,7 @@ function buildCollage(){
   const col = document.getElementById("collage");
   col.querySelectorAll(".ph").forEach(b=>b.remove());
   const note = col.querySelector(".cl-note");
-  const cands = V.gallery ? [4,0,7,9].map(i=>ART[i]).map(g=>({id:null,img:g.poster||g.src,title:L(g.cat)})) : P.filter(p=>p.img).slice(0,4);
+  const cands = V.gallery ? ["personaje.mp4","figura-sombra.jpg","dragon.jpg","bosque.jpg"].map(n=>ART.find(g=>g.src.endsWith(n))).map(g=>({id:null,img:g.poster||g.src,title:L(g.cat)})) : P.filter(p=>p.img).slice(0,4);
   cands.slice(0,4).forEach((p,i)=>{
     const b = document.createElement("button"); b.type="button"; b.className="ph p"+(i+1); if(p.id) b.dataset.open=p.id; else b.dataset.goto="galeria";
     const im = document.createElement("img"); im.src = p.img; im.alt = p.id ? p.title : "";
@@ -150,7 +150,7 @@ function renderAreas(){
     const rows = A.ids.map(id=>P.find(p=>p.id===id)).filter(Boolean).map(p=>`<li><button type="button" data-open="${p.id}"><b>${esc(p.title)}</b><span>${esc(L(p.role))}</span></button></li>`).join("");
     const chips = A.chips.skills ? A.chips.skills.map(x=>chip(L(SKILLS[x]||{es:x,en:x}))).join("") : L(A.chips.list).map(chip).join("");
     const pr = A.principles ? `<h4 class="mono area-h">${esc(t("ar.how"))}</h4><div class="principles">${PRINCIPLES.map(p=>`<div class="pr"><h3>${esc(L(p.t))}</h3><p>${esc(L(p.d))}</p><span class="ev">${esc(L(p.e))}</span></div>`).join("")}</div>` : "";
-    const prev = (A.preview && VIEW==="todo") ? `<div class="area-prev">${ART.filter(g=>g.type==="img").slice(0,6).map(g=>`<img src="${g.src}" alt="${esc(L(g.cat))}" loading="lazy">`).join("")}</div><p><a class="btn" href="arte.html">${esc(t("ar.more"))}</a></p>` : "";
+    const prev = (A.preview && VIEW==="todo") ? `<div class="area-prev">${["cofre-09","cabin-08","figura-sombra","dragon","radio-poster","casa-03"].map(n=>ART.find(g=>g.src.includes(n+"."))).map(g=>`<img src="${g.src}" alt="${esc(L(g.cat))}" loading="lazy">`).join("")}</div><p><a class="btn" href="arte.html">${esc(t("ar.more"))}</a></p>` : "";
     return `<article class="area" id="${A.anchor}">
       ${AREA_KEYS.length>1?`<h3>${esc(L(A.title))}</h3>`:""}
       <p class="area-intro">${esc(L(A.intro))}</p>
@@ -267,11 +267,15 @@ renderAll();
 function renderGallery(){
   if(!V.gallery) return;
   document.getElementById("tools").innerHTML = V.tools.map(x=>`<li>${esc(L(x))}</li>`).join("");
-  document.getElementById("gallery").innerHTML = ART.map(g=>{
+  const fig = g=>{
     const cap = `<figcaption class="mono">${esc(L(g.cat))}</figcaption>`;
     return g.type==="video"
       ? `<figure><video controls preload="metadata" playsinline poster="${g.poster}" src="${g.src}" aria-label="${esc(L(g.cat))}"></video>${cap}</figure>`
       : `<figure><a href="${g.src}" target="_blank" rel="noopener"><img src="${g.src}" alt="${esc(L(g.cat))}" loading="lazy"></a>${cap}</figure>`;
+  };
+  document.getElementById("gallery").innerHTML = ART_GROUPS.map(G=>{
+    const it = ART.filter(g=>g.g===G.id); if(!it.length) return "";
+    return `<section class="artgroup" id="g-${G.id}"><h3>${esc(L(G.t))}</h3><p>${esc(L(G.d))}</p><div class="artgrid">${it.map(fig).join("")}</div></section>`;
   }).join("");
 }
 renderGallery(); buildCollage();
