@@ -105,5 +105,7 @@ const ART = [
   {type:"img",src:"assets/arte/rio-titulo.jpg",cat:{es:"Pantalla de título · Lo que queda del río",en:"Title screen · Lo que queda del río"}},
   {type:"img",src:"assets/arte/personaje-scifi.jpg",cat:{es:"Personaje sci-fi · materia de Animación",en:"Sci-fi character · Animation course"}},
   {type:"img",src:"assets/arte/ajedrez-1.jpg",cat:{es:"Render 3D · ajedrez · Blender",en:"3D render · chess set · Blender"}},
-  {type:"img",src:"assets/arte/ajedrez-2.jpg",cat:{es:"Modelado 3D · ajedrez · Blender",en:"3D modeling · chess set · Blender"}}
+  {type:"img",src:"assets/arte/ajedrez-2.jpg",cat:{es:"Modelado 3D · ajedrez · Blender",en:"3D modeling · chess set · Blender"}},
+  {type:"img",src:"assets/arte/dlti-portada.jpg",cat:{es:"Portada · Don't Let Them In",en:"Cover · Don't Let Them In"}},
+  {type:"img",src:"assets/arte/asc-gameplay.jpg",cat:{es:"Ascensum · captura editada en Canva",en:"Ascensum · screenshot edited in Canva"}}
 ];
