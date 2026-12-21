@@ -17,22 +17,12 @@ if(V.skills) Object.keys(SKILLS).forEach(k=>{ if(!V.skills.includes(k)) delete S
 if(VIEW!=="todo"){
   const webN = P.filter(p=>p.tags.includes("web")).length;
   document.querySelectorAll(".facts > span").forEach((el,i)=>{
-    if(i===0) el.querySelector("b").textContent = P.length;
+    if(i===0) el.querySelector("b").textContent = V.gallery ? ART.length : P.length;
+    else if(i===1 && V.gallery) el.querySelector("b").textContent = P.length;
     else if(i===1) el.querySelector("b").textContent = webN;
     else el.remove();
   });
   const st = document.querySelector(".statsheet"); if(st) st.remove();
-  /* collage del inicio: las primeras 4 capturas de la vista */
-  const col = document.getElementById("collage");
-  col.querySelectorAll(".ph").forEach(b=>b.remove());
-  const note = col.querySelector(".cl-note");
-  P.filter(p=>p.img).slice(0,4).forEach((p,i)=>{
-    const b = document.createElement("button"); b.type="button"; b.className="ph p"+(i+1); b.dataset.open=p.id;
-    const im = document.createElement("img"); im.src = p.img; im.alt = p.title;
-    const cp = document.createElement("span"); cp.className = "cap"; cp.textContent = p.title;
-    b.append(im, cp);
-    col.insertBefore(b, note);
-  });
   /* CV de texto: solo los proyectos de la vista, en su orden */
   document.querySelectorAll(".cv-main").forEach(m=>{
     const arts = [...m.querySelectorAll("article")];
@@ -47,6 +37,8 @@ if(VIEW!=="todo"){
     if(V.cv.noHighlights){ const hh = [...box.querySelectorAll("h4")].find(x=>/^(Destacados|Highlights)$/.test(x.textContent.trim())); if(hh) hh.parentElement.remove(); }
     const h = [...box.querySelectorAll("h4")].find(x=>/^(Habilidades|Skills)$/.test(x.textContent.trim()));
     if(h && h.nextElementSibling) h.nextElementSibling.textContent = V.cv[l].skills;
+    const ht = [...box.querySelectorAll("h4")].find(x=>/^(Herramientas|Tools)$/.test(x.textContent.trim()));
+    if(V.cv[l].tools && ht && ht.nextElementSibling) ht.nextElementSibling.textContent = V.cv[l].tools;
   });
 }
 if(VIEW!=="todo"){
@@ -60,6 +52,15 @@ if(VIEW!=="todo"){
   window.addEventListener("afterprint",()=>{ cvBox.open = cvWasOpen; });
   document.querySelectorAll(".print-btn").forEach(b=>{ b.addEventListener("click",()=>window.print()); b.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); window.print(); } }); });
 }
+if(V.gallery){
+  document.getElementById("galeria").hidden = false;
+  const nav = document.querySelector("nav.nav a[href='#proyectos']");
+  if(nav){ const a = nav.cloneNode(true); a.href="#galeria"; a.title="Galería"; const sp=a.querySelector("span"); sp.dataset.i18n="g.nav"; sp.textContent="Galería"; nav.before(a); }
+  /* contacto: ArtStation en lugar de itch.io */
+  const cts = document.querySelectorAll(".contact .ct"); const last = cts[cts.length-1];
+  if(last){ last.querySelector(".mono").textContent="ArtStation"; last.querySelector(".v").textContent="mynameisjuanma14";
+    const lk = last.querySelector(".acts a"); lk.href="https://www.artstation.com/mynameisjuanma14"; lk.dataset.i18n="ct.open"; lk.textContent="Abrir perfil ↗"; }
+}
 if(V.courses){
   const cb = document.getElementById("courses-box"); if(cb) cb.hidden = false;
   ["es","en"].forEach(l=>{
@@ -69,6 +70,21 @@ if(V.courses){
   });
 }
 
+/* collage del inicio: las primeras 4 capturas de la vista (o piezas de la galería en Arte) */
+function buildCollage(){
+  if(VIEW==="todo") return;
+  const col = document.getElementById("collage");
+  col.querySelectorAll(".ph").forEach(b=>b.remove());
+  const note = col.querySelector(".cl-note");
+  const cands = V.gallery ? [4,0,7,9].map(i=>ART[i]).map(g=>({id:null,img:g.src,title:L(g.cat)})) : P.filter(p=>p.img).slice(0,4);
+  cands.slice(0,4).forEach((p,i)=>{
+    const b = document.createElement("button"); b.type="button"; b.className="ph p"+(i+1); if(p.id) b.dataset.open=p.id; else b.dataset.goto="galeria";
+    const im = document.createElement("img"); im.src = p.img; im.alt = p.id ? p.title : "";
+    const cp = document.createElement("span"); cp.className = "cap"; cp.textContent = p.title;
+    b.append(im, cp);
+    col.insertBefore(b, note);
+  });
+}
 /* ---------------- state ---------------- */
 let lang = "es";
 try{ const s = localStorage.getItem("nohru-lang"); if(s==="es"||s==="en") lang=s; else if((navigator.language||"").slice(0,2)!=="es") lang="en"; }catch(e){}
@@ -142,7 +158,7 @@ function renderSkills(){
     b.innerHTML = `${esc(L(SKILLS[k]))}<small>×${n}</small>`; box.appendChild(b);
   });
 }
-function renderAll(){ applyStatic(); renderFilters(); renderGrid(); renderPrinciples(); renderTimeline(); renderSkills(); if(dlg.open) openSheet(cur, true); }
+function renderAll(){ applyStatic(); buildCollage(); renderGallery(); renderFilters(); renderGrid(); renderPrinciples(); renderTimeline(); renderSkills(); if(dlg.open) openSheet(cur, true); }
 
 /* ---------------- events ---------------- */
 function setLang(l){ lang=l; try{localStorage.setItem("nohru-lang",l)}catch(e){} renderAll(); }
@@ -226,6 +242,17 @@ dlg.addEventListener("keydown",e=>{ if(e.key==="ArrowRight") openSheet(cur+1); i
 
 renderAll();
 
+function renderGallery(){
+  if(!V.gallery) return;
+  document.getElementById("tools").innerHTML = V.tools.map(x=>`<li>${esc(L(x))}</li>`).join("");
+  document.getElementById("gallery").innerHTML = ART.map(g=>{
+    const cap = `<figcaption class="mono">${esc(L(g.cat))}</figcaption>`;
+    return g.type==="video"
+      ? `<figure><video controls preload="metadata" playsinline poster="${g.poster}" src="${g.src}" aria-label="${esc(L(g.cat))}"></video>${cap}</figure>`
+      : `<figure><a href="${g.src}" target="_blank" rel="noopener"><img src="${g.src}" alt="${esc(L(g.cat))}" loading="lazy"></a>${cap}</figure>`;
+  }).join("");
+}
+renderGallery(); buildCollage();
 /* hero collage */
-$("#collage").addEventListener("click",e=>{ const b=e.target.closest("[data-open]"); if(b) openSheet(P.findIndex(p=>p.id===b.dataset.open)); });
+$("#collage").addEventListener("click",e=>{ const g=e.target.closest("[data-goto]"); if(g){ document.getElementById(g.dataset.goto).scrollIntoView(); return; } const b=e.target.closest("[data-open]"); if(b) openSheet(P.findIndex(p=>p.id===b.dataset.open)); });
 })();

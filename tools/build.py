@@ -23,10 +23,11 @@ VIEWS = {
     ogtitle="Juan Manuel Hruby · Game Design",
     desc="Game design portfolio of Juan Manuel Hruby (NOHRU), Buenos Aires: systems design, level design, narrative and game feel across 10 projects.",
     ogdesc="Portfolio de game design de Juan Manuel Hruby (NOHRU): sistemas, niveles, narrativa y game feel."),
-  # Arte: preparada pero oculta (no está en el selector ni en el sitemap, y no se indexa) hasta que haya material.
-  "arte": dict(file="arte.html", url=BASE+"arte.html", label=None, robots="noindex, nofollow",
-    title="Juan Manuel Hruby · Arte (NOHRU)", ogtitle="Juan Manuel Hruby · Arte",
-    desc="Portfolio de arte de Juan Manuel Hruby (NOHRU).", ogdesc="Portfolio de arte de Juan Manuel Hruby (NOHRU)."),
+  "arte": dict(file="arte.html", url=BASE+"arte.html", label=("v.arte","Arte"), robots="index, follow",
+    title="Juan Manuel Hruby · Arte 3D, animación y dibujo (NOHRU)",
+    ogtitle="Juan Manuel Hruby · Arte",
+    desc="Art portfolio of Juan Manuel Hruby (NOHRU), Buenos Aires: 3D modeling and animation in Blender, animation in After Effects, drawing in Photoshop and Illustrator, design in Canva.",
+    ogdesc="Portfolio de arte de Juan Manuel Hruby (NOHRU): modelado y animación 3D, dibujo y diseño."),
 }
 tpl = (ROOT/"tools/template.html").read_text(encoding="utf-8")
 jsonld = (ROOT/"tools/jsonld-index.html").read_text(encoding="utf-8").strip()

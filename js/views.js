@@ -29,20 +29,49 @@ const VIEWS = {
     skills:["systems","level","feel","narrative","production","loc"], pdf:"GameDesign"
   },
   arte: {
-    ids:["barq","asc","futbol","ateles"], feature:"asc",
-    skills:["art"], pdf:"Arte",
+    ids:["asc","ateles","barq","futbol"], feature:"asc",
+    skills:["art"], pdf:"Arte", gallery:true,
+    tools:[
+      {es:"Blender · modelado y animación 3D",en:"Blender · 3D modeling and animation"},
+      {es:"After Effects · animación",en:"After Effects · animation"},
+      {es:"Photoshop e Illustrator · dibujo",en:"Photoshop and Illustrator · drawing"},
+      {es:"Canva · diseño",en:"Canva · design"}
+    ],
     t:{
-      es:{"hero.role":"Arte","hero.rolesub":"· en preparación",
-          "hero.lede":"Estudio Desarrollo de Videojuegos en <strong>UADE</strong>. Proyectos donde hice arte: <strong>{n}</strong>.",
-          "s5.sub":"Busco sumarme a un equipo."},
-      en:{"hero.role":"Art","hero.rolesub":"· work in progress",
-          "hero.lede":"Video Game Development student at <strong>UADE</strong>. Projects where I did the art: <strong>{n}</strong>.",
-          "s5.sub":"Looking to join a team."}
+      es:{"hero.role":"Arte","hero.rolesub":"· 3D, animación, dibujo y diseño",
+          "hero.lede":"Modelado y animación en Blender, animación en After Effects, dibujo en Photoshop e Illustrator y diseño en Canva. Estudio Desarrollo de Videojuegos en <strong>UADE</strong>.",
+          "fact.1":"piezas","fact.2":"proyectos de juego con arte","s5.sub":"Busco sumarme a un equipo."},
+      en:{"hero.role":"Art","hero.rolesub":"· 3D, animation, drawing and design",
+          "hero.lede":"Modeling and animation in Blender, animation in After Effects, drawing in Photoshop and Illustrator and design in Canva. Video Game Development student at <strong>UADE</strong>.",
+          "fact.1":"pieces","fact.2":"game projects with art","s5.sub":"Looking to join a team."}
     },
     cv:{
       noHighlights:true,
-      es:{role:"Arte", summary:"Estudiante de la Licenciatura en Desarrollo de Videojuegos en UADE (desde marzo de 2024). Proyectos donde hice arte: 4.", skills:"Arte 2D · Interfaces"},
-      en:{role:"Art", summary:"Student of the Bachelor's in Video Game Development at UADE (since March 2024). Projects where I did the art: 4.", skills:"2D art · UI"}
+      es:{role:"Arte · 3D, animación, dibujo y diseño",
+          summary:"Estudiante de la Licenciatura en Desarrollo de Videojuegos en UADE (desde marzo de 2024). Modelado y animación 3D en Blender, animación en After Effects, dibujo en Photoshop e Illustrator y diseño en Canva. Hice el arte de proyectos de juego de la carrera.",
+          skills:"Modelado 3D · Animación 3D · Animación · Dibujo digital · Diseño gráfico · Arte 2D",
+          tools:"Blender · After Effects · Photoshop · Illustrator · Canva"},
+      en:{role:"Art · 3D, animation, drawing and design",
+          summary:"Student of the Bachelor's in Video Game Development at UADE (since March 2024). 3D modeling and animation in Blender, animation in After Effects, drawing in Photoshop and Illustrator and design in Canva. I did the art for game projects at university.",
+          skills:"3D modeling · 3D animation · Animation · Digital drawing · Graphic design · 2D art",
+          tools:"Blender · After Effects · Photoshop · Illustrator · Canva"}
     }
   }
 };
+
+/* Galería de la vista Arte. Para sumar una pieza: copiar el archivo a assets/arte/ y agregar una línea acá.
+   type "img" (src) o "video" (src + poster). */
+const ART = [
+  {type:"img",src:"assets/arte/figura-sombra.jpg",cat:{es:"Render 3D · Blender",en:"3D render · Blender"}},
+  {type:"img",src:"assets/arte/figura-detalle.jpg",cat:{es:"Render 3D · Blender",en:"3D render · Blender"}},
+  {type:"img",src:"assets/arte/mar.jpg",cat:{es:"Render 3D · Blender",en:"3D render · Blender"}},
+  {type:"img",src:"assets/arte/rey-ajedrez.jpg",cat:{es:"Modelado 3D · Blender",en:"3D modeling · Blender"}},
+  {type:"video",src:"assets/arte/personaje.mp4",poster:"assets/arte/personaje.jpg",cat:{es:"Animación de personaje",en:"Character animation"}},
+  {type:"video",src:"assets/arte/pelota-plus.mp4",poster:"assets/arte/pelota-plus.jpg",cat:{es:"Animación · Pelota Plus",en:"Animation · Pelota Plus"}},
+  {type:"video",src:"assets/arte/escena-completa.mp4",poster:"assets/arte/escena-completa.jpg",cat:{es:"Animación · escena completa",en:"Animation · full scene"}},
+  {type:"img",src:"assets/arte/dragon.jpg",cat:{es:"Dibujo digital",en:"Digital drawing"}},
+  {type:"img",src:"assets/arte/freddy.jpg",cat:{es:"Dibujo digital",en:"Digital drawing"}},
+  {type:"img",src:"assets/arte/bosque.jpg",cat:{es:"Fondo 2D en capas",en:"Layered 2D background"}},
+  {type:"img",src:"assets/arte/ascensum-titulo.jpg",cat:{es:"Ascensum · diseño gráfico",en:"Ascensum · graphic design"}},
+  {type:"img",src:"assets/arte/ascensum-icono.jpg",cat:{es:"Ascensum · ícono",en:"Ascensum · icon"}}
+];
