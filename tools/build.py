@@ -13,15 +13,10 @@ VIEWS = {
     desc="Game Designer portfolio of Juan Manuel Hruby (NOHRU), Buenos Aires. Systems design, level design and game feel across 10 projects in Unity, Unreal Engine 5, Ren'Py and web. Portfolio de game design.",
     ogdesc="Portfolio de Juan Manuel Hruby (NOHRU): game design de sistemas, niveles y game feel. 10 proyectos, estudios en UADE y contacto.",
     jsonld=True),
-  "programacion": dict(file="programacion.html", url=BASE+"programacion.html", label=("v.prog","Programación"), robots="index, follow",
-    title="Juan Manuel Hruby · Programación de videojuegos y web (NOHRU)",
-    ogtitle="Juan Manuel Hruby · Programación de videojuegos y web",
-    desc="Portfolio de programación de Juan Manuel Hruby (NOHRU), Buenos Aires: C#, Unity, gameplay, sistemas y desarrollo web. Estudiante de Desarrollo de Videojuegos en UADE.",
-    ogdesc="Proyectos de programación de Juan Manuel Hruby (NOHRU): gameplay, sistemas y desarrollo web. Materias de programación cursadas en UADE."),
-  "software": dict(file="cv-software.html", url=BASE+"cv-software.html", label=("v.soft","Software"), robots="index, follow",
-    title="Juan Manuel Hruby · Desarrollador de software · Sistemas y web (NOHRU)",
-    ogtitle="Juan Manuel Hruby · Desarrollador de software · Sistemas y web",
-    desc="Desarrollador de software · Sistemas y web. Juan Manuel Hruby (NOHRU), Buenos Aires: estudiante de Desarrollo de Videojuegos en UADE, 9 proyectos con código propio, varios jugables en el navegador. Software developer, systems and web.",
+  "software": dict(file="cv-software.html", url=BASE+"cv-software.html", label=("v.soft","Programación y software"), robots="index, follow",
+    title="Juan Manuel Hruby · Programación y software: sistemas, gameplay y web (NOHRU)",
+    ogtitle="Juan Manuel Hruby · Programación y software · Sistemas, gameplay y web",
+    desc="Programación y software: sistemas, gameplay y web. Juan Manuel Hruby (NOHRU), Buenos Aires: estudiante de Desarrollo de Videojuegos en UADE, 9 proyectos con código propio, varios jugables en el navegador. Programming and software: systems, gameplay and web.",
     ogdesc="Juan Manuel Hruby (NOHRU), Buenos Aires. Desarrollo de software y sistemas a medida: 9 proyectos con código propio, jugables en el navegador."),
   "game-design": dict(file="game-design.html", url=BASE+"game-design.html", label=("v.gd","Game design"), robots="index, follow",
     title="Juan Manuel Hruby · Game Design: sistemas, niveles y game feel (NOHRU)",
@@ -56,3 +51,6 @@ for key, v in VIEWS.items():
     assert "{{" not in html
     (ROOT/v["file"]).write_text(html, encoding="utf-8")
     print("escribió", v["file"])
+
+(ROOT/"programacion.html").write_text('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Programación y software · Juan Manuel Hruby</title><meta name="robots" content="noindex"><link rel="canonical" href="'+BASE+'cv-software.html"><meta http-equiv="refresh" content="0; url=cv-software.html"></head><body><p><a href="cv-software.html">Programación y software</a></p></body></html>\n', encoding="utf-8")
+print("escribió programacion.html (redirige)")

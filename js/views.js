@@ -1,4 +1,4 @@
-/* Vistas del portfolio. Cada página (index, programacion, game-design, arte) carga los mismos datos (data.js)
+/* Vistas del portfolio. Cada página (index, cv-software, game-design, arte) carga los mismos datos (data.js)
    y esta tabla decide qué muestra: proyectos y orden, habilidades, textos del inicio y datos del CV.
    Para sumar o quitar un proyecto de una vista, editar su lista "ids". */
 const COURSES = {
@@ -35,40 +35,23 @@ const AREAS = {
 };
 const VIEWS = {
   todo: {areas:["gd","prog","arte"], courses:["gd","prog","arte"]},
-  programacion: {
-    ids:["futbol","barq","borrador","golf","rio","biombo","ateles","asc","radio"], feature:"futbol",
-    skills:["prog","web","systems"], areas:["prog"], courses:["prog"], pdf:"Programacion",
-    t:{
-      es:{"hero.role":"Programación","hero.rolesub":"· gameplay, sistemas y web",
-          "hero.lede":"Estudio Desarrollo de Videojuegos en <strong>UADE</strong>. <strong>{n} proyectos</strong> con código propio en Unity, Ren'Py y web.",
-          "s5.sub":"Busco sumarme a un equipo como programador."},
-      en:{"hero.role":"Programming","hero.rolesub":"· gameplay, systems and web",
-          "hero.lede":"Video Game Development student at <strong>UADE</strong>. <strong>{n} projects</strong> with my own code in Unity, Ren'Py and web.",
-          "s5.sub":"Looking to join a team as a programmer."}
-    },
-    cv:{
-      noHighlights:true,
-      es:{role:"Programación · Gameplay, sistemas y web", summary:"Estudiante de la Licenciatura en Desarrollo de Videojuegos en UADE (desde marzo de 2024). 9 proyectos con código propio en Unity, Ren'Py y web, en equipo y en solitario. Programé en C# y C++.", skills:"C# · C++ · Unity · Unreal Engine 5 · Ren'Py · Desarrollo web · Diseño de sistemas · Documentación"},
-      en:{role:"Programming · Gameplay, systems and web", summary:"Student of the Bachelor's in Video Game Development at UADE (since March 2024). 9 projects with my own code in Unity, Ren'Py and web, in teams and solo. I've programmed in C# and C++.", skills:"C# · C++ · Unity · Unreal Engine 5 · Ren'Py · Web development · Systems design · Documentation"}
-    }
-  },
   software: {
     ids:["futbol","borrador","barq","rio","asc","radio","golf","ateles","biombo"], feature:"futbol",
     skills:["prog","web","systems"], areas:["soft"], courses:["prog"], pdf:"Software", offer:true,
     t:{
-      es:{"hero.role":"Desarrollador de software","hero.rolesub":"· Sistemas y web",
+      es:{"hero.role":"Programación y software","hero.rolesub":"· sistemas, gameplay y web",
           "hero.lede":"Sistemas con reglas, progreso y usuarios. Estudio Desarrollo de Videojuegos en <strong>UADE</strong>. <strong>{n} proyectos</strong> con código propio, {play} jugables en el navegador.",
           "fact.2":"jugables en el navegador","s5.sub":"Escribime y vemos qué necesita tu negocio."},
-      en:{"hero.role":"Software developer","hero.rolesub":"· Systems and web",
+      en:{"hero.role":"Programming and software","hero.rolesub":"· systems, gameplay and web",
           "hero.lede":"Systems with rules, progression and users. Video Game Development student at <strong>UADE</strong>. <strong>{n} projects</strong> with my own code, {play} playable in the browser.",
           "fact.2":"playable in the browser","s5.sub":"Write to me and let's see what your business needs."}
     },
     cv:{
       noHighlights:true,
-      es:{role:"Desarrollador de software · Sistemas y web", summary:"Estudiante de la Licenciatura en Desarrollo de Videojuegos en UADE (desde marzo de 2024). 9 proyectos con código propio, en solitario y en equipos de hasta 8 personas, {play} jugables en el navegador. Sistemas con reglas, progreso y usuarios.",
+      es:{role:"Programación y software · Sistemas, gameplay y web", summary:"Estudiante de la Licenciatura en Desarrollo de Videojuegos en UADE (desde marzo de 2024). 9 proyectos con código propio, en solitario y en equipos de hasta 8 personas, {play} jugables en el navegador. Sistemas con reglas, progreso y usuarios.",
           skills:"C# · JavaScript · Desarrollo web · Unity · C++ (materias de la carrera) · Diseño de sistemas · Reglas de negocio · Documentación · Localización · Trabajo en equipo",
           tools:"Unity · Unreal Engine 5 · Ren'Py · Construct · HTML5 Canvas · itch.io"},
-      en:{role:"Software developer · Systems and web", summary:"Student of the Bachelor's in Video Game Development at UADE (since March 2024). 9 projects with my own code, solo and in teams of up to 8 people, {play} playable in the browser. Systems with rules, progression and users.",
+      en:{role:"Programming and software · Systems, gameplay and web", summary:"Student of the Bachelor's in Video Game Development at UADE (since March 2024). 9 projects with my own code, solo and in teams of up to 8 people, {play} playable in the browser. Systems with rules, progression and users.",
           skills:"C# · JavaScript · Web development · Unity · C++ (university courses) · Systems design · Business rules · Documentation · Localization · Teamwork",
           tools:"Unity · Unreal Engine 5 · Ren'Py · Construct · HTML5 Canvas · itch.io"},
       proj:{
