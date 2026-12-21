@@ -3,7 +3,7 @@ const T = {
  es:{
   "nav.projects":"Proyectos","nav.areas":"Áreas","nav.studies":"Estudios","nav.about":"Sobre mí","nav.contact":"Contacto","nav.cv":"CV",
   "doc.type":"Documento: <b>Portfolio</b>","doc.base":"Base: <b>Buenos Aires</b>","doc.status":"Estado: <b>Disponible</b>",
-  "hero.role":"Game Designer","v.todo":"Todo","v.prog":"Programación","v.gd":"Game design","crs.h":"Materias de programación","crs.gd":"Materias de game design","crs.arte":"Materias de arte y diseño","ar.did":"En qué trabajé","ar.how":"Cómo diseño","ar.stack":"Herramientas","ar.know":"Lo que sé","ar.more":"Ver el portfolio de arte completo →",
+  "hero.role":"Game Designer","v.todo":"Todo","v.prog":"Programación","v.soft":"Software","v.gd":"Game design","crs.h":"Materias de programación","crs.gd":"Materias de game design","crs.arte":"Materias de arte y diseño","ar.did":"En qué trabajé","ar.how":"Cómo diseño","ar.stack":"Herramientas","ar.know":"Lo que sé","ar.more":"Ver el portfolio de arte completo →",
   "v.arte":"Arte","g.num":"Galería","g.title":"Obras","g.sub":"Modelado y animación 3D, dibujo y diseño. Tocá una pieza para verla en grande.","g.more":"Ver más en ArtStation ↗","g.nav":"Galería",
   "hero.rolesub":"· sistemas, niveles y game feel",
   "hero.lede":"Estudio Desarrollo de Videojuegos en <strong>UADE</strong>. <strong>10 proyectos</strong> en Unity, Unreal Engine 5, Ren'Py y web.",
@@ -34,7 +34,7 @@ const T = {
  en:{
   "nav.projects":"Projects","nav.areas":"Areas","nav.studies":"Education","nav.about":"About","nav.contact":"Contact","nav.cv":"Resume",
   "doc.type":"Document: <b>Portfolio</b>","doc.base":"Based in: <b>Buenos Aires</b>","doc.status":"Status: <b>Available</b>",
-  "hero.role":"Game Designer","v.todo":"All","v.prog":"Programming","v.gd":"Game design","crs.h":"Programming courses","crs.gd":"Game design courses","crs.arte":"Art and design courses","ar.did":"What I worked on","ar.how":"How I design","ar.stack":"Tools","ar.know":"What I know","ar.more":"See the full art portfolio →",
+  "hero.role":"Game Designer","v.todo":"All","v.prog":"Programming","v.soft":"Software","v.gd":"Game design","crs.h":"Programming courses","crs.gd":"Game design courses","crs.arte":"Art and design courses","ar.did":"What I worked on","ar.how":"How I design","ar.stack":"Tools","ar.know":"What I know","ar.more":"See the full art portfolio →",
   "v.arte":"Art","g.num":"Gallery","g.title":"Work","g.sub":"3D modeling and animation, drawing and design. Tap a piece to see it larger.","g.more":"More on ArtStation ↗","g.nav":"Gallery",
   "hero.rolesub":"· systems, levels and game feel",
   "hero.lede":"Video Game Development student at <strong>UADE</strong>. <strong>10 projects</strong> in Unity, Unreal Engine 5, Ren'Py and web.",

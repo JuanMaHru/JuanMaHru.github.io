@@ -12,7 +12,7 @@ if(V.ids){
 if(V.skills) Object.keys(SKILLS).forEach(k=>{ if(!V.skills.includes(k)) delete SKILLS[k]; });
 ["es","en"].forEach(l=>{
   Object.assign(T[l], (V.t && V.t[l]) || {});
-  if(T[l]["hero.lede"]) T[l]["hero.lede"] = T[l]["hero.lede"].replace("{n}", P.length);
+  if(T[l]["hero.lede"]) T[l]["hero.lede"] = T[l]["hero.lede"].replace("{n}", P.length).replace("{play}", P.filter(p=>PLAY[p.id] && PLAY[p.id].embed).length);
 });
 if(VIEW!=="todo"){
   const webN = P.filter(p=>p.tags.includes("web")).length;
@@ -28,12 +28,19 @@ if(VIEW!=="todo"){
     const arts = [...m.querySelectorAll("article")];
     const by = Object.fromEntries(arts.map(a=>[a.querySelector("h3").textContent.trim(), a]));
     arts.forEach(a=>a.remove());
-    P.forEach(p=>{ if(by[p.title]) m.appendChild(by[p.title]); });
+    const lang = m.closest(".cv").dataset.cvlang, pj = (V.cv && V.cv.proj) || {};
+    P.forEach(p=>{
+      let a = by[p.title], o = pj[p.id] && pj[p.id][lang];
+      if(!a && o){ a = document.createElement("article"); a.innerHTML = '<h3></h3><p class="cv-meta mono"></p><p></p>'; a.querySelector("h3").textContent = p.title; }
+      if(!a) return;
+      if(o){ const ps = a.querySelectorAll("p"); ps[0].textContent = o[0]; ps[1].textContent = o[1]; }
+      m.appendChild(a);
+    });
   });
   if(V.cv) ["es","en"].forEach(l=>{
     const box = document.querySelector('.cv[data-cvlang="'+l+'"]'); if(!box || !V.cv[l]) return;
     box.querySelector(".cv-role").textContent = V.cv[l].role;
-    if(V.cv[l].summary){ const sp = box.querySelector(".cv-side .cv-block:first-child p:not(.cv-role):not(.cv-meta)"); if(sp) sp.textContent = V.cv[l].summary; }
+    if(V.cv[l].summary){ const sp = box.querySelector(".cv-side .cv-block:first-child p:not(.cv-role):not(.cv-meta)"); if(sp) sp.textContent = V.cv[l].summary.replace("{play}", P.filter(p=>PLAY[p.id] && PLAY[p.id].embed).length); }
     if(V.cv.noHighlights){ const hh = [...box.querySelectorAll("h4")].find(x=>/^(Destacados|Highlights)$/.test(x.textContent.trim())); if(hh) hh.parentElement.remove(); }
     const h = [...box.querySelectorAll("h4")].find(x=>/^(Habilidades|Skills)$/.test(x.textContent.trim()));
     if(h && h.nextElementSibling) h.nextElementSibling.textContent = V.cv[l].skills;
@@ -152,7 +159,8 @@ function renderAreas(){
     const pr = A.principles ? `<h4 class="mono area-h">${esc(t("ar.how"))}</h4><div class="principles">${PRINCIPLES.map(p=>`<div class="pr"><h3>${esc(L(p.t))}</h3><p>${esc(L(p.d))}</p><span class="ev">${esc(L(p.e))}</span></div>`).join("")}</div>` : "";
     const prev = (A.preview && VIEW==="todo") ? `<div class="area-prev">${["cofre-09","cabin-08","figura-sombra","dragon","radio-poster","casa-03"].map(n=>ART.find(g=>g.src.includes(n+"."))).map(g=>`<img src="${g.src}" alt="${esc(L(g.cat))}" loading="lazy">`).join("")}</div><p><a class="btn" href="arte.html">${esc(t("ar.more"))}</a></p>` : "";
     const docs = (A.docs && VIEW!=="arte") ? `<h4 class="mono area-h docs-h">${esc(t("ar.docs"))}</h4><p class="area-docs-d">${esc(t("ar.docs.d"))}</p><div class="docs">${DOCS.map(d=>{const p=P.find(x=>x.id===d.pid);return `<button type="button" class="doc${d.tall?" tall":""}${d.logo?" logo":""}" data-open="${d.pid}"${d.op?` data-op="1"`:""}><img src="${d.img}" alt="${esc(p.title)}" loading="lazy"><span class="mono">${esc(p.title)} · ${esc(t(d.k))}</span></button>`}).join("")}</div>` : "";
-    return `<article class="area" id="${A.anchor}">
+    const offer = (V.offer && k===AREA_KEYS[0]) ? `<div class="offer"><h3>${esc(L(OFFER.title))}</h3><p class="offer-sub">${esc(L(OFFER.sub))}</p><div class="offer-grid">${OFFER.items.map(x=>`<div><b>${esc(L(x.t))}</b><p>${esc(L(x.d))}</p></div>`).join("")}</div><p class="offer-cta"><a class="btn primary" href="mailto:nohrugames@gmail.com">${esc(L(OFFER.cta))}</a> <button type="button" class="btn" data-open="futbol">${esc(L(OFFER.ex))}</button></p></div>` : "";
+    return `${offer}<article class="area" id="${A.anchor}">
       ${AREA_KEYS.length>1?`<h3>${esc(L(A.title))}</h3>`:""}
       <p class="area-intro">${esc(L(A.intro))}</p>
       <div class="area-cols">

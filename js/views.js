@@ -22,6 +22,11 @@ const AREAS = {
            en:"I program in C# and C++ (Unity and Unreal Engine 5), Ren'Py and web. I wrote the code of games solo and in teams, from a browser horror game to a daily football games website."},
     ids:["futbol","barq","borrador","golf","rio","biombo","ateles","asc","radio"],
     chips:{list:{es:["C#","C++","Unity","Unreal Engine 5","Ren'Py","Desarrollo web","Diseño de sistemas"],en:["C#","C++","Unity","Unreal Engine 5","Ren'Py","Web development","Systems design"]}} },
+  soft:{ title:{es:"Sistemas y web",en:"Systems and web"}, anchor:"area-soft",
+    intro:{es:"Programo el código de mis proyectos: reglas, progreso y economía de juego, y productos web que se usan desde el navegador. Trabajé en solitario y en equipos de hasta 8 personas, con C#, JavaScript y Unity.",
+           en:"I write the code of my projects: game rules, progression and economy, and web products that run in the browser. I worked solo and in teams of up to 8 people, with C#, JavaScript and Unity."},
+    ids:["futbol","borrador","barq","rio","asc","radio","golf","ateles","biombo"],
+    chips:{list:{es:["C#","JavaScript","Unity","Desarrollo web","Diseño de sistemas","Documentación","C++","Unreal Engine 5","Ren'Py","Construct"],en:["C#","JavaScript","Unity","Web development","Systems design","Documentation","C++","Unreal Engine 5","Ren'Py","Construct"]}} },
   arte:{ title:{es:"Arte",en:"Art"}, anchor:"area-arte",
     intro:{es:"Modelado y animación 3D en Blender, animación en After Effects, dibujo digital 2D en Photoshop e Illustrator y diseño en Canva. También hice el arte de varios proyectos de juego.",
            en:"3D modeling and animation in Blender, animation in After Effects, 2D digital drawing in Photoshop and Illustrator and design in Canva. I also made the art for several game projects."},
@@ -43,8 +48,45 @@ const VIEWS = {
     },
     cv:{
       noHighlights:true,
-      es:{role:"Programación · Gameplay, sistemas y web", summary:"Estudiante de la Licenciatura en Desarrollo de Videojuegos en UADE (desde marzo de 2024). 8 proyectos con código propio en Unity, Ren'Py y web, en equipo y en solitario. Programé en C# y C++.", skills:"C# · C++ · Unity · Unreal Engine 5 · Ren'Py · Desarrollo web · Diseño de sistemas · Documentación"},
-      en:{role:"Programming · Gameplay, systems and web", summary:"Student of the Bachelor's in Video Game Development at UADE (since March 2024). 8 projects with my own code in Unity, Ren'Py and web, in teams and solo. I've programmed in C# and C++.", skills:"C# · C++ · Unity · Unreal Engine 5 · Ren'Py · Web development · Systems design · Documentation"}
+      es:{role:"Programación · Gameplay, sistemas y web", summary:"Estudiante de la Licenciatura en Desarrollo de Videojuegos en UADE (desde marzo de 2024). 9 proyectos con código propio en Unity, Ren'Py y web, en equipo y en solitario. Programé en C# y C++.", skills:"C# · C++ · Unity · Unreal Engine 5 · Ren'Py · Desarrollo web · Diseño de sistemas · Documentación"},
+      en:{role:"Programming · Gameplay, systems and web", summary:"Student of the Bachelor's in Video Game Development at UADE (since March 2024). 9 projects with my own code in Unity, Ren'Py and web, in teams and solo. I've programmed in C# and C++.", skills:"C# · C++ · Unity · Unreal Engine 5 · Ren'Py · Web development · Systems design · Documentation"}
+    }
+  },
+  software: {
+    ids:["futbol","borrador","barq","rio","asc","radio","golf","ateles","biombo"], feature:"futbol",
+    skills:["prog","web","systems"], areas:["soft"], courses:["prog"], pdf:"Software", offer:true,
+    t:{
+      es:{"hero.role":"Desarrollador de software","hero.rolesub":"· Sistemas y web",
+          "hero.lede":"Sistemas con reglas, progreso y usuarios. Estudio Desarrollo de Videojuegos en <strong>UADE</strong>. <strong>{n} proyectos</strong> con código propio, {play} jugables en el navegador.",
+          "fact.2":"jugables en el navegador","s5.sub":"Escribime y vemos qué necesita tu negocio."},
+      en:{"hero.role":"Software developer","hero.rolesub":"· Systems and web",
+          "hero.lede":"Systems with rules, progression and users. Video Game Development student at <strong>UADE</strong>. <strong>{n} projects</strong> with my own code, {play} playable in the browser.",
+          "fact.2":"playable in the browser","s5.sub":"Write to me and let's see what your business needs."}
+    },
+    cv:{
+      noHighlights:true,
+      es:{role:"Desarrollador de software · Sistemas y web", summary:"Estudiante de la Licenciatura en Desarrollo de Videojuegos en UADE (desde marzo de 2024). 9 proyectos con código propio, en solitario y en equipos de hasta 8 personas, {play} jugables en el navegador. Sistemas con reglas, progreso y usuarios.",
+          skills:"C# · JavaScript · Desarrollo web · Unity · C++ (materias de la carrera) · Diseño de sistemas · Reglas de negocio · Documentación · Localización · Trabajo en equipo",
+          tools:"Unity · Unreal Engine 5 · Ren'Py · Construct · HTML5 Canvas · itch.io"},
+      en:{role:"Software developer · Systems and web", summary:"Student of the Bachelor's in Video Game Development at UADE (since March 2024). 9 projects with my own code, solo and in teams of up to 8 people, {play} playable in the browser. Systems with rules, progression and users.",
+          skills:"C# · JavaScript · Web development · Unity · C++ (university courses) · Systems design · Business rules · Documentation · Localization · Teamwork",
+          tools:"Unity · Unreal Engine 5 · Ren'Py · Construct · HTML5 Canvas · itch.io"},
+      proj:{
+        futbol:{es:["Diseño y desarrollo completo · En solitario · Web · En desarrollo","Plataforma web con más de 13 juegos diarios de fútbol, duelos 1 vs 1, modo carrera y modo DT, en español, portugués e inglés. Sistemas de retención: ligas semanales, álbum de figuritas, tienda y reputación. Se juega en el navegador."],
+                en:["Full design and development · Solo · Web · In development","Web platform with 13+ daily football games, 1v1 duels, career and manager modes, in Spanish, Portuguese and English. Retention systems: weekly leagues, sticker album, shop and reputation. Plays in the browser."]},
+        borrador:{es:["Diseño y programación · En solitario · HTML5 Canvas + JavaScript · En desarrollo","Plataformas de precisión de 48 páginas en 8 mundos, programado sin motores ni librerías. Demo gratis jugable en el navegador; juego completo el 5 de enero de 2027."],
+                  en:["Design and programming · Solo · HTML5 Canvas + JavaScript · In development","Precision platformer with 48 pages across 8 worlds, built with no engines or libraries. Free demo playable in the browser; full game on January 5, 2027."]},
+        barq:{es:["Diseño, programación y arte · En solitario · Unity (WebGL) · Game jam 2026","Horror en primera persona para la jam Month of Horror #3: ocho reglas, cinco noches y recursos limitados. Jugable en el navegador."],
+              en:["Design, programming and art · Solo · Unity (WebGL) · Game jam 2026","First-person horror for the Month of Horror #3 jam: eight rules, five nights and limited resources. Playable in the browser."]},
+        rio:{es:["Diseño, programación y arte · Equipo de 3 · Unity (WebGL) · Game jam 2026","Simulación narrativa para la jam Liberen el Paraná: pescar, vender y elegir qué gastos pagar mientras el río se apaga. Jugable en el navegador."],
+             en:["Design, programming and art · Team of 3 · Unity (WebGL) · Game jam 2026","Narrative sim for the Liberen el Paraná jam: fish, sell and choose which expenses to pay as the river fades. Playable in the browser."]},
+        asc:{es:["Producción, diseño, arte y programación · Equipo de 3 · Unity · 2025 – actualidad","Plataformas 2D cooperativo local: salto variable, wall-jump, contador de muertes por jugador, soporte de mando y localización a 5 idiomas. Jugable en el navegador; presentado en la Campus Party."],
+             en:["Production, design, art and programming · Team of 3 · Unity · 2025 – present","2D local co-op platformer: variable jump, wall-jump, per-player death counter, gamepad support and localization into 5 languages. Playable in the browser; shown at Campus Party."]},
+        radio:{es:["Diseño, arte y programación · Equipo indie de 8 · Unity · Mar 2026 – actualidad","Simulación narrativa 3D: un operador de radio en 1986 verifica documentos y decide qué sale al aire. Sistema de verificación y su impacto en la historia. Demo pública v0.33."],
+               en:["Design, art and programming · Indie team of 8 · Unity · Mar 2026 – present","3D narrative simulation: a 1986 radio operator verifies documents and decides what goes on air. Verification system and its impact on the story. Public demo v0.33."]},
+        golf:{es:["Diseño y programación · Equipo de 2 · Unity · Sep – Oct 2025","Minigolf 2D cenital: loop principal, progresión de niveles e interfaz."],
+              en:["Design and programming · Team of 2 · Unity · Sep – Oct 2025","Top-down 2D minigolf: core loop, level progression and interface."]}
+      }
     }
   },
   "game-design": {
@@ -246,3 +288,20 @@ const DOCS = [
 
 /* Íconos chicos (portadas de itch.io) */
 const ICONS = Object.fromEntries(["asc","ateles","barq","borrador","futbol","golf","rio","ml","radio","dlti","biombo"].map(k=>[k,"assets/icons/"+k+".jpg"]));
+
+/* Vista de software: bloque "qué puedo hacer" */
+const OFFER = {
+  title:{es:"Qué puedo hacer por tu negocio",en:"What I can do for your business"},
+  sub:{es:"Lo que ya hice en mis proyectos, aplicado a un negocio chico.",en:"What I already did in my projects, applied to a small business."},
+  items:[
+    {t:{es:"Sistemas con reglas y progreso",en:"Systems with rules and progression"},
+     d:{es:"Programo la lógica de un producto: reglas, progreso, recompensas y rankings. Ejemplo: las ligas semanales, el álbum y la tienda de Fútbol de Primera.",en:"I program a product's logic: rules, progression, rewards and rankings. Example: the weekly leagues, album and shop of Fútbol de Primera."}},
+    {t:{es:"Productos web que se usan desde el navegador",en:"Web products that run in the browser"},
+     d:{es:"Sitios y juegos que funcionan en el navegador y en el celular, sin instalar nada y en varios idiomas. Ejemplo: Fútbol de Primera, en español, portugués e inglés.",en:"Sites and games that work in the browser and on phones, with nothing to install and in several languages. Example: Fútbol de Primera, in Spanish, Portuguese and English."}},
+    {t:{es:"Prototipos funcionales rápidos",en:"Fast working prototypes"},
+     d:{es:"Armo versiones jugables o navegables para probar una idea antes de invertir más. Ejemplo: dos game jams en 2026, con juegos terminados que se juegan en el navegador.",en:"I build playable or browsable versions to test an idea before investing more. Example: two game jams in 2026, with finished games that play in the browser."}},
+    {t:{es:"Documentación y trabajo en equipo",en:"Documentation and teamwork"},
+     d:{es:"Documento lo que diseño y trabajo en equipos de 2 a 8 personas. Ejemplo: localización de Ascensum a 5 idiomas.",en:"I document what I design and work in teams of 2 to 8 people. Example: localizing Ascensum into 5 languages."}}
+  ],
+  cta:{es:"Escribime",en:"Write to me"}, ex:{es:"Ver Fútbol de Primera",en:"See Fútbol de Primera"}
+};

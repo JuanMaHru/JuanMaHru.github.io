@@ -360,3 +360,13 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
 .area-rows .ico{flex:none;width:40px;height:40px;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;overflow:hidden}
 .area-rows .ico img{width:100%;height:100%;object-fit:cover;display:block}
 .area-rows .ico em{font:700 1.1rem/1 var(--mono,monospace);font-style:normal;color:var(--ink-soft)}
+
+/* Vista de software: qué puedo hacer */
+.offer{border:1px solid var(--line);background:var(--paper-2);padding:clamp(18px,3vw,28px);margin:0 0 34px;border-radius:6px}
+.offer h3{margin:0 0 4px;font-size:clamp(20px,3vw,26px)}
+.offer-sub{margin:0 0 16px;color:var(--ink-soft)}
+.offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.offer-grid b{display:block;margin-bottom:4px}
+.offer-grid p{margin:0;color:var(--ink-soft);font-size:.95em;line-height:1.5}
+.offer-cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+@media(max-width:700px){.offer-grid{grid-template-columns:1fr}}

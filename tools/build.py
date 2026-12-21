@@ -18,6 +18,11 @@ VIEWS = {
     ogtitle="Juan Manuel Hruby · Programación de videojuegos y web",
     desc="Portfolio de programación de Juan Manuel Hruby (NOHRU), Buenos Aires: C#, Unity, gameplay, sistemas y desarrollo web. Estudiante de Desarrollo de Videojuegos en UADE.",
     ogdesc="Proyectos de programación de Juan Manuel Hruby (NOHRU): gameplay, sistemas y desarrollo web. Materias de programación cursadas en UADE."),
+  "software": dict(file="cv-software.html", url=BASE+"cv-software.html", label=("v.soft","Software"), robots="index, follow",
+    title="Juan Manuel Hruby · Desarrollador de software · Sistemas y web (NOHRU)",
+    ogtitle="Juan Manuel Hruby · Desarrollador de software · Sistemas y web",
+    desc="Desarrollador de software · Sistemas y web. Juan Manuel Hruby (NOHRU), Buenos Aires: estudiante de Desarrollo de Videojuegos en UADE, 9 proyectos con código propio, varios jugables en el navegador. Software developer, systems and web.",
+    ogdesc="Juan Manuel Hruby (NOHRU), Buenos Aires. Desarrollo de software y sistemas a medida: 9 proyectos con código propio, jugables en el navegador."),
   "game-design": dict(file="game-design.html", url=BASE+"game-design.html", label=("v.gd","Game design"), robots="index, follow",
     title="Juan Manuel Hruby · Game Design: sistemas, niveles y game feel (NOHRU)",
     ogtitle="Juan Manuel Hruby · Game Design",
@@ -46,6 +51,8 @@ for key, v in VIEWS.items():
                  "{{URL}}":v["url"], "{{ROBOTS}}":v["robots"], "{{VIEW}}":key, "{{VIEWBAR}}":"".join(bar),
                  "{{JSONLD}}": jsonld if v.get("jsonld") else ""}.items():
         html = html.replace(a, b)
+    if key == "software":
+        html = html.replace("og-nohru.jpg", "og-software.jpg").replace("NOHRU · Juan Manuel Hruby, Game Designer", "NOHRU · Juan Manuel Hruby, Desarrollador de software")
     assert "{{" not in html
     (ROOT/v["file"]).write_text(html, encoding="utf-8")
     print("escribió", v["file"])

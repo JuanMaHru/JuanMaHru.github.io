@@ -1,6 +1,6 @@
 # Juan Manuel Hruby (NOHRU) — Software developer · Systems and web
 
-> Software developer for systems and web. Video Game Development student at UADE (Buenos Aires, Argentina) since March 2024. 10 projects finished or in development, in teams of 2 to 8 people and solo; has always taken ideas all the way to release. Programmed in C# and C++.
+> Software developer for systems and web. Video Game Development student at UADE (Buenos Aires, Argentina) since March 2024. 9 projects with his own code, solo and in teams of up to 8 people, 5 of them playable in the browser. Programmed in C# and JavaScript; C++ and Construct were used only in university courses.
 
 - Software and systems version: https://juanmahru.github.io/cv-software.html
 - Game design portfolio (main): https://juanmahru.github.io/
@@ -12,11 +12,11 @@
 
 ## Skills
 
-C#, C++, Unity, Unreal Engine 5, systems design, business rules, documentation, production, localization, teamwork.
+C#, JavaScript, web development, Unity, systems design, business rules, documentation, localization, teamwork. C++ (university courses).
 
 ## Tools
 
-Unity, Unreal Engine 5, Ren'Py, Construct, web development, itch.io.
+Unity, Unreal Engine 5, Ren'Py, Construct, HTML5 Canvas, itch.io.
 
 ## Education
 
@@ -31,37 +31,33 @@ Unity, Unreal Engine 5, Ren'Py, Construct, web development, itch.io.
 
 ## Projects
 
-### Fútbol de Primera — Product design
-Solo · Web · In development · https://futbol-de1era.vercel.app/
-Web platform with 13+ daily football games, 1v1 duels, career mode and manager mode, in Spanish, Portuguese and English. Juan Manuel designed the product. Systems: a daily challenge shared by everyone, weekly leagues with friends, sticker album, shop, reputation and an archive of missed days.
+### Fútbol de Primera — Design and full development
+Solo · Web · In development · https://futbol-de1era.vercel.app/ · playable in the browser
+Web platform with 13+ daily football games, 1v1 duels, career mode and manager mode, in Spanish, Portuguese and English. Systems: a daily challenge shared by everyone, weekly leagues with friends, sticker album, shop, reputation and an archive of missed days.
 
-### Radio On Air — Game Designer
+### El Borrador — Design and programming
+Solo · HTML5 Canvas + JavaScript (no engines or libraries) · In development · https://nohru.itch.io/el-borrador-demo · free demo playable in the browser
+Precision platformer with 48 pages across 8 worlds. Full game planned for January 5, 2027.
+
+### La Bitácora del Barquero — Design, programming and art
+Solo · Unity (WebGL) · Game jam 2026 · https://nohru.itch.io/bitacora-del-barquero · playable in the browser
+First-person horror for the Month of Horror #3: Endless Ocean jam. Eight rules as the core system, limited lantern oil and five nights of rising tension.
+
+### Lo que queda del río — Design, programming and art
+Team of 3 · Unity (WebGL) · Game jam 2026 · https://nohru.itch.io/lo-que-queda-del-rio · playable in the browser
+Narrative simulation with an economy for the Liberen el Paraná game jam: fish by day, sell at night and choose which bills to pay while the river fades away.
+
+### Ascensum — Production, design, art and programming
+Team of 3 · Unity · 2025 – present · https://nohru.itch.io/ascensum · playable in the browser
+2D local co-op platformer: if one player falls behind, both lose. Per-player death counter, gamepad support, 5 languages. Shown at Campus Party. Rated 4.5/5.
+
+### Radio On Air — Design, art and programming
 Indie team of 8 · Unity · March 2026 – present · https://radio-on-air.itch.io/radio-on-air
-3D narrative simulation set in 1986: a radio operator verifies documents and decides which transmissions go on air. Designed the document verification rules and how each decision shapes the story. Public demo v0.33.
+3D narrative simulation set in 1986: a radio operator verifies documents and decides which transmissions go on air. Public demo v0.33.
 
-### Ascensum — Production, Game & Level Design, Art
-Team of 2 · Unity · 2025 – present · https://nohru.itch.io/ascensum
-2D local co-op platformer with one core rule: if one player falls behind, both lose. Per-player death counter, hidden stars, gamepad support, 5 languages. Shown at Campus Party. Rated 4.5/5.
-
-### Golf Odyssey — Game Designer and programming
+### Golf Odyssey — Design and programming
 Team of 2 · Unity · September – October 2025 · https://nohru.itch.io/golf-odyssey
 Top-down 2D minigolf prototype. Core loop, level progression and UI. Rated 4.0/5.
-
-### Machine Learning — Lead Game & System Designer
-Team of 4 · Unity · August – December 2025 · https://pinguino-dev.itch.io/machine-learning
-Precision platformer. Designed the progressive loop system: each completed stage restarts with new obstacles and higher difficulty. Rated 4.5/5.
-
-### Don't Let Them In — Lead Game Designer
-Team of 4 · Unreal Engine 5 · August – December 2025
-First-person survival horror. Defined the design pillars (resource scarcity, enemy AI behavior, player tension curve) and wrote the GDD and level flow for the prototypes.
-
-### Lo que queda del río — Game Design
-Team of 2 · Unity (WebGL) · Game jam 2026 · https://nohru.itch.io/lo-que-queda-del-rio
-Narrative simulation with an economy for the Liberen el Paraná game jam: fish by day, sell at night and choose which bills to pay while the river, which narrates the story, fades away.
-
-### La Bitácora del Barquero — Full design and development
-Solo · Unity (WebGL) · Game jam 2026 · https://nohru.itch.io/bitacora-del-barquero
-First-person horror for the Month of Horror #3: Endless Ocean jam. Eight rules as the core system, limited lantern oil and five nights of rising tension.
 
 ### Ateles — Game Design, Level Design, programming, 2D art
 UADE first-year team · Unity · August – December 2024 · https://nohru.itch.io/ateles-demo
@@ -69,4 +65,4 @@ UADE first-year team · Unity · August – December 2024 · https://nohru.itch.
 
 ### El Biombo del Infierno — Game Design, narrative design, programming
 UADE · Ren'Py · August – December 2024
-A short story adapted into an interactive visual novel: branching, player choices, dialogue scripts and scene flow.
+A short story adapted into an interactive visual novel: branching, player decisions, dialogue scripts and tension pacing.
