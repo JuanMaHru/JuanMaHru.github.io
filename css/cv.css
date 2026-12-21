@@ -68,7 +68,6 @@ p{margin:0}
 .doc-id{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--ink-faint);margin-bottom:46px}
 .doc-id span b{color:var(--ink);font-weight:500}
 .name{font-size:clamp(2.6rem,6.4vw,5.2rem);font-weight:900;font-variation-settings:"wdth" 112;letter-spacing:-.01em;position:relative}
-.name .aka{position:absolute;font:700 1.25rem var(--f-hand);color:var(--accent);transform:rotate(-6deg);right:4%;top:-26px;white-space:nowrap}
 .role{text-wrap:balance;margin-top:14px;font-family:var(--f-display);font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:700;font-variation-settings:"wdth" 90}
 .role span{color:var(--accent)}
 .lede{margin-top:18px;max-width:56ch;color:var(--ink-soft);font-size:1.06rem}
