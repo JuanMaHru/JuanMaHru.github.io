@@ -2,14 +2,37 @@
    y esta tabla decide qué muestra: proyectos y orden, habilidades, textos del inicio y datos del CV.
    Para sumar o quitar un proyecto de una vista, editar su lista "ids". */
 const COURSES = {
-  es:["Introducción a la Programación","Arquitectura de Computadores y Sistemas Operativos","Desarrollo de Juegos en Tiempo Real","Paradigmas de Programación","Estructura de Datos","Programación de Sistemas de Juego","Desarrollo Avanzado de Videojuegos","Inteligencia Artificial","Optimización de Videojuegos","Programación Gráfica","Juegos en Red"],
-  en:["Introduction to Programming","Computer Architecture and Operating Systems","Real-Time Game Development","Programming Paradigms","Data Structures","Game Systems Programming","Advanced Game Development","Artificial Intelligence","Game Optimization","Graphics Programming","Networked Games"]
+  prog:{es:["Introducción a la Programación","Arquitectura de Computadores y Sistemas Operativos","Desarrollo de Juegos en Tiempo Real","Física de Objetos y Personajes","Paradigmas de Programación","Estructura de Datos","Programación de Sistemas de Juego","Desarrollo Avanzado de Videojuegos","Inteligencia Artificial","Optimización de Videojuegos","Programación Gráfica","Juegos en Red"],
+        en:["Introduction to Programming","Computer Architecture and Operating Systems","Real-Time Game Development","Physics of Objects and Characters","Programming Paradigms","Data Structures","Game Systems Programming","Advanced Game Development","Artificial Intelligence","Game Optimization","Graphics Programming","Networked Games"]},
+  gd:{es:["Introducción al Diseño de Videojuegos","Culturas Lúdicas","Diseño de Videojuegos","Guión y Narrativa","Control de Calidad en Juegos","Diseño de Niveles","Producción de Videojuegos","Diseño de Sistemas de Juego","Diseño de Niveles II","Seminario de Integración","Métricas de Videojuegos"],
+      en:["Introduction to Game Design","Play Cultures","Game Design","Script and Narrative","Game Quality Assurance","Level Design","Game Production","Game Systems Design","Level Design II","Integration Seminar","Game Metrics"]},
+  arte:{es:["Arte Digital 2D","Arte Digital 3D","Animación 2D y 3D","Diseño de Interfaces y UX"],
+        en:["2D Digital Art","3D Digital Art","2D and 3D Animation","Interface Design and UX"]}
+};
+const COURSE_H = {prog:"crs.h", gd:"crs.gd", arte:"crs.arte"};
+/* Áreas de la página: qué sé y qué hice. "ids" = proyectos que se listan, "chips" = herramientas o habilidades. */
+const AREAS = {
+  gd:{ title:{es:"Game Design",en:"Game Design"}, anchor:"area-gd",
+    intro:{es:"Es mi rol principal. Diseño sistemas, niveles y narrativa para que el jugador entienda las reglas jugando. Lideré producción y diseño en Ascensum y fui Lead Game Designer en Don't Let Them In.",
+           en:"This is my main role. I design systems, levels and narrative so players learn the rules by playing. I led production and design on Ascensum and was Lead Game Designer on Don't Let Them In."},
+    ids:["dlti","radio","ml","asc","rio","barq","futbol","golf","biombo","ateles"], principles:true,
+    chips:{skills:["systems","level","feel","narrative","production","loc"]} },
+  prog:{ title:{es:"Programación",en:"Programming"}, anchor:"area-prog",
+    intro:{es:"Programo en C# y C++ (Unity y Unreal Engine 5), Ren'Py y web. Hice el código de juegos en solitario y en equipo, desde un juego de terror para navegador hasta una web de juegos diarios de fútbol.",
+           en:"I program in C# and C++ (Unity and Unreal Engine 5), Ren'Py and web. I wrote the code of games solo and in teams, from a browser horror game to a daily football games website."},
+    ids:["futbol","barq","golf","biombo","ateles"],
+    chips:{list:{es:["C#","C++","Unity","Unreal Engine 5","Ren'Py","Desarrollo web","Diseño de sistemas"],en:["C#","C++","Unity","Unreal Engine 5","Ren'Py","Web development","Systems design"]}} },
+  arte:{ title:{es:"Arte",en:"Art"}, anchor:"area-arte",
+    intro:{es:"Modelado y animación 3D en Blender, animación en After Effects, dibujo digital 2D en Photoshop e Illustrator y diseño en Canva. También hice el arte de varios proyectos de juego.",
+           en:"3D modeling and animation in Blender, animation in After Effects, 2D digital drawing in Photoshop and Illustrator and design in Canva. I also made the art for several game projects."},
+    ids:["asc","ateles","barq","futbol"], preview:true,
+    chips:{list:{es:["Blender","After Effects","Photoshop","Illustrator","Canva"],en:["Blender","After Effects","Photoshop","Illustrator","Canva"]}} }
 };
 const VIEWS = {
-  todo: {},
+  todo: {areas:["gd","prog","arte"], courses:["gd","prog","arte"]},
   programacion: {
     ids:["futbol","barq","golf","rio","biombo","ateles"], feature:"futbol",
-    skills:["prog","web","systems"], courses:true, pdf:"Programacion",
+    skills:["prog","web","systems"], areas:["prog"], courses:["prog"], pdf:"Programacion",
     t:{
       es:{"hero.role":"Programación","hero.rolesub":"· gameplay, sistemas y web",
           "hero.lede":"Estudio Desarrollo de Videojuegos en <strong>UADE</strong>. <strong>{n} proyectos</strong> con código propio en Unity, Ren'Py y web.",
@@ -26,11 +49,11 @@ const VIEWS = {
   },
   "game-design": {
     ids:["dlti","radio","ml","asc","rio","barq","futbol","golf","biombo","ateles"], feature:"radio",
-    skills:["systems","level","feel","narrative","production","loc"], pdf:"GameDesign"
+    skills:["systems","level","feel","narrative","production","loc"], areas:["gd"], courses:["gd"], pdf:"GameDesign"
   },
   arte: {
     ids:["asc","ateles","barq","futbol"], feature:"asc",
-    skills:["art"], pdf:"Arte", gallery:true,
+    skills:["art"], areas:["arte"], courses:["arte"], pdf:"Arte", gallery:true,
     tools:[
       {es:"Blender · modelado y animación 3D",en:"Blender · 3D modeling and animation"},
       {es:"After Effects · animación",en:"After Effects · animation"},
@@ -69,9 +92,9 @@ const ART = [
   {type:"video",src:"assets/arte/personaje.mp4",poster:"assets/arte/personaje.jpg",cat:{es:"Animación de personaje",en:"Character animation"}},
   {type:"video",src:"assets/arte/pelota-plus.mp4",poster:"assets/arte/pelota-plus.jpg",cat:{es:"Animación · Pelota Plus",en:"Animation · Pelota Plus"}},
   {type:"video",src:"assets/arte/escena-completa.mp4",poster:"assets/arte/escena-completa.jpg",cat:{es:"Animación · escena completa",en:"Animation · full scene"}},
-  {type:"img",src:"assets/arte/dragon.jpg",cat:{es:"Dibujo digital",en:"Digital drawing"}},
-  {type:"img",src:"assets/arte/freddy.jpg",cat:{es:"Dibujo digital",en:"Digital drawing"}},
-  {type:"img",src:"assets/arte/bosque.jpg",cat:{es:"Fondo 2D en capas",en:"Layered 2D background"}},
+  {type:"img",src:"assets/arte/dragon.jpg",cat:{es:"Fan art · Tormenta · Photoshop",en:"Fan art · Stormfly · Photoshop"}},
+  {type:"img",src:"assets/arte/freddy.jpg",cat:{es:"Fan art · Freddy · Photoshop",en:"Fan art · Freddy · Photoshop"}},
+  {type:"img",src:"assets/arte/bosque.jpg",cat:{es:"Fondo para Ateles · Canva",en:"Background for Ateles · Canva"}},
   {type:"img",src:"assets/arte/ascensum-titulo.jpg",cat:{es:"Ascensum · diseño gráfico",en:"Ascensum · graphic design"}},
   {type:"img",src:"assets/arte/ascensum-icono.jpg",cat:{es:"Ascensum · ícono",en:"Ascensum · icon"}}
 ];

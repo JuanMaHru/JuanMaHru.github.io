@@ -4,7 +4,7 @@
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html,body{background:#fff!important;padding:0!important}
   body{background-image:none!important;font-size:9pt;line-height:1.35;overflow:visible}
-  body::before,.top,.margin-rule,.hero,#proyectos,#enfoque,#estudios,#sobre-mi,#contacto,footer,dialog,#cv .sec-head,#cv .btn,#cv p:has(.print-btn),.cv-wrap>summary{display:none!important}
+  body::before,.top,.margin-rule,.hero,#proyectos,#areas,#estudios,#sobre-mi,#contacto,footer,dialog,#cv .sec-head,#cv .btn,#cv p:has(.print-btn),.cv-wrap>summary{display:none!important}
   section.block{padding:0}
   .wrap{max-width:none;padding:0}
   .cv-wrap{border:0;background:none}

@@ -61,14 +61,17 @@ if(V.gallery){
   if(last){ last.querySelector(".mono").textContent="ArtStation"; last.querySelector(".v").textContent="mynameisjuanma14";
     const lk = last.querySelector(".acts a"); lk.href="https://www.artstation.com/mynameisjuanma14"; lk.dataset.i18n="ct.open"; lk.textContent="Abrir perfil ↗"; }
 }
-if(V.courses){
-  const cb = document.getElementById("courses-box"); if(cb) cb.hidden = false;
+/* áreas y materias de la vista (todo = las tres) */
+const AREA_KEYS = V.areas || ["gd","prog","arte"];
+const COURSE_KEYS = V.courses || AREA_KEYS;
+if(VIEW!=="todo"){
   ["es","en"].forEach(l=>{
     const h = [...document.querySelectorAll('.cv[data-cvlang="'+l+'"] h4')].find(x=>/^(Formación|Education)$/.test(x.textContent.trim()));
     const p = h && h.nextElementSibling;
-    if(p) p.insertAdjacentText("beforeend"," "+(l==="es"?"Materias de programación: ":"Programming courses: ")+COURSES[l].join(", ")+".");
+    if(p) COURSE_KEYS.forEach(k=>p.insertAdjacentText("beforeend"," "+T[l][COURSE_H[k]]+": "+COURSES[k][l].join(", ")+"."));
   });
 }
+if(AREA_KEYS.length===1) ["es","en"].forEach(l=>{ T[l]["s2.title"] = AREAS[AREA_KEYS[0]].title[l]; T[l]["s2.sub"] = ""; });
 
 /* collage del inicio: las primeras 4 capturas de la vista (o piezas de la galería en Arte) */
 function buildCollage(){
@@ -100,7 +103,7 @@ function applyStatic(){
   document.querySelectorAll("[data-i18n]").forEach(el=>{ const v=T[lang][el.dataset.i18n]; if(v!=null) el.innerHTML=v; });
   document.querySelectorAll("[data-i18n-html]").forEach(el=>{ const v=T[lang][el.dataset.i18nHtml]; if(v!=null) el.innerHTML=v; });
   document.querySelectorAll(".pdf-link").forEach(a=>{ a.href = "JuanManuelHruby-"+(V.pdf||"GameDesigner")+"-"+(lang==="en"?"EN":"ES")+".pdf"; });
-  const cl = document.getElementById("courses"); if(cl && V.courses) cl.innerHTML = COURSES[lang].map(c=>`<li>${esc(c)}</li>`).join("");
+
   $("#lang-es").setAttribute("aria-pressed", lang==="es"); $("#lang-en").setAttribute("aria-pressed", lang==="en");
 }
 
@@ -140,8 +143,27 @@ function applyFilter(){
   });
   $("#empty").hidden = n>0;
 }
-function renderPrinciples(){
-  $("#principles").innerHTML = PRINCIPLES.map(p=>`<div class="pr"><h3>${esc(L(p.t))}</h3><p>${esc(L(p.d))}</p><span class="ev">${esc(L(p.e))}</span></div>`).join("");
+function renderAreas(){
+  const chip = x=>`<li>${esc(x)}</li>`;
+  $("#areas-box").innerHTML = AREA_KEYS.map(k=>{
+    const A = AREAS[k];
+    const rows = A.ids.map(id=>P.find(p=>p.id===id)).filter(Boolean).map(p=>`<li><button type="button" data-open="${p.id}"><b>${esc(p.title)}</b><span>${esc(L(p.role))}</span></button></li>`).join("");
+    const chips = A.chips.skills ? A.chips.skills.map(x=>chip(L(SKILLS[x]||{es:x,en:x}))).join("") : L(A.chips.list).map(chip).join("");
+    const pr = A.principles ? `<h4 class="mono area-h">${esc(t("ar.how"))}</h4><div class="principles">${PRINCIPLES.map(p=>`<div class="pr"><h3>${esc(L(p.t))}</h3><p>${esc(L(p.d))}</p><span class="ev">${esc(L(p.e))}</span></div>`).join("")}</div>` : "";
+    const prev = (A.preview && VIEW==="todo") ? `<div class="area-prev">${ART.filter(g=>g.type==="img").slice(0,6).map(g=>`<img src="${g.src}" alt="${esc(L(g.cat))}" loading="lazy">`).join("")}</div><p><a class="btn" href="arte.html">${esc(t("ar.more"))}</a></p>` : "";
+    return `<article class="area" id="${A.anchor}">
+      ${AREA_KEYS.length>1?`<h3>${esc(L(A.title))}</h3>`:""}
+      <p class="area-intro">${esc(L(A.intro))}</p>
+      <div class="area-cols">
+        <div><h4 class="mono area-h">${esc(t("ar.did"))}</h4><ul class="area-rows">${rows}</ul></div>
+        <div><h4 class="mono area-h">${esc(t("ar.stack"))}</h4><ul class="toolrow">${chips}</ul></div>
+      </div>${pr}${prev}</article>`;
+  }).join("");
+}
+function renderCourses(){
+  const box = document.getElementById("courses-box"); if(!box) return;
+  box.hidden = false;
+  box.innerHTML = COURSE_KEYS.map(k=>`<h4 class="mono courses-h">${esc(t(COURSE_H[k]))}</h4><ul class="courses">${COURSES[k][lang].map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`).join("");
 }
 function renderTimeline(){
   $("#timeline").innerHTML = TIMELINE.map(x=>{
@@ -158,7 +180,7 @@ function renderSkills(){
     b.innerHTML = `${esc(L(SKILLS[k]))}<small>×${n}</small>`; box.appendChild(b);
   });
 }
-function renderAll(){ applyStatic(); buildCollage(); renderGallery(); renderFilters(); renderGrid(); renderPrinciples(); renderTimeline(); renderSkills(); if(dlg.open) openSheet(cur, true); }
+function renderAll(){ applyStatic(); buildCollage(); renderGallery(); renderFilters(); renderGrid(); renderAreas(); renderCourses(); renderTimeline(); renderSkills(); if(dlg.open) openSheet(cur, true); }
 
 /* ---------------- events ---------------- */
 function setLang(l){ lang=l; try{localStorage.setItem("nohru-lang",l)}catch(e){} renderAll(); }
@@ -254,5 +276,6 @@ function renderGallery(){
 }
 renderGallery(); buildCollage();
 /* hero collage */
+$("#areas-box").addEventListener("click",e=>{ const b=e.target.closest("[data-open]"); if(b) openSheet(P.findIndex(p=>p.id===b.dataset.open)); });
 $("#collage").addEventListener("click",e=>{ const g=e.target.closest("[data-goto]"); if(g){ document.getElementById(g.dataset.goto).scrollIntoView(); return; } const b=e.target.closest("[data-open]"); if(b) openSheet(P.findIndex(p=>p.id===b.dataset.open)); });
 })();

@@ -294,3 +294,21 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
 .gallery a{display:block}
 .gallery figcaption{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding-top:6px}
 .gallery-more{margin:8px 0 0}
+
+/* áreas */
+.area{border-top:3px solid var(--ink);padding:18px 0 34px}
+.area:first-child{border-top:0;padding-top:0}
+.area>h3{font:800 clamp(1.5rem,3vw,2rem) var(--f-display,inherit);margin:0 0 8px;text-transform:uppercase;letter-spacing:.01em}
+.area-intro{max-width:68ch;margin:0 0 20px;color:var(--ink-soft)}
+.area-cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-bottom:22px}
+@media (max-width:800px){.area-cols{grid-template-columns:minmax(0,1fr)}}
+.area-h{margin:0 0 10px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+.area-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.area-rows button{width:100%;text-align:left;display:flex;flex-direction:column;gap:2px;padding:10px 14px;background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--ink);cursor:pointer;font:inherit;color:inherit}
+.area-rows button:hover,.area-rows button:focus-visible{border-left-color:var(--accent,#c44);background:#fff}
+.area-rows b{font-size:.95rem}.area-rows span{font-size:.8rem;color:var(--ink-soft)}
+.area-prev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.area-prev img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:1px solid var(--line)}
+@media (max-width:560px){.area-prev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#courses-box .courses-h{margin-top:14px}
+@media (max-width:420px){.nav a{padding:7px 5px}.ni{width:18px;height:18px}.top .wrap{padding-left:12px;padding-right:12px}.brand{margin-right:0}}
