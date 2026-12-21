@@ -41,9 +41,11 @@ const VIEWS = {
     t:{
       es:{"hero.role":"Programación y software","hero.rolesub":"· sistemas a medida y web",
           "hero.lede":"Sistemas con reglas, progreso y usuarios. Estudio Desarrollo de Videojuegos en <strong>UADE</strong>. <strong>{n} proyectos</strong> con código propio, {play} jugables en el navegador.",
+          "sh.classv":"Desarrollador de software","ab.p1":"Soy <strong>Juan Manuel Hruby</strong> (NOHRU), desarrollador de <strong>Misiones</strong>, Argentina, y vivo en <strong>Buenos Aires</strong>. Programo sistemas y productos web, en solitario y en equipos de hasta 8 personas.",
           "fact.2":"jugables en el navegador","s5.sub":"Escribime y vemos qué necesita tu negocio."},
       en:{"hero.role":"Programming and software","hero.rolesub":"· custom systems and web",
           "hero.lede":"Systems with rules, progression and users. Video Game Development student at <strong>UADE</strong>. <strong>{n} projects</strong> with my own code, {play} playable in the browser.",
+          "sh.classv":"Software developer","ab.p1":"I'm <strong>Juan Manuel Hruby</strong> (NOHRU), a developer from <strong>Misiones</strong>, Argentina, based in <strong>Buenos Aires</strong>. I build systems and web products, solo and in teams of up to 8 people.",
           "fact.2":"playable in the browser","s5.sub":"Write to me and let's see what your business needs."}
     },
     cv:{
@@ -88,10 +90,10 @@ const VIEWS = {
     t:{
       es:{"hero.role":"Arte","hero.rolesub":"· 3D, animación, dibujo y diseño",
           "hero.lede":"Modelado y animación en Blender, animación en After Effects, dibujo en Photoshop e Illustrator y diseño en Canva. Estudio Desarrollo de Videojuegos en <strong>UADE</strong>.",
-          "fact.1":"piezas","fact.2":"proyectos de juego con arte","s5.sub":"Busco sumarme a un equipo."},
+          "sh.classv":"Artista","ab.p1":"Soy <strong>Juan Manuel Hruby</strong> (NOHRU), artista de <strong>Misiones</strong>, Argentina, y vivo en <strong>Buenos Aires</strong>. Hago modelado y animación 3D, dibujo y diseño, y también hice el arte de varios proyectos de juego.","fact.1":"piezas","fact.2":"proyectos de juego con arte","s5.sub":"Busco sumarme a un equipo."},
       en:{"hero.role":"Art","hero.rolesub":"· 3D, animation, drawing and design",
           "hero.lede":"Modeling and animation in Blender, animation in After Effects, drawing in Photoshop and Illustrator and design in Canva. Video Game Development student at <strong>UADE</strong>.",
-          "fact.1":"pieces","fact.2":"game projects with art","s5.sub":"Looking to join a team."}
+          "sh.classv":"Artist","ab.p1":"I'm <strong>Juan Manuel Hruby</strong> (NOHRU), an artist from <strong>Misiones</strong>, Argentina, based in <strong>Buenos Aires</strong>. I do 3D modeling and animation, drawing and design, and I also made the art for several game projects.","fact.1":"pieces","fact.2":"game projects with art","s5.sub":"Looking to join a team."}
     },
     cv:{
       noHighlights:true,

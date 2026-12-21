@@ -1,6 +1,6 @@
 # Juan Manuel Hruby (NOHRU) — Game Designer
 
-> Game designer focused on systems design, level design and game feel. Video Game Development student at UADE (Buenos Aires, Argentina) since March 2024. 10 projects released or in development with Unity, Unreal Engine 5, Ren'Py and web, in teams of 2 to 8 people and solo.
+> Game designer focused on systems design, level design and game feel. Video Game Development student at UADE (Buenos Aires, Argentina) since March 2024. 11 projects released or in development with Unity, Unreal Engine 5, Ren'Py and web, in teams of 2 to 8 people and solo.
 
 - Portfolio: https://juanmahru.github.io/
 - Games: https://nohru.itch.io/
