@@ -369,3 +369,14 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
 .offer-grid p{margin:0;color:var(--ink-soft);font-size:.95em;line-height:1.5}
 .offer-cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
 @media(max-width:700px){.offer-grid{grid-template-columns:1fr}}
+
+/* Galería de arte: hover */
+.artgrid figure{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.artgrid a{overflow:hidden;cursor:zoom-in}
+.artgrid img{transition:transform .35s ease}
+@media(hover:hover){
+  .artgrid figure:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  .artgrid figure:hover img{transform:scale(1.05)}
+  .artgrid figure:hover figcaption{color:var(--ink)}
+}
+@media(prefers-reduced-motion:reduce){.artgrid figure,.artgrid img{transition:none}.artgrid figure:hover,.artgrid figure:hover img{transform:none}}
