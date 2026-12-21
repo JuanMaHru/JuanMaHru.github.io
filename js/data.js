@@ -201,7 +201,7 @@ const P = [
    team:{es:"Juan Manuel Hruby · Pedro Noriega",en:"Juan Manuel Hruby · Pedro Noriega"} },
 
  { id:"dlti", title:"Don't Let Them In", tags:["uni"], skills:["systems","level","narrative","art"],
-   img:"assets/dlti-1.jpg", banner:"assets/dlti-cover.jpg", shots:["assets/dlti-1.jpg","assets/dlti-cover.jpg","assets/dlti-2.jpg"],
+   img:"assets/dlti-1.jpg", banner:"assets/dlti-cover.jpg", shots:["assets/dlti-1.jpg","assets/dlti-cover.jpg","assets/dlti-2.jpg","assets/arte/dlti-titulo-bosque.jpg"],
    links:{}, status:"proto",
    ctx:{es:"Proyecto UADE · 2025",en:"UADE project · 2025"},
    genre:{es:"Survival horror en primera persona",en:"First-person survival horror"}, engine:"Unreal Engine 5", plat:{es:"PC (prototipos)",en:"PC (prototypes)"},
@@ -216,7 +216,7 @@ const P = [
    team:{es:"Juan Manuel Hruby (lead game design) · Pedro · Agustín y equipo",en:"Juan Manuel Hruby (lead game design) · Pedro · Agustín and team"} },
 
  { id:"biombo", title:"El Biombo del Infierno", tags:["uni"], skills:["narrative","prog","art"],
-   img:null, sketch:{es:"Novela visual · Ren'Py",en:"Visual novel · Ren'Py"}, shots:[],
+   img:"assets/arte/biombo-portada.jpg", banner:"assets/arte/biombo-portada.jpg", shots:["assets/arte/biombo-portada.jpg","assets/arte/biombo-cuadrada.jpg"],
    links:{}, status:"finished",
    ctx:{es:"Proyecto UADE · 2024",en:"UADE project · 2024"},
    genre:{es:"Novela visual interactiva",en:"Interactive visual novel"}, engine:"Ren'Py", plat:{es:"PC (proyecto universitario)",en:"PC (university project)"},

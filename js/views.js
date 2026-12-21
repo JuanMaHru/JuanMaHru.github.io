@@ -134,6 +134,9 @@ const ART = [
   {type:"img",src:"assets/arte/rio-titulo.jpg",cat:{es:"Pantalla de título · Lo que queda del río",en:"Title screen · Lo que queda del río"},g:"promo"},
   {type:"img",src:"assets/arte/dlti-cabana.jpg",cat:{es:"Portada con título · Don't Let Them In",en:"Cover with title · Don't Let Them In"},g:"promo"},
   {type:"img",src:"assets/arte/dlti-titulo.jpg",cat:{es:"Logo · Don't Let Them In",en:"Logo · Don't Let Them In"},g:"promo"},
+  {type:"img",src:"assets/arte/dlti-titulo-bosque.jpg",cat:{es:"Título sobre el bosque · Don't Let Them In",en:"Title over the forest · Don't Let Them In"},g:"promo"},
+  {type:"img",src:"assets/arte/biombo-portada.jpg",cat:{es:"Portada · El Biombo del Infierno",en:"Cover · El Biombo del Infierno"},g:"promo"},
+  {type:"img",src:"assets/arte/biombo-cuadrada.jpg",cat:{es:"Portada cuadrada · El Biombo del Infierno",en:"Square cover · El Biombo del Infierno"},g:"promo"},
   {type:"img",src:"assets/arte/dlti-icono.jpg",cat:{es:"Ícono · Don't Let Them In",en:"Icon · Don't Let Them In"},g:"promo"},
   {type:"img",src:"assets/arte/ascensum-logo.jpg",cat:{es:"Logo · Ascensum",en:"Logo · Ascensum"},g:"promo"},
   {type:"img",src:"assets/arte/dlti-portada.jpg",cat:{es:"Portada · Don't Let Them In",en:"Cover · Don't Let Them In"},g:"promo"},
@@ -242,4 +245,4 @@ const DOCS = [
 ];
 
 /* Íconos chicos (portadas de itch.io) */
-const ICONS = Object.fromEntries(["asc","ateles","barq","borrador","futbol","golf","rio","ml","radio"].map(k=>[k,"assets/icons/"+k+".jpg"]));
+const ICONS = Object.fromEntries(["asc","ateles","barq","borrador","futbol","golf","rio","ml","radio","dlti","biombo"].map(k=>[k,"assets/icons/"+k+".jpg"]));
