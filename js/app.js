@@ -79,7 +79,7 @@ function buildCollage(){
   const col = document.getElementById("collage");
   col.querySelectorAll(".ph").forEach(b=>b.remove());
   const note = col.querySelector(".cl-note");
-  const cands = V.gallery ? [4,0,7,9].map(i=>ART[i]).map(g=>({id:null,img:g.src,title:L(g.cat)})) : P.filter(p=>p.img).slice(0,4);
+  const cands = V.gallery ? [4,0,7,9].map(i=>ART[i]).map(g=>({id:null,img:g.poster||g.src,title:L(g.cat)})) : P.filter(p=>p.img).slice(0,4);
   cands.slice(0,4).forEach((p,i)=>{
     const b = document.createElement("button"); b.type="button"; b.className="ph p"+(i+1); if(p.id) b.dataset.open=p.id; else b.dataset.goto="galeria";
     const im = document.createElement("img"); im.src = p.img; im.alt = p.id ? p.title : "";
