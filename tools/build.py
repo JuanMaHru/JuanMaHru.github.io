@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Genera las páginas de cada vista a partir de tools/template.html.
+Uso: python3 tools/build.py
+Las vistas (qué proyectos, habilidades y textos muestra cada una) se definen en js/views.js.
+Acá solo se define lo que debe estar en el HTML estático: título, descripción, URL y robots."""
+import pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+BASE = "https://juanmahru.github.io/"
+VIEWS = {
+  "todo": dict(file="index.html", url=BASE, label=("v.todo","Todo"), robots="index, follow",
+    title="Juan Manuel Hruby · Game Designer Portfolio (NOHRU)",
+    ogtitle="Juan Manuel Hruby · Game Designer Portfolio",
+    desc="Game Designer portfolio of Juan Manuel Hruby (NOHRU), Buenos Aires. Systems design, level design and game feel across 10 projects in Unity, Unreal Engine 5, Ren'Py and web. Portfolio de game design.",
+    ogdesc="Portfolio de Juan Manuel Hruby (NOHRU): game design de sistemas, niveles y game feel. 10 proyectos, estudios en UADE y contacto.",
+    jsonld=True),
+  "programacion": dict(file="programacion.html", url=BASE+"programacion.html", label=("v.prog","Programación"), robots="index, follow",
+    title="Juan Manuel Hruby · Programación de videojuegos y web (NOHRU)",
+    ogtitle="Juan Manuel Hruby · Programación de videojuegos y web",
+    desc="Portfolio de programación de Juan Manuel Hruby (NOHRU), Buenos Aires: C#, Unity, gameplay, sistemas y desarrollo web. Estudiante de Desarrollo de Videojuegos en UADE.",
+    ogdesc="Proyectos de programación de Juan Manuel Hruby (NOHRU): gameplay, sistemas y desarrollo web. Materias de programación cursadas en UADE."),
+  "game-design": dict(file="game-design.html", url=BASE+"game-design.html", label=("v.gd","Game design"), robots="index, follow",
+    title="Juan Manuel Hruby · Game Design: sistemas, niveles y game feel (NOHRU)",
+    ogtitle="Juan Manuel Hruby · Game Design",
+    desc="Game design portfolio of Juan Manuel Hruby (NOHRU), Buenos Aires: systems design, level design, narrative and game feel across 10 projects.",
+    ogdesc="Portfolio de game design de Juan Manuel Hruby (NOHRU): sistemas, niveles, narrativa y game feel."),
+  # Arte: preparada pero oculta (no está en el selector ni en el sitemap, y no se indexa) hasta que haya material.
+  "arte": dict(file="arte.html", url=BASE+"arte.html", label=None, robots="noindex, nofollow",
+    title="Juan Manuel Hruby · Arte (NOHRU)", ogtitle="Juan Manuel Hruby · Arte",
+    desc="Portfolio de arte de Juan Manuel Hruby (NOHRU).", ogdesc="Portfolio de arte de Juan Manuel Hruby (NOHRU)."),
+}
+tpl = (ROOT/"tools/template.html").read_text(encoding="utf-8")
+jsonld = (ROOT/"tools/jsonld-index.html").read_text(encoding="utf-8").strip()
+def esc(x): return x.replace("&","&amp;").replace('"',"&quot;")
+for key, v in VIEWS.items():
+    bar = ['<nav class="viewbar mono" aria-label="Vistas / Views">']
+    for k, w in VIEWS.items():
+        if not w["label"]: continue
+        href = "./" if k == "todo" else w["file"]
+        cur = ' aria-current="page"' if k == key else ""
+        bar.append(f'<a href="{href}"{cur} data-i18n="{w["label"][0]}">{w["label"][1]}</a>')
+    bar.append("</nav>")
+    html = tpl
+    for a, b in {"{{TITLE}}":esc(v["title"]), "{{OGTITLE}}":esc(v["ogtitle"]), "{{DESC}}":esc(v["desc"]), "{{OGDESC}}":esc(v["ogdesc"]),
+                 "{{URL}}":v["url"], "{{ROBOTS}}":v["robots"], "{{VIEW}}":key, "{{VIEWBAR}}":"".join(bar),
+                 "{{JSONLD}}": jsonld if v.get("jsonld") else ""}.items():
+        html = html.replace(a, b)
+    assert "{{" not in html
+    (ROOT/v["file"]).write_text(html, encoding="utf-8")
+    print("escribió", v["file"])

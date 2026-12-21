@@ -1,5 +1,74 @@
 (function(){
 "use strict";
+/* ---------------- vista (ver js/views.js) ---------------- */
+const VIEW = window.VIEW || "todo";
+const V = VIEWS[VIEW] || VIEWS.todo;
+if(V.ids){
+  const byId = Object.fromEntries(P.map(p=>[p.id,p]));
+  P.splice(0, P.length, ...V.ids.map(i=>byId[i]).filter(Boolean));
+  P.forEach(p=>{ p.feature = (p.id===V.feature); });
+  const keep = TIMELINE.filter(x=>P.some(p=>p.id===x.pid)); TIMELINE.splice(0, TIMELINE.length, ...keep);
+}
+if(V.skills) Object.keys(SKILLS).forEach(k=>{ if(!V.skills.includes(k)) delete SKILLS[k]; });
+["es","en"].forEach(l=>{
+  Object.assign(T[l], (V.t && V.t[l]) || {});
+  if(T[l]["hero.lede"]) T[l]["hero.lede"] = T[l]["hero.lede"].replace("{n}", P.length);
+});
+if(VIEW!=="todo"){
+  const webN = P.filter(p=>p.tags.includes("web")).length;
+  document.querySelectorAll(".facts > span").forEach((el,i)=>{
+    if(i===0) el.querySelector("b").textContent = P.length;
+    else if(i===1) el.querySelector("b").textContent = webN;
+    else el.remove();
+  });
+  const st = document.querySelector(".statsheet"); if(st) st.remove();
+  /* collage del inicio: las primeras 4 capturas de la vista */
+  const col = document.getElementById("collage");
+  col.querySelectorAll(".ph").forEach(b=>b.remove());
+  const note = col.querySelector(".cl-note");
+  P.filter(p=>p.img).slice(0,4).forEach((p,i)=>{
+    const b = document.createElement("button"); b.type="button"; b.className="ph p"+(i+1); b.dataset.open=p.id;
+    const im = document.createElement("img"); im.src = p.img; im.alt = p.title;
+    const cp = document.createElement("span"); cp.className = "cap"; cp.textContent = p.title;
+    b.append(im, cp);
+    col.insertBefore(b, note);
+  });
+  /* CV de texto: solo los proyectos de la vista, en su orden */
+  document.querySelectorAll(".cv-main").forEach(m=>{
+    const arts = [...m.querySelectorAll("article")];
+    const by = Object.fromEntries(arts.map(a=>[a.querySelector("h3").textContent.trim(), a]));
+    arts.forEach(a=>a.remove());
+    P.forEach(p=>{ if(by[p.title]) m.appendChild(by[p.title]); });
+  });
+  if(V.cv) ["es","en"].forEach(l=>{
+    const box = document.querySelector('.cv[data-cvlang="'+l+'"]'); if(!box || !V.cv[l]) return;
+    box.querySelector(".cv-role").textContent = V.cv[l].role;
+    if(V.cv[l].summary){ const sp = box.querySelector(".cv-side .cv-block:first-child p:not(.cv-role):not(.cv-meta)"); if(sp) sp.textContent = V.cv[l].summary; }
+    if(V.cv.noHighlights){ const hh = [...box.querySelectorAll("h4")].find(x=>/^(Destacados|Highlights)$/.test(x.textContent.trim())); if(hh) hh.parentElement.remove(); }
+    const h = [...box.querySelectorAll("h4")].find(x=>/^(Habilidades|Skills)$/.test(x.textContent.trim()));
+    if(h && h.nextElementSibling) h.nextElementSibling.textContent = V.cv[l].skills;
+  });
+}
+if(VIEW!=="todo"){
+  /* en las vistas, "PDF" imprime un CV de una página con el contenido de la vista */
+  const lk = document.createElement("link"); lk.rel="stylesheet"; lk.media="print"; lk.href="css/print-cv.css"; document.head.appendChild(lk);
+  Object.assign(T.es,{"pdf.btn":"Imprimir / PDF","pdf.btn2":"Imprimir o guardar como PDF (1 página)"});
+  Object.assign(T.en,{"pdf.btn":"Print / PDF","pdf.btn2":"Print or save as PDF (1 page)"});
+  document.querySelectorAll(".pdf-link").forEach(a=>{ a.classList.remove("pdf-link"); a.classList.add("print-btn"); a.removeAttribute("href"); a.removeAttribute("download"); a.setAttribute("role","button"); a.tabIndex=0; });
+  const cvBox = document.querySelector("details.cv-wrap"); let cvWasOpen = false;
+  window.addEventListener("beforeprint",()=>{ cvWasOpen = cvBox.open; cvBox.open = true; });
+  window.addEventListener("afterprint",()=>{ cvBox.open = cvWasOpen; });
+  document.querySelectorAll(".print-btn").forEach(b=>{ b.addEventListener("click",()=>window.print()); b.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); window.print(); } }); });
+}
+if(V.courses){
+  const cb = document.getElementById("courses-box"); if(cb) cb.hidden = false;
+  ["es","en"].forEach(l=>{
+    const h = [...document.querySelectorAll('.cv[data-cvlang="'+l+'"] h4')].find(x=>/^(Formación|Education)$/.test(x.textContent.trim()));
+    const p = h && h.nextElementSibling;
+    if(p) p.insertAdjacentText("beforeend"," "+(l==="es"?"Materias de programación: ":"Programming courses: ")+COURSES[l].join(", ")+".");
+  });
+}
+
 /* ---------------- state ---------------- */
 let lang = "es";
 try{ const s = localStorage.getItem("nohru-lang"); if(s==="es"||s==="en") lang=s; else if((navigator.language||"").slice(0,2)!=="es") lang="en"; }catch(e){}
@@ -14,7 +83,8 @@ function applyStatic(){
   document.querySelectorAll("[data-cvlang]").forEach(el=>{ el.hidden = el.dataset.cvlang!==lang; });
   document.querySelectorAll("[data-i18n]").forEach(el=>{ const v=T[lang][el.dataset.i18n]; if(v!=null) el.innerHTML=v; });
   document.querySelectorAll("[data-i18n-html]").forEach(el=>{ const v=T[lang][el.dataset.i18nHtml]; if(v!=null) el.innerHTML=v; });
-  document.querySelectorAll(".pdf-link").forEach(a=>{ a.href = lang==="en" ? "JuanManuelHruby-GameDesigner-EN.pdf" : "JuanManuelHruby-GameDesigner-ES.pdf"; });
+  document.querySelectorAll(".pdf-link").forEach(a=>{ a.href = "JuanManuelHruby-"+(V.pdf||"GameDesigner")+"-"+(lang==="en"?"EN":"ES")+".pdf"; });
+  const cl = document.getElementById("courses"); if(cl && V.courses) cl.innerHTML = COURSES[lang].map(c=>`<li>${esc(c)}</li>`).join("");
   $("#lang-es").setAttribute("aria-pressed", lang==="es"); $("#lang-en").setAttribute("aria-pressed", lang==="en");
 }
 

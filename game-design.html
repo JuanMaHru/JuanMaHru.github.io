@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Juan Manuel Hruby · Game Design">
+<meta property="og:description" content="Portfolio de game design de Juan Manuel Hruby (NOHRU): sistemas, niveles, narrativa y game feel.">
+<meta property="og:image" content="https://juanmahru.github.io/assets/og-nohru.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NOHRU · Juan Manuel Hruby, Game Designer">
+<meta name="twitter:image" content="https://juanmahru.github.io/assets/og-nohru.jpg">
+<meta property="og:url" content="https://juanmahru.github.io/game-design.html">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Juan Manuel Hruby · Game Design: sistemas, niveles y game feel (NOHRU)</title>
+<meta name="description" content="Game design portfolio of Juan Manuel Hruby (NOHRU), Buenos Aires: systems design, level design, narrative and game feel across 10 projects.">
+<meta name="author" content="Juan Manuel Hruby">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://juanmahru.github.io/game-design.html">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0D1730">
+<link rel="alternate" type="text/markdown" href="https://juanmahru.github.io/llms.txt" title="Resume as plain text">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/cv.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="NOHRU"><span class="brand-mark" aria-hidden="true"></span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#proyectos" title="Proyectos"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.5h11a4 4 0 0 1 3.9 4.9l-.8 3.4a2 2 0 0 1-3.4.9l-2.2-2.2H9l-2.2 2.2a2 2 0 0 1-3.4-.9l-.8-3.4a4 4 0 0 1 3.9-4.9z"/><path d="M7.5 11.2v3M6 12.7h3"/><circle class="f" cx="15.4" cy="11.9" r=".9"/><circle class="f" cx="17.4" cy="13.7" r=".9"/></svg><span data-i18n="nav.projects">Proyectos</span></a>
+      <a href="#estudios" title="Estudios"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.2 12 5l9.5 4.2L12 13.4z"/><path d="M6.3 11v4.2c0 1.5 2.6 2.9 5.7 2.9s5.7-1.4 5.7-2.9V11"/><path d="M21.5 9.3v5.2"/></svg><span data-i18n="nav.studies">Estudios</span></a>
+      <a href="#sobre-mi" title="Sobre mí"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20.2c1-3.7 3.9-5.7 7.2-5.7s6.2 2 7.2 5.7"/></svg><span data-i18n="nav.about">Sobre mí</span></a>
+      <a href="#cv" title="CV"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.2h7.6l4.4 4.4v13.2h-12z"/><path d="M14 3.4v4.3h4.3"/><path d="M9.3 12h6M9.3 15h6M9.3 18h3.6"/></svg><span data-i18n="nav.cv">CV</span></a>
+      <a href="#contacto" title="Contacto"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.8" width="18" height="13" rx="2"/><path d="m3.6 7.2 8.4 6.2 8.4-6.2"/></svg><span data-i18n="nav.contact">Contacto</span></a>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button id="lang-es" type="button" aria-pressed="true">ES</button>
+        <button id="lang-en" type="button" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <nav class="viewbar mono" aria-label="Vistas / Views"><a href="./" data-i18n="v.todo">Todo</a><a href="programacion.html" data-i18n="v.prog">Programación</a><a href="game-design.html" aria-current="page" data-i18n="v.gd">Game design</a></nav>
+        <h1 class="name">Juan Manuel<br>Hruby <span class="aka" aria-hidden="true">aka NOHRU ↙</span></h1>
+        <p class="role"><span data-i18n="hero.role">Game Designer</span> <span data-i18n="hero.rolesub" style="color:var(--ink)">· sistemas, niveles y game feel</span></p>
+        <p class="lede" data-i18n="hero.lede">Diseño las reglas que hacen que un juego se sienta bien y signifique algo. Estudio la <strong>Licenciatura en Desarrollo de Videojuegos en UADE</strong> y trabajé en <strong>10 proyectos</strong>: simulación narrativa, survival horror, novela visual, plataformas de precisión, cooperativo local y juegos web diarios.</p>
+        <div class="cta">
+          <a class="btn primary" href="#proyectos" data-i18n="hero.cta1">Ver proyectos ↓</a>
+          <a class="btn" href="#contacto" data-i18n="hero.cta2">Contacto</a>
+          <a class="btn pdf-link" href="JuanManuelHruby-GameDesigner-ES.pdf" download><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.8 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg><span data-i18n="pdf.btn">CV en PDF</span></a>
+        </div>
+        <div class="statsheet" aria-label="Roles">
+          <div class="stat"><span class="lbl">Game Design</span><span class="bar"><i style="width:100%"></i></span><span class="tag mono" data-i18n="stat.main">Principal</span></div>
+          <div class="stat"><span class="lbl" data-i18n="stat.prog">Programación</span><span class="bar"><i style="width:55%"></i></span><span class="tag mono" data-i18n="stat.sec">Secundario</span></div>
+          <div class="stat"><span class="lbl" data-i18n="stat.art">Arte</span><span class="bar"><i style="width:50%"></i></span><span class="tag mono" data-i18n="stat.sec2">Secundario</span></div>
+        </div>
+        <div class="facts">
+          <span><b>10</b><span data-i18n="fact.1">proyectos</span></span>
+          <span><b>5</b><span data-i18n="fact.2">jugables en el navegador</span></span>
+          <span><b>2</b><span data-i18n="fact.3">game jams</span></span>
+        </div>
+      </div>
+
+      <div class="collage" id="collage">
+        <button type="button" class="ph p1" data-open="radio"><img src="assets/radio-2.jpg" alt="Radio On Air"><span class="cap">Radio On Air · Unity 3D</span></button>
+        <button type="button" class="ph p2" data-open="rio"><img src="assets/rio-1.jpg" alt="Lo que queda del río"><span class="cap">Lo que queda del río</span></button>
+        <button type="button" class="ph p3" data-open="asc"><img src="assets/asc-1.jpg" alt="Ascensum"><span class="cap">Ascensum</span></button>
+        <button type="button" class="ph p4" data-open="ml"><img src="assets/ml-anim.gif" alt="Machine Learning"><span class="cap">Machine Learning</span></button>
+        <p class="hand cl-note" data-i18n="cl.note">↑ tocá una captura para abrir su ficha de diseño</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="proyectos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num mono" data-i18n="s1.num">Sección 1</span><h2 data-i18n="s1.title">Proyectos</h2></div>
+      <p data-i18n="s1.sub">Tocá un proyecto para ver qué diseñé.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filtros"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden data-i18n="s1.empty">No hay proyectos con ese filtro.</p>
+  </div>
+</section>
+
+<section class="block" id="enfoque">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num mono" data-i18n="s2.num">Sección 2</span><h2 data-i18n="s2.title">Cómo diseño</h2></div>
+      <p data-i18n="s2.sub"></p>
+    </div>
+    <div class="principles" id="principles"></div>
+  </div>
+</section>
+
+<section class="block" id="estudios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num mono" data-i18n="s3.num">Sección 3</span><h2 data-i18n="s3.title">Estudios</h2></div>
+      <p data-i18n="s3.sub"></p>
+    </div>
+    <div class="study">
+      <div class="degree">
+        <span class="mono" style="color:var(--ink-faint)" data-i18n="deg.lbl">Formación universitaria</span>
+        <h3 data-i18n="deg.title">Licenciatura en Desarrollo de Videojuegos</h3>
+        <div class="inst">UADE · Universidad Argentina de la Empresa</div>
+        <div class="mono" style="color:var(--ink-faint);margin-top:4px">Buenos Aires, Argentina</div>
+        <span class="badge mono" data-i18n="deg.status">En curso · desde marzo 2024</span>
+        <div id="courses-box" hidden><h4 class="mono courses-h" data-i18n="crs.h">Materias de programación</h4><ul class="courses" id="courses"></ul></div>
+        <p class="d" data-i18n="deg.desc">Carrera orientada a producir juegos completos en equipo: diseño, programación, arte y producción. En cada materia integradora el entregable es un juego jugable.</p>
+      </div>
+      <div>
+        <ol class="tl" id="timeline"></ol>
+        <div class="legend mono"><span><i class="f"></i><span data-i18n="lg.uade">Materia UADE</span></span><span><i></i><span data-i18n="lg.own">Jam / proyecto propio</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sobre-mi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num mono" data-i18n="s4.num">Sección 4</span><h2 data-i18n="s4.title">Sobre mí</h2></div>
+    </div>
+    <div class="about">
+      <div class="story">
+        <p data-i18n-html="ab.p1">Soy <strong>Juan Manuel Hruby</strong>, aunque en itch.io firmo como <strong>NOHRU</strong>. Nací en <strong>Misiones</strong>, en el noreste de Argentina, entre la selva y el río Paraná. Hoy vivo en <strong>Buenos Aires</strong>, donde estudio desarrollo de videojuegos.</p>
+        <p data-i18n-html="ab.p2">Mi rol principal es el <span class="hl">game design</span>: pensar sistemas, niveles y decisiones que el jugador entienda con las manos antes que con un tutorial. Como en equipos chicos hace falta de todo, también programo, hago arte, produzco y coordino la localización cuando el proyecto lo pide.</p>
+        <p data-i18n-html="ab.p3">Me interesan los juegos que dicen algo sobre el lugar de donde vienen. <em>Lo que queda del río</em> habla del Paraná; <em>Ateles</em>, de un mono de la selva; <em>Fútbol de Primera</em>, de cómo se vive el fútbol acá.</p>
+      </div>
+      <div class="sheet">
+        <img class="sheet-logo" src="assets/nohru-logo.jpg" alt="NOHRU" width="1040" height="500">
+        <dl>
+          <dt class="mono" data-i18n="sh.class">Clase</dt><dd>Game Designer</dd>
+          <dt class="mono" data-i18n="sh.origin">Origen</dt><dd>Misiones, Argentina</dd>
+          <dt class="mono" data-i18n="sh.base">Base</dt><dd>Buenos Aires (CABA)</dd>
+          <dt class="mono" data-i18n="sh.engine">Motor</dt><dd data-i18n="sh.engines">Unity (principal) · también Unreal, Construct y Ren'Py</dd>
+          <dt class="mono" data-i18n="sh.alias">Alias</dt><dd>NOHRU</dd>
+        </dl>
+        <div class="skills" id="skills"><span class="cap mono" data-i18n="sh.skills">Habilidades · tocá una para ver dónde la usé</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="cv">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num mono" data-i18n="s6.num">Sección 5</span><h2 data-i18n="s6.title">CV</h2></div>
+      <p data-i18n="s6.sub">Todo el portfolio en texto, para leer de un vistazo.</p>
+    </div>
+
+    <p style="margin:0 0 16px"><a class="btn primary pdf-link" href="JuanManuelHruby-GameDesigner-ES.pdf" download><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.8 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg><span data-i18n="pdf.btn2">Descargar el CV en PDF</span></a></p>
+    <details class="cv-wrap"><summary data-i18n="cv.open">Ver el CV completo en texto</summary>
+    <div class="cv" data-cvlang="es" lang="es">
+      <div class="cv-side">
+        <div class="cv-block">
+          <h3>Juan Manuel Hruby (NOHRU)</h3>
+          <p class="cv-role">Game Designer · Diseño de sistemas, level design y game feel</p>
+          <p class="cv-meta mono">Buenos Aires, Argentina · nohrugames@gmail.com</p>
+          <p>Game designer y estudiante de la Licenciatura en Desarrollo de Videojuegos en UADE (desde marzo de 2024). 10 proyectos publicados o en desarrollo con Unity, Unreal Engine 5, Ren'Py y web, en equipos de 2 a 8 personas y en solitario. Experiencia como Lead Game Designer, en producción y en localización.</p>
+        </div>
+        <div class="cv-block">
+          <h4 class="mono">Habilidades</h4>
+          <p>Game design · Diseño de sistemas · Level design · Game feel y ajuste de controles · Diseño narrativo · Documentación de diseño (GDD, level flow) · Curvas de dificultad · Diseño de retención y meta-progresión · Producción · Localización</p>
+        </div>
+        <div class="cv-block">
+          <h4 class="mono">Herramientas</h4>
+          <p>Unity (principal) · Unreal Engine 5 · Ren'Py · Construct · Desarrollo web · itch.io</p>
+        </div>
+        <div class="cv-block">
+          <h4 class="mono">Formación</h4>
+          <p><b>Licenciatura en Desarrollo de Videojuegos</b>, UADE (Universidad Argentina de la Empresa), Buenos Aires. Marzo 2024 – en curso.</p>
+        </div>
+        <div class="cv-block">
+          <h4 class="mono">Destacados</h4>
+          <ul>
+            <li>Ascensum presentado en la Campus Party con Buenos Aires GameDevs.</li>
+            <li>Ascensum y Machine Learning valorados con 4.5/5 en itch.io.</li>
+            <li>Localización de Ascensum a 5 idiomas.</li>
+            <li>Dos game jams en 2026: Liberen el Paraná y Month of Horror #3.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cv-main">
+        <h4 class="mono">Proyectos</h4>
+        <article><h3>La Bitácora del Barquero</h3><p class="cv-meta mono">Diseño y desarrollo completo · En solitario · Unity (WebGL) · Game jam 2026</p><p>Horror en primera persona para la jam Month of Horror #3: Endless Ocean. Un barquero cruza la niebla siguiendo ocho reglas durante cinco noches: reglas como sistema central, recursos limitados y tensión creciente.</p></article>
+        <article><h3>Radio On Air</h3><p class="cv-meta mono">Game Designer · Equipo indie de 8 · Unity · Mar 2026 – actualidad</p><p>Simulación narrativa 3D: un operador de radio en 1986 verifica documentos y decide qué transmisiones salen al aire. Diseñé las mecánicas de verificación y cómo cada decisión impacta en la historia. Demo pública v0.33.</p></article>
+        <article><h3>Ascensum</h3><p class="cv-meta mono">Producción, Game &amp; Level Design, Arte · Equipo de 2 · Unity · 2025 – actualidad</p><p>Plataformas 2D cooperativo local: si un jugador se queda atrás, pierden los dos. Salto variable, wall-jump, contador de muertes por jugador, soporte de mando y localización a 5 idiomas. Presentado en la Campus Party; 4.5/5 en itch.io.</p></article>
+        <article><h3>Don't Let Them In</h3><p class="cv-meta mono">Lead Game Designer · Equipo de 4 · Unreal Engine 5 · Ago – Dic 2025</p><p>Survival horror en primera persona. Definí los pilares (escasez de recursos, comportamiento de la IA enemiga, curva de tensión) y escribí el GDD y el level flow de los prototipos.</p></article>
+        <article><h3>Machine Learning</h3><p class="cv-meta mono">Lead Game &amp; System Designer · Equipo de 4 · Unity · Ago – Dic 2025</p><p>Plataformas de precisión. Diseñé el sistema de loop progresivo: cada etapa completada se reinicia con nuevos obstáculos y más dificultad. 4.5/5 en itch.io.</p></article>
+        <article><h3>Lo que queda del río</h3><p class="cv-meta mono">Game Design · Equipo de 2 · Unity (WebGL) · Game jam 2026</p><p>Simulación narrativa para la jam Liberen el Paraná: pescar, vender y elegir qué gastos pagar mientras el río, que narra la historia, se apaga.</p></article>
+        <article><h3>Fútbol de Primera</h3><p class="cv-meta mono">Diseño y desarrollo completo · En solitario · Web · En desarrollo</p><p>Plataforma web con más de 13 juegos diarios de fútbol, duelos 1 vs 1, modo carrera y modo DT. Diseño de retención: ligas semanales, álbum de figuritas y reputación.</p></article>
+        <article><h3>Golf Odyssey</h3><p class="cv-meta mono">Game Designer y programación · Equipo de 2 · Unity · Sep – Oct 2025</p><p>Minigolf 2D cenital. Diseño del loop principal, la progresión de niveles y la interfaz. 4.0/5 en itch.io.</p></article>
+        <article><h3>Ateles</h3><p class="cv-meta mono">Game Design, Level Design, programación, arte 2D · UADE · Unity · Ago – Dic 2024</p><p>Aventura 2D de siluetas sobre un mono araña del Amazonas. Proyecto integrador de primer año que llegó a demo jugable.</p></article>
+        <article><h3>El Biombo del Infierno</h3><p class="cv-meta mono">Game Design, diseño narrativo, programación · UADE · Ren'Py · Ago – Dic 2024</p><p>Adaptación de un cuento a novela visual interactiva: ramificaciones, decisiones del jugador, guiones de diálogo y ritmo de tensión.</p></article>
+      </div>
+    </div>
+
+    <div class="cv" data-cvlang="en" lang="en" hidden>
+      <div class="cv-side">
+        <div class="cv-block">
+          <h3>Juan Manuel Hruby (NOHRU)</h3>
+          <p class="cv-role">Game Designer · Systems design, level design and game feel</p>
+          <p class="cv-meta mono">Buenos Aires, Argentina · nohrugames@gmail.com</p>
+          <p>Game designer and Video Game Development student at UADE (since March 2024). 10 projects released or in development with Unity, Unreal Engine 5, Ren'Py and web, in teams of 2 to 8 people and solo. Experience as Lead Game Designer, in production and in localization.</p>
+        </div>
+        <div class="cv-block">
+          <h4 class="mono">Skills</h4>
+          <p>Game design · Systems design · Level design · Game feel and controls tuning · Narrative design · Design documentation (GDD, level flow) · Difficulty curves · Retention and meta-progression design · Production · Localization</p>
+        </div>
+        <div class="cv-block">
+          <h4 class="mono">Tools</h4>
+          <p>Unity (main) · Unreal Engine 5 · Ren'Py · Construct · Web development · itch.io</p>
+        </div>
+        <div class="cv-block">
+          <h4 class="mono">Education</h4>
+          <p><b>Bachelor's in Video Game Development</b>, UADE (Universidad Argentina de la Empresa), Buenos Aires. March 2024 – present.</p>
+        </div>
+        <div class="cv-block">
+          <h4 class="mono">Highlights</h4>
+          <ul>
+            <li>Ascensum shown at Campus Party with Buenos Aires GameDevs.</li>
+            <li>Ascensum and Machine Learning rated 4.5/5 on itch.io.</li>
+            <li>Localized Ascensum into 5 languages.</li>
+            <li>Two game jams in 2026: Liberen el Paraná and Month of Horror #3.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cv-main">
+        <h4 class="mono">Projects</h4>
+        <article><h3>La Bitácora del Barquero</h3><p class="cv-meta mono">Full design and development · Solo · Unity (WebGL) · Game jam 2026</p><p>First-person horror for the Month of Horror #3: Endless Ocean jam. A ferryman crosses the fog following eight rules over five nights: rules as the core system, limited resources and rising tension.</p></article>
+        <article><h3>Radio On Air</h3><p class="cv-meta mono">Game Designer · Indie team of 8 · Unity · Mar 2026 – present</p><p>3D narrative simulation: a radio operator in 1986 verifies documents and decides which transmissions go on air. I designed the verification mechanics and how each decision shapes the story. Public demo v0.33.</p></article>
+        <article><h3>Ascensum</h3><p class="cv-meta mono">Production, Game &amp; Level Design, Art · Team of 2 · Unity · 2025 – present</p><p>2D local co-op platformer: if one player falls behind, both lose. Variable jump, wall-jump, per-player death counter, gamepad support and localization into 5 languages. Shown at Campus Party; rated 4.5/5 on itch.io.</p></article>
+        <article><h3>Don't Let Them In</h3><p class="cv-meta mono">Lead Game Designer · Team of 4 · Unreal Engine 5 · Aug – Dec 2025</p><p>First-person survival horror. I defined the design pillars (resource scarcity, enemy AI behavior, tension curve) and wrote the GDD and level flow for the prototypes.</p></article>
+        <article><h3>Machine Learning</h3><p class="cv-meta mono">Lead Game &amp; System Designer · Team of 4 · Unity · Aug – Dec 2025</p><p>Precision platformer. I designed the progressive loop system: each completed stage restarts with new obstacles and higher difficulty. Rated 4.5/5 on itch.io.</p></article>
+        <article><h3>Lo que queda del río</h3><p class="cv-meta mono">Game Design · Team of 2 · Unity (WebGL) · Game jam 2026</p><p>Narrative sim for the Liberen el Paraná jam: fish, sell and choose which bills to pay while the river, which narrates the story, fades away.</p></article>
+        <article><h3>Fútbol de Primera</h3><p class="cv-meta mono">Full design and development · Solo · Web · In development</p><p>Web platform with 13+ daily football games, 1v1 duels, career mode and manager mode. Retention design: weekly leagues, sticker album and reputation.</p></article>
+        <article><h3>Golf Odyssey</h3><p class="cv-meta mono">Game Designer and programming · Team of 2 · Unity · Sep – Oct 2025</p><p>Top-down 2D minigolf. Designed the core loop, level progression and UI. Rated 4.0/5 on itch.io.</p></article>
+        <article><h3>Ateles</h3><p class="cv-meta mono">Game Design, Level Design, programming, 2D art · UADE · Unity · Aug – Dec 2024</p><p>2D silhouette adventure about an Amazon spider monkey. First-year capstone that reached a playable demo.</p></article>
+        <article><h3>El Biombo del Infierno</h3><p class="cv-meta mono">Game Design, narrative design, programming · UADE · Ren'Py · Aug – Dec 2024</p><p>A short story adapted into an interactive visual novel: branching, player choices, dialogue scripts and tension pacing.</p></article>
+      </div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section class="block" id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num mono" data-i18n="s5.num">Sección 6</span><h2 data-i18n="s5.title">Contacto</h2></div>
+      <p data-i18n="s5.sub">Estoy buscando sumarme a un equipo como game designer. Escribime.</p>
+    </div>
+    <div class="contact">
+      <div class="ct main">
+        <span class="mono" data-i18n="ct.dev">Email de trabajo</span>
+        <span class="v" id="mail-dev">nohrugames@gmail.com</span>
+        <div class="acts"><button type="button" data-copy="mail-dev" data-i18n="ct.copy">Copiar</button><a href="mailto:nohrugames@gmail.com" data-i18n="ct.write">Escribir</a></div>
+      </div>
+      <div class="ct">
+        <span class="mono">LinkedIn</span>
+        <span class="v">Juan Manuel Hruby</span>
+        <div class="acts"><a href="https://www.linkedin.com/in/juan-manuel-hruby-468898333/" target="_blank" rel="noopener" data-i18n="ct.open">Abrir perfil ↗</a></div>
+      </div>
+      <div class="ct">
+        <span class="mono">itch.io</span>
+        <span class="v">nohru.itch.io</span>
+        <div class="acts"><a href="https://nohru.itch.io/" target="_blank" rel="noopener" data-i18n="ct.games">Ver juegos ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Juan Manuel Hruby · NOHRU</span>
+    <a class="alt-version mono" href="cv-software.html" data-i18n="ft.alt">Versión de software y sistemas →</a>
+    <span class="hand" data-i18n="ft.note">hecho en papel cuadriculado</span>
+  </div>
+</footer>
+
+<dialog id="sheet" aria-labelledby="ds-title">
+  <div class="ds">
+    <div class="ds-top">
+      <span class="mono" id="ds-crumb"></span>
+      <div class="ds-nav">
+        <button type="button" id="ds-prev" aria-label="Anterior">←</button>
+        <button type="button" id="ds-next" aria-label="Siguiente">→</button>
+        <button type="button" id="ds-close" aria-label="Cerrar">✕</button>
+      </div>
+    </div>
+    <div class="ds-body" id="ds-body"></div>
+  </div>
+</dialog>
+
+<script>window.VIEW="game-design";</script>
+<script src="js/data.js"></script>
+<script src="js/views.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

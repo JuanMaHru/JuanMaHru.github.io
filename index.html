@@ -87,8 +87,9 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
+        <nav class="viewbar mono" aria-label="Vistas / Views"><a href="./" aria-current="page" data-i18n="v.todo">Todo</a><a href="programacion.html" data-i18n="v.prog">Programación</a><a href="game-design.html" data-i18n="v.gd">Game design</a></nav>
         <h1 class="name">Juan Manuel<br>Hruby <span class="aka" aria-hidden="true">aka NOHRU ↙</span></h1>
-        <p class="role"><span>Game Designer</span> <span data-i18n="hero.rolesub" style="color:var(--ink)">· sistemas, niveles y game feel</span></p>
+        <p class="role"><span data-i18n="hero.role">Game Designer</span> <span data-i18n="hero.rolesub" style="color:var(--ink)">· sistemas, niveles y game feel</span></p>
         <p class="lede" data-i18n="hero.lede">Diseño las reglas que hacen que un juego se sienta bien y signifique algo. Estudio la <strong>Licenciatura en Desarrollo de Videojuegos en UADE</strong> y trabajé en <strong>10 proyectos</strong>: simulación narrativa, survival horror, novela visual, plataformas de precisión, cooperativo local y juegos web diarios.</p>
         <div class="cta">
           <a class="btn primary" href="#proyectos" data-i18n="hero.cta1">Ver proyectos ↓</a>
@@ -153,6 +154,7 @@
         <div class="inst">UADE · Universidad Argentina de la Empresa</div>
         <div class="mono" style="color:var(--ink-faint);margin-top:4px">Buenos Aires, Argentina</div>
         <span class="badge mono" data-i18n="deg.status">En curso · desde marzo 2024</span>
+        <div id="courses-box" hidden><h4 class="mono courses-h" data-i18n="crs.h">Materias de programación</h4><ul class="courses" id="courses"></ul></div>
         <p class="d" data-i18n="deg.desc">Carrera orientada a producir juegos completos en equipo: diseño, programación, arte y producción. En cada materia integradora el entregable es un juego jugable.</p>
       </div>
       <div>
@@ -340,7 +342,9 @@
   </div>
 </dialog>
 
+<script>window.VIEW="todo";</script>
 <script src="js/data.js"></script>
+<script src="js/views.js"></script>
 <script src="js/app.js"></script>
 
 </body>
