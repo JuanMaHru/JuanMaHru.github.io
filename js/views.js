@@ -15,12 +15,12 @@ const AREAS = {
   gd:{ title:{es:"Game Design",en:"Game Design"}, anchor:"area-gd", docs:true,
     intro:{es:"Es mi rol principal. Diseño sistemas, niveles y narrativa para que el jugador entienda las reglas jugando. Lideré producción y diseño en Ascensum y fui Lead Game Designer en Don't Let Them In.",
            en:"This is my main role. I design systems, levels and narrative so players learn the rules by playing. I led production and design on Ascensum and was Lead Game Designer on Don't Let Them In."},
-    ids:["dlti","radio","ml","asc","rio","barq","futbol","golf","biombo","ateles"], principles:true,
+    ids:["dlti","radio","ml","asc","rio","barq","borrador","futbol","golf","biombo","ateles"], principles:true,
     chips:{skills:["systems","level","feel","narrative","production","loc"]} },
   prog:{ title:{es:"Programación",en:"Programming"}, anchor:"area-prog",
     intro:{es:"Programo en C# y C++ (Unity y Unreal Engine 5), Ren'Py y web. Hice el código de juegos en solitario y en equipo, desde un juego de terror para navegador hasta una web de juegos diarios de fútbol.",
            en:"I program in C# and C++ (Unity and Unreal Engine 5), Ren'Py and web. I wrote the code of games solo and in teams, from a browser horror game to a daily football games website."},
-    ids:["futbol","barq","golf","rio","biombo","ateles","asc","radio"],
+    ids:["futbol","barq","borrador","golf","rio","biombo","ateles","asc","radio"],
     chips:{list:{es:["C#","C++","Unity","Unreal Engine 5","Ren'Py","Desarrollo web","Diseño de sistemas"],en:["C#","C++","Unity","Unreal Engine 5","Ren'Py","Web development","Systems design"]}} },
   arte:{ title:{es:"Arte",en:"Art"}, anchor:"area-arte",
     intro:{es:"Modelado y animación 3D en Blender, animación en After Effects, dibujo digital 2D en Photoshop e Illustrator y diseño en Canva. También hice el arte de varios proyectos de juego.",
@@ -31,7 +31,7 @@ const AREAS = {
 const VIEWS = {
   todo: {areas:["gd","prog","arte"], courses:["gd","prog","arte"]},
   programacion: {
-    ids:["futbol","barq","golf","rio","biombo","ateles","asc","radio"], feature:"futbol",
+    ids:["futbol","barq","borrador","golf","rio","biombo","ateles","asc","radio"], feature:"futbol",
     skills:["prog","web","systems"], areas:["prog"], courses:["prog"], pdf:"Programacion",
     t:{
       es:{"hero.role":"Programación","hero.rolesub":"· gameplay, sistemas y web",
@@ -48,11 +48,11 @@ const VIEWS = {
     }
   },
   "game-design": {
-    ids:["dlti","radio","ml","asc","rio","barq","futbol","golf","biombo","ateles"], feature:"radio",
+    ids:["dlti","radio","ml","asc","rio","barq","borrador","futbol","golf","biombo","ateles"], feature:"radio",
     skills:["systems","level","feel","narrative","production","loc"], areas:["gd"], courses:["gd"], pdf:"GameDesign"
   },
   arte: {
-    ids:["asc","ateles","biombo","ml","radio","dlti","barq","rio","futbol","golf"], feature:"asc",
+    ids:["asc","ateles","biombo","ml","radio","dlti","barq","borrador","rio","futbol","golf"], feature:"asc",
     skills:["art"], areas:["arte"], courses:["arte"], pdf:"Arte", gallery:true,
     tools:[
       {es:"Blender · modelado y animación 3D",en:"Blender · 3D modeling and animation"},
@@ -172,7 +172,9 @@ const PLAY = {
   asc:   {embed:{id:20600188,w:980,h:620}, clips:["assets/juegos/asc-1","assets/juegos/asc-2"]},
   barq:  {embed:{id:21563937,w:980,h:620}, clips:["assets/juegos/barq-2","assets/juegos/barq-3","assets/juegos/barq-1"]},
   rio:   {embed:{id:20985215,w:640,h:360}, clips:["assets/juegos/rio-1","assets/juegos/rio-2","assets/juegos/rio-3"]},
-  futbol:{clips:["assets/juegos/futbol-1"]}
+  futbol:{embed:{id:21028225,w:480,h:860}, clips:["assets/juegos/futbol-1"]},
+  ml:    {embed:{id:15966384,w:1280,h:720}, clips:["assets/juegos/ml-1"]},
+  borrador:{embed:{id:21527938,w:960,h:540}, clips:["assets/juegos/borrador-1"]}
 };
 
 /* One-pagers: solo con datos de los pitch decks propios */
@@ -238,3 +240,6 @@ const DOCS = [
   {pid:"rio",    img:"assets/rio-2.jpg",                    k:"doc.onepager", op:true},
   {pid:"asc",    img:"assets/asc-cover.png",                k:"doc.onepager", op:true, logo:true}
 ];
+
+/* Íconos chicos (portadas de itch.io) */
+const ICONS = Object.fromEntries(["asc","ateles","barq","borrador","futbol","golf","rio","ml","radio"].map(k=>[k,"assets/icons/"+k+".jpg"]));

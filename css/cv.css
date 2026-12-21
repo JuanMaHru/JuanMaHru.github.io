@@ -305,7 +305,7 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
 @media (max-width:800px){.area-cols{grid-template-columns:minmax(0,1fr)}}
 .area-h{margin:0 0 10px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
 .area-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.area-rows button{width:100%;text-align:left;display:flex;flex-direction:column;gap:2px;padding:10px 14px;background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--ink);cursor:pointer;font:inherit;color:inherit}
+.area-rows button{width:100%;text-align:left;display:flex;flex-direction:row;align-items:center;gap:12px;padding:10px 14px;background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--ink);cursor:pointer;font:inherit;color:inherit}
 .area-rows button:hover,.area-rows button:focus-visible{border-left-color:var(--accent,#c44);background:#fff}
 .area-rows b{font-size:.95rem}.area-rows span{font-size:.8rem;color:var(--ink-soft)}
 .area-prev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 14px}
@@ -356,3 +356,7 @@ dialog::backdrop{background:rgba(8,14,30,.6);backdrop-filter:blur(3px)}
 .doc.tall img,.doc.logo img{object-fit:contain;padding:6px}
 .doc:hover img,.doc:focus-visible img{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--line)}
 .doc span{font-size:.74rem;color:var(--ink-soft)}
+.area-rows button>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.area-rows .ico{flex:none;width:40px;height:40px;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;overflow:hidden}
+.area-rows .ico img{width:100%;height:100%;object-fit:cover;display:block}
+.area-rows .ico em{font:700 1.1rem/1 var(--mono,monospace);font-style:normal;color:var(--ink-soft)}

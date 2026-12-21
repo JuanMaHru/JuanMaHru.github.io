@@ -93,6 +93,21 @@ const P = [
    feats:{es:["Ocho reglas como sistema central.","Aceite del farol limitado.","Cinco noches de tensión creciente."],en:["Eight rules as the core system.","Limited lantern oil.","Five nights of rising tension."]},
    team:{es:"Juan Manuel Hruby",en:"Juan Manuel Hruby"} },
 
+ { id:"borrador", title:"El Borrador", tags:["dev","web","own"], skills:["level","feel","systems","prog","web"],
+   img:"assets/borrador-1.jpg", banner:"assets/borrador-banner.jpg", shots:["assets/borrador-1.jpg","assets/borrador-2.jpg","assets/borrador-3.jpg","assets/borrador-4.jpg","assets/borrador-5.jpg"],
+   links:{play:"https://nohru.itch.io/el-borrador-demo"}, status:"dev", solo:true,
+   ctx:{es:"Proyecto personal · 2026",en:"Personal project · 2026"},
+   genre:{es:"Plataformas de precisión · dibujado a mano",en:"Precision platformer · hand-drawn look"}, engine:"HTML5 Canvas + JavaScript", plat:{es:"Navegador (demo gratis) · Windows, Mac y Linux (juego completo)",en:"Browser (free demo) · Windows, Mac and Linux (full game)"},
+   pitch:{es:"Un garabato de tinta con bufanda roja se escapa del cuaderno de un diseñador de niveles. Cada página es un nivel a medio boceto, y una goma gigante viene borrando todo lo que queda atrás.",
+          en:"An ink doodle with a red scarf escapes from a level designer's notebook. Every page is a half-sketched level, and a giant eraser is wiping clean everything behind you."},
+   role:{es:"Game Design · Programación",en:"Game Design · Programming"},
+   roleDesc:{es:"Proyecto en solitario: diseño de los niveles y de la curva de dificultad, y desarrollo completo en HTML5 Canvas y JavaScript, sin motores ni librerías. El juego completo sale el 5 de enero de 2027 en itch.io; la demo gratis (mundos 1 y 2) se juega en el navegador.",
+             en:"Solo project: level and difficulty-curve design, and full development in HTML5 Canvas and JavaScript, with no engines or libraries. The full game comes out on January 5, 2027 on itch.io; the free demo (worlds 1 and 2) plays in the browser."},
+   loop:{es:["Leer la página","Saltar con precisión","Morir y reiniciar","Llegar a la meta"],en:["Read the page","Jump with precision","Die and restart","Reach the goal"]},
+   feats:{es:["48 páginas en 8 mundos y un jefe final.","Cada mecánica nueva vuelve más adelante combinada con las otras.","Sierras, resortes y portales que dan vuelta la gravedad.","Una goma gigante borra todo lo que queda atrás.","El progreso de la demo se mantiene en el juego completo.","Funciona con teclado, mando y celular."],
+          en:["48 pages across 8 worlds and a final boss.","Each new mechanic returns later combined with the others.","Saws, springs and gravity-flipping portals.","A giant eraser wipes clean everything behind you.","Demo progress carries over to the full game.","Works with keyboard, gamepad and phone."]},
+   team:{es:"Juan Manuel Hruby",en:"Juan Manuel Hruby"} },
+
  { id:"rio", title:"Lo que queda del río", tags:["web","own"], skills:["systems","narrative","prog","art"],
    img:"assets/rio-1.jpg", banner:"assets/rio-2.jpg", shots:["assets/rio-1.jpg","assets/rio-2.jpg","assets/rio-3.jpg","assets/rio-4.jpg","assets/arte/rio-titulo.jpg"],
    links:{play:"https://nohru.itch.io/lo-que-queda-del-rio"}, status:"done",
@@ -224,6 +239,9 @@ const DESIGN = {
   barq:{hook:{es:"Remás en la niebla. Hay ocho reglas. Cumplilas todas las noches.",en:"Row through the fog. There are eight rules. Follow them every night."},
     size:{es:"Solo",en:"Solo"},
     design:{es:["Ocho reglas como sistema: aprender qué es seguro","Recursos limitados: el aceite del farol","Tensión en 5 noches con señales falsas"],en:["Eight rules as a system: learning what is safe","Limited resources: lantern oil","Tension over 5 nights with false signals"]}},
+  borrador:{hook:{es:"Un garabato escapa del cuaderno de un diseñador de niveles.",en:"An ink doodle escapes from a level designer's notebook."},
+    size:{es:"Solo",en:"Solo"},
+    design:{es:["48 páginas en 8 mundos: la dificultad sube página a página","Cada mecánica nueva vuelve combinada con las anteriores","Una goma gigante que borra lo que dejás atrás"],en:["48 pages in 8 worlds: difficulty rises page by page","Every new mechanic returns combined with earlier ones","A giant eraser that wipes out what you leave behind"]}},
   rio:{hook:{es:"Pescar para pagar las cuentas mientras el río se apaga.",en:"Fish to pay the bills while the river fades."},
     size:{es:"2 personas",en:"2 people"},
     design:{es:["Ciclo de pescar, vender y pagar","Economía conectada al estado del río","Narrativa que cambia con tus decisiones"],en:["Fish, sell and pay loop","Economy tied to the river's state","Story that changes with your choices"]}},
@@ -271,6 +289,7 @@ const TIMELINE = [
   {uade:true,when:{es:"2026 · Seminario de Integración",en:"2026 · Integration Seminar"},what:{es:"Simulación narrativa",en:"Narrative sim"},pid:"radio",why:{es:"Sigue en desarrollo como equipo indie.",en:"Still in development as an indie team."}},
   {uade:false,when:{es:"2026 · Game jam",en:"2026 · Game jam"},what:{es:"Liberen el Paraná",en:"Liberen el Paraná"},pid:"rio",why:{es:"Un juego sobre el río de mi provincia.",en:"A game about the river from my home province."}},
   {uade:false,when:{es:"2026 · Game jam",en:"2026 · Game jam"},what:{es:"Month of Horror #3",en:"Month of Horror #3"},pid:"barq"},
+  {uade:false,when:{es:"2026 · Proyecto propio",en:"2026 · Personal project"},what:{es:"Plataformas de precisión en HTML5",en:"Precision platformer in HTML5"},pid:"borrador",why:{es:"Diseño de niveles y programación en solitario, sin motor.",en:"Solo level design and programming, no engine."}},
   {uade:false,when:{es:"En desarrollo",en:"In progress"},what:{es:"Proyecto web en solitario",en:"Solo web project"},pid:"futbol",why:{es:"Diseño de retención y juegos diarios.",en:"Retention design and daily games."}}
 ];
 

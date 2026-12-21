@@ -147,7 +147,7 @@ function renderAreas(){
   const chip = x=>`<li>${esc(x)}</li>`;
   $("#areas-box").innerHTML = AREA_KEYS.map(k=>{
     const A = AREAS[k];
-    const rows = A.ids.map(id=>P.find(p=>p.id===id)).filter(Boolean).map(p=>`<li><button type="button" data-open="${p.id}"><b>${esc(p.title)}</b><span>${esc(L(p.role))}</span></button></li>`).join("");
+    const rows = A.ids.map(id=>P.find(p=>p.id===id)).filter(Boolean).map(p=>`<li><button type="button" data-open="${p.id}"><i class="ico">${ICONS[p.id]?`<img src="${ICONS[p.id]}" alt="" width="40" height="40" loading="lazy">`:`<em aria-hidden="true">${esc(p.title.replace(/^(El|La|Lo) /,"").charAt(0))}</em>`}</i><div><b>${esc(p.title)}</b><span>${esc(L(p.role))}</span></div></button></li>`).join("");
     const chips = A.chips.skills ? A.chips.skills.map(x=>chip(L(SKILLS[x]||{es:x,en:x}))).join("") : L(A.chips.list).map(chip).join("");
     const pr = A.principles ? `<h4 class="mono area-h">${esc(t("ar.how"))}</h4><div class="principles">${PRINCIPLES.map(p=>`<div class="pr"><h3>${esc(L(p.t))}</h3><p>${esc(L(p.d))}</p><span class="ev">${esc(L(p.e))}</span></div>`).join("")}</div>` : "";
     const prev = (A.preview && VIEW==="todo") ? `<div class="area-prev">${["cofre-09","cabin-08","figura-sombra","dragon","radio-poster","casa-03"].map(n=>ART.find(g=>g.src.includes(n+"."))).map(g=>`<img src="${g.src}" alt="${esc(L(g.cat))}" loading="lazy">`).join("")}</div><p><a class="btn" href="arte.html">${esc(t("ar.more"))}</a></p>` : "";
