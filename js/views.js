@@ -131,6 +131,7 @@ const ART = [
   {type:"img",src:"assets/arte/ml-titulo.jpg",cat:{es:"Pantalla de título · Machine Learning",en:"Title screen · Machine Learning"},g:"promo"},
   {type:"img",src:"assets/arte/barq-titulo.jpg",cat:{es:"Pantalla de título · La Bitácora del Barquero",en:"Title screen · La Bitácora del Barquero"},g:"promo"},
   {type:"img",src:"assets/arte/rio-titulo.jpg",cat:{es:"Pantalla de título · Lo que queda del río",en:"Title screen · Lo que queda del río"},g:"promo"},
+  {type:"img",src:"assets/arte/dlti-cabana.jpg",cat:{es:"Portada con título · Don't Let Them In",en:"Cover with title · Don't Let Them In"},g:"promo"},
   {type:"img",src:"assets/arte/dlti-titulo.jpg",cat:{es:"Logo · Don't Let Them In",en:"Logo · Don't Let Them In"},g:"promo"},
   {type:"img",src:"assets/arte/dlti-icono.jpg",cat:{es:"Ícono · Don't Let Them In",en:"Icon · Don't Let Them In"},g:"promo"},
   {type:"img",src:"assets/arte/ascensum-logo.jpg",cat:{es:"Logo · Ascensum",en:"Logo · Ascensum"},g:"promo"},
