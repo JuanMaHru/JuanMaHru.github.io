@@ -67,7 +67,7 @@ const T = {
 /* ---------------- data ---------------- */
 const P = [
  { id:"radio", feature:true, title:"Radio On Air", tags:["dev","uni"], skills:["systems","narrative","art","prog"],
-   img:"assets/radio-2.jpg", banner:"assets/radio-cover.png", shots:["assets/radio-2.jpg","assets/radio-1.jpg","assets/radio-3.jpg","assets/radio-4.jpg"],
+   img:"assets/radio-2.jpg", banner:"assets/arte/radio-banner.jpg", shots:["assets/radio-2.jpg","assets/radio-1.jpg","assets/radio-3.jpg","assets/radio-4.jpg","assets/arte/radio-poster.jpg","assets/arte/radio-poster-rojo.jpg","assets/arte/radio-banner.jpg"],
    links:{itch:"https://radio-on-air.itch.io/radio-on-air"}, status:"dev",
    ctx:{es:"Seminario de Integración · UADE · equipo indie · desde 2026",en:"Integration Seminar · UADE · indie team · since 2026"},
    genre:{es:"Simulación narrativa 3D",en:"3D narrative simulation"}, engine:"Unity", plat:{es:"Windows (demo v0.33)",en:"Windows (v0.33 demo)"},
@@ -82,7 +82,7 @@ const P = [
    team:{es:"Equipo indie Radio On Air",en:"Radio On Air indie team"} },
 
  { id:"barq", title:"La Bitácora del Barquero", tags:["web","own"], skills:["systems","narrative","level","prog","art"],
-   img:"assets/barq-2.jpg", banner:"assets/barq-1.jpg", bannerPos:"center 22%", shots:["assets/barq-2.jpg","assets/barq-3.jpg","assets/barq-1.jpg","assets/barq-4.jpg","assets/barq-5.jpg"],
+   img:"assets/barq-2.jpg", banner:"assets/barq-1.jpg", bannerPos:"center 22%", shots:["assets/barq-2.jpg","assets/barq-3.jpg","assets/barq-1.jpg","assets/barq-4.jpg","assets/barq-5.jpg","assets/arte/barq-titulo.jpg"],
    links:{play:"https://nohru.itch.io/bitacora-del-barquero"}, status:"done", solo:true,
    ctx:{es:"Game jam · Month of Horror #3 · 2026",en:"Game jam · Month of Horror #3 · 2026"},
    genre:{es:"Horror en primera persona · estética PSX",en:"First-person horror · PSX style"}, engine:"Unity", plat:{es:"Navegador (WebGL)",en:"Browser (WebGL)"},
@@ -94,7 +94,7 @@ const P = [
    team:{es:"Juan Manuel Hruby",en:"Juan Manuel Hruby"} },
 
  { id:"rio", title:"Lo que queda del río", tags:["web","own"], skills:["systems","narrative","prog","art"],
-   img:"assets/rio-1.jpg", banner:"assets/rio-2.jpg", shots:["assets/rio-1.jpg","assets/rio-2.jpg","assets/rio-3.jpg","assets/rio-4.jpg"],
+   img:"assets/rio-1.jpg", banner:"assets/rio-2.jpg", shots:["assets/rio-1.jpg","assets/rio-2.jpg","assets/rio-3.jpg","assets/rio-4.jpg","assets/arte/rio-titulo.jpg"],
    links:{play:"https://nohru.itch.io/lo-que-queda-del-rio"}, status:"done",
    ctx:{es:"Game jam · Liberen el Paraná",en:"Game jam · Liberen el Paraná"},
    genre:{es:"Simulación narrativa · educativo",en:"Narrative simulation · educational"}, engine:"Unity", plat:{es:"Navegador (WebGL) y descarga",en:"Browser (WebGL) and download"},
@@ -109,7 +109,7 @@ const P = [
    team:{es:"Pedro Noriega, Juan Manuel Hruby, Alexis Mendoza",en:"Pedro Noriega, Juan Manuel Hruby, Alexis Mendoza"} },
 
  { id:"asc", title:"Ascensum", tags:["dev","web","uni"], skills:["level","feel","production","loc","art","prog"],
-   img:"assets/asc-1.jpg", banner:"assets/asc-cover.png", shots:["assets/asc-1.jpg","assets/asc-2.jpg","assets/asc-4.jpg","assets/asc-3.jpg"],
+   img:"assets/asc-1.jpg", banner:"assets/asc-cover.png", shots:["assets/asc-1.jpg","assets/asc-2.jpg","assets/asc-4.jpg","assets/asc-3.jpg","assets/arte/asc-gameplay.jpg"],
    links:{play:"https://nohru.itch.io/ascensum"}, status:"dev", rating:"4.5 / 5",
    ctx:{es:"Producción de Videojuegos · UADE · desde 2025",en:"Video Game Production · UADE · since 2025"},
    genre:{es:"Plataformas 2D cooperativo local",en:"2D local co-op platformer"}, engine:"Unity", plat:{es:"Navegador · teclado y mando",en:"Browser · keyboard and gamepad"},
@@ -125,7 +125,7 @@ const P = [
          en:"Juan Manuel Hruby (production, design, art) · Pedro Noriega (programming, art, QA, SFX) · Lautaro Lopez Lange (programming)"} },
 
  { id:"ml", title:"Machine Learning", tags:["dev","web","uni"], skills:["systems","level","feel","art"],
-   img:"assets/ml-1.jpg", hover:"assets/ml-anim.gif", banner:"assets/ml-2.jpg", shots:["assets/ml-anim.gif","assets/ml-1.jpg","assets/ml-2.jpg","assets/ml-3.jpg","assets/ml-4.jpg"],
+   img:"assets/ml-1.jpg", hover:"assets/ml-anim.gif", banner:"assets/arte/ml-titulo.jpg", shots:["assets/ml-anim.gif","assets/arte/ml-titulo.jpg","assets/ml-1.jpg","assets/ml-2.jpg","assets/ml-3.jpg","assets/ml-4.jpg"],
    links:{play:"https://pinguino-dev.itch.io/machine-learning"}, status:"dev", rating:"4.5 / 5",
    ctx:{es:"Sistemas de Juego · UADE · 2025",en:"Game Systems · UADE · 2025"},
    genre:{es:"Plataformas de precisión · pixel art",en:"Precision platformer · pixel art"}, engine:"Unity", plat:{es:"Navegador y Windows",en:"Browser and Windows"},
@@ -156,7 +156,7 @@ const P = [
    team:{es:"Juan Manuel Hruby",en:"Juan Manuel Hruby"} },
 
  { id:"ateles", title:"Ateles", tags:["uni"], skills:["level","narrative","art","prog"],
-   img:"assets/ateles-3.jpg", banner:"assets/ateles-cover.png", shots:["assets/ateles-3.jpg","assets/ateles-2.jpg","assets/ateles-1.jpg"],
+   img:"assets/ateles-3.jpg", banner:"assets/ateles-cover.png", shots:["assets/ateles-3.jpg","assets/ateles-2.jpg","assets/ateles-1.jpg","assets/arte/ateles-poster.jpg"],
    links:{itch:"https://nohru.itch.io/ateles-demo"}, status:"proto",
    ctx:{es:"Primer año · varias materias · UADE",en:"First year · several courses · UADE"},
    genre:{es:"Aventura 2D de siluetas",en:"2D silhouette adventure"}, engine:"Unity", plat:{es:"Demo (nov. 2024)",en:"Demo (Nov 2024)"},

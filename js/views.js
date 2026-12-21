@@ -96,5 +96,14 @@ const ART = [
   {type:"img",src:"assets/arte/freddy.jpg",cat:{es:"Fan art · Freddy · Photoshop",en:"Fan art · Freddy · Photoshop"}},
   {type:"img",src:"assets/arte/bosque.jpg",cat:{es:"Fondo para Ateles · Canva",en:"Background for Ateles · Canva"}},
   {type:"img",src:"assets/arte/ascensum-titulo.jpg",cat:{es:"Ascensum · diseño gráfico",en:"Ascensum · graphic design"}},
-  {type:"img",src:"assets/arte/ascensum-icono.jpg",cat:{es:"Ascensum · ícono",en:"Ascensum · icon"}}
+  {type:"img",src:"assets/arte/ascensum-icono.jpg",cat:{es:"Ascensum · ícono",en:"Ascensum · icon"}},
+  {type:"img",src:"assets/arte/radio-poster.jpg",cat:{es:"Póster · Radio On Air",en:"Poster · Radio On Air"}},
+  {type:"img",src:"assets/arte/ateles-poster.jpg",cat:{es:"Portada · Ateles",en:"Cover · Ateles"}},
+  {type:"img",src:"assets/arte/radio-poster-rojo.jpg",cat:{es:"Póster, versión roja · Radio On Air",en:"Poster, red version · Radio On Air"}},
+  {type:"img",src:"assets/arte/ml-titulo.jpg",cat:{es:"Pantalla de título · Machine Learning",en:"Title screen · Machine Learning"}},
+  {type:"img",src:"assets/arte/barq-titulo.jpg",cat:{es:"Pantalla de título · La Bitácora del Barquero",en:"Title screen · La Bitácora del Barquero"}},
+  {type:"img",src:"assets/arte/rio-titulo.jpg",cat:{es:"Pantalla de título · Lo que queda del río",en:"Title screen · Lo que queda del río"}},
+  {type:"img",src:"assets/arte/personaje-scifi.jpg",cat:{es:"Personaje sci-fi · materia de Animación",en:"Sci-fi character · Animation course"}},
+  {type:"img",src:"assets/arte/ajedrez-1.jpg",cat:{es:"Render 3D · ajedrez · Blender",en:"3D render · chess set · Blender"}},
+  {type:"img",src:"assets/arte/ajedrez-2.jpg",cat:{es:"Modelado 3D · ajedrez · Blender",en:"3D modeling · chess set · Blender"}}
 ];
